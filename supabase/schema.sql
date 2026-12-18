@@ -207,3 +207,103 @@ end $$;
 revoke all on function public._canon(jsonb), public._tropa(bigint, text, text) from public, anon, authenticated;
 revoke all on function public.aportar(jsonb), public.estoy_bloqueado() from public, anon;
 grant execute on function public.aportar(jsonb), public.estoy_bloqueado() to authenticated;
+
+-- ───────────── Admin ─────────────
+-- Para darte de alta como admin (una sola vez, con tu id que muestra la página Admin):
+--   insert into public.admins(uid) values ('TU-ID');
+
+create or replace function public.es_admin() returns boolean
+  language sql stable security definer set search_path = ''
+  as $$ select exists (select 1 from public.admins where uid = auth.uid()) $$;
+
+create or replace function public._solo_admin() returns void
+  language plpgsql stable security definer set search_path = ''
+  as $$ begin
+    if not public.es_admin() then raise exception 'Solo el admin puede hacer esto.'; end if;
+  end $$;
+
+create or replace function public.admin_pendientes() returns jsonb
+  language plpgsql security definer set search_path = ''
+  as $$ begin
+  perform public._solo_admin();
+  return coalesce((
+    select jsonb_agg(jsonb_build_object(
+      'id', p.id, 'clave', p.clave, 'a', p.a, 'b', p.b, 'res', p.res,
+      'actual', (select m.res from public.mezclas m where m.clave = p.clave),
+      'autor', ap.autor, 'autor_nombre', ap.autor_nombre, 'creado', p.creado) order by p.id)
+    from public.pendientes p join public.aportes ap on ap.id = p.aporte
+    where p.estado = 'pendiente'), '[]'::jsonb);
+end $$;
+
+create or replace function public.aprobar(p_id bigint) returns void
+  language plpgsql security definer set search_path = ''
+  as $$
+declare v_p public.pendientes;
+begin
+  perform public._solo_admin();
+  select * into v_p from public.pendientes where id = p_id and estado = 'pendiente';
+  if not found then raise exception 'Ese pendiente ya no existe o ya se revisó.'; end if;
+  if (select count(*) from public.tropas where id in (v_p.a, v_p.b)) < (case when v_p.a = v_p.b then 1 else 2 end)
+     or exists (select 1 from jsonb_array_elements(v_p.res) e where not exists (select 1 from public.tropas t where t.id = e ->> 't')) then
+    raise exception 'Alguna tropa de esta mezcla ya no existe. Rechazala.';
+  end if;
+  insert into public.mezclas(clave, a, b, res, aporte) values (v_p.clave, v_p.a, v_p.b, v_p.res, v_p.aporte)
+    on conflict (clave) do update set res = excluded.res;
+  update public.pendientes set estado = 'aprobada' where id = p_id;
+end $$;
+
+create or replace function public.rechazar(p_id bigint) returns void
+  language plpgsql security definer set search_path = ''
+  as $$ begin
+  perform public._solo_admin();
+  update public.pendientes set estado = 'rechazada' where id = p_id and estado = 'pendiente';
+end $$;
+
+create or replace function public.admin_aportes(limite int default 50) returns jsonb
+  language plpgsql security definer set search_path = ''
+  as $$ begin
+  perform public._solo_admin();
+  return coalesce((
+    select jsonb_agg(jsonb_build_object(
+      'id', a.id, 'autor', a.autor, 'autor_nombre', a.autor_nombre, 'creado', a.creado,
+      'resumen', a.resumen, 'deshecho', a.deshecho,
+      'bloqueado', exists (select 1 from public.bloqueados b where b.uid = a.autor)) order by a.id desc)
+    from (select * from public.aportes order by id desc limit least(greatest(limite, 1), 500)) a), '[]'::jsonb);
+end $$;
+
+-- Borra lo que el aporte agregó y devuelve las imágenes que puso. Las tropas que crearon aportes
+-- deshechos se borran cuando ya nada las usa. Hacerlo dos veces no tiene efecto.
+create or replace function public.deshacer_aporte(p_id bigint) returns void
+  language plpgsql security definer set search_path = ''
+  as $$ begin
+  perform public._solo_admin();
+  if not exists (select 1 from public.aportes where id = p_id and not deshecho) then return; end if;
+  delete from public.mezclas m using public.cambios c
+    where c.aporte = p_id and c.tabla = 'mezclas' and c.antes is null and m.clave = c.clave;
+  update public.tropas t set img = (c.antes ->> 'img')
+    from public.cambios c where c.aporte = p_id and c.tabla = 'tropas' and c.antes is not null and t.id = c.clave;
+  update public.pendientes set estado = 'rechazada' where aporte = p_id and estado = 'pendiente';
+  update public.aportes set deshecho = true where id = p_id;
+  delete from public.tropas t
+    where t.id in (select c.clave from public.cambios c join public.aportes a on a.id = c.aporte
+                   where a.deshecho and c.tabla = 'tropas' and c.antes is null)
+      and not exists (select 1 from public.mezclas m
+                      where m.a = t.id or m.b = t.id or m.res @> jsonb_build_array(jsonb_build_object('t', t.id)))
+      and not exists (select 1 from public.pendientes p where p.estado = 'pendiente'
+                      and (p.a = t.id or p.b = t.id or p.res @> jsonb_build_array(jsonb_build_object('t', t.id))));
+end $$;
+
+create or replace function public.bloquear(p_uid uuid, si boolean) returns void
+  language plpgsql security definer set search_path = ''
+  as $$ begin
+  perform public._solo_admin();
+  if si then insert into public.bloqueados(uid) values (p_uid) on conflict do nothing;
+  else delete from public.bloqueados where uid = p_uid; end if;
+end $$;
+
+revoke all on function public._solo_admin() from public, anon, authenticated;
+revoke all on function public.admin_pendientes(), public.aprobar(bigint), public.rechazar(bigint),
+  public.admin_aportes(int), public.deshacer_aporte(bigint), public.bloquear(uuid, boolean) from public, anon;
+grant execute on function public.admin_pendientes(), public.aprobar(bigint), public.rechazar(bigint),
+  public.admin_aportes(int), public.deshacer_aporte(bigint), public.bloquear(uuid, boolean) to authenticated;
+grant execute on function public.es_admin() to anon, authenticated;
