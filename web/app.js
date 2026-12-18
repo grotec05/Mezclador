@@ -26,9 +26,9 @@ function inicio() {
   document.title = 'Mezclador de tropas — wiki';
   vista.innerHTML = `
     <form class="elegir" id="fElegir">
-      <div><label for="elegirA">Tropa A</label><input type="text" id="elegirA" list="nombres" autocomplete="off" placeholder="Escribí un nombre"></div>
+      <div><label for="elegirA">Tropa A</label><input type="text" id="elegirA" list="nombres" autocomplete="off" placeholder="Escribe un nombre"></div>
       <div class="mas" aria-hidden="true">+</div>
-      <div><label for="elegirB">Tropa B</label><input type="text" id="elegirB" list="nombres" autocomplete="off" placeholder="Escribí un nombre"></div>
+      <div><label for="elegirB">Tropa B</label><input type="text" id="elegirB" list="nombres" autocomplete="off" placeholder="Escribe un nombre"></div>
       <button class="main" id="verMezcla" type="submit">Ver mezcla</button>
       <datalist id="nombres">${idx.porNombre.map((id) => `<option value="${esc(nombre(id))}">`).join('')}</datalist>
     </form>
@@ -43,7 +43,7 @@ function inicio() {
     e.preventDefault();
     const porNombre = (s) => idx.porNombre.find((id) => window.W.norm(nombre(id)) === window.W.norm(s));
     const a = porNombre($('elegirA').value), b = porNombre($('elegirB').value);
-    if (!a || !b) return say('Elegí dos tropas de la lista.', true);
+    if (!a || !b) return say('Elige dos tropas de la lista.', true);
     location.hash = linkMezcla(...[a, b].sort());
   });
   pintar();
@@ -72,7 +72,7 @@ function mezcla(a, b) {
   document.title = nombre(a) + ' + ' + nombre(b) + ' — Mezclador de tropas';
   const par = `<div class="par">${linkTropa(a)}<div class="mas" aria-hidden="true">+</div>${linkTropa(b)}</div>`;
   if (!m) {
-    vista.innerHTML = par + `<div class="sum"><h2>Todavía nadie cargó esta mezcla</h2><p>Si la conocés, cargala en tu app y subila desde "Subir mezclas".</p></div>`;
+    vista.innerHTML = par + `<div class="sum"><h2>Todavía nadie cargó esta mezcla</h2><p>Si la conoces, cárgala en tu app y subila desde "Subir mezclas".</p></div>`;
     return;
   }
   const total = Math.round(m.res.reduce((s, r) => s + r.p, 0) * 100) / 100, diff = Math.round((100 - total) * 100) / 100;
@@ -121,7 +121,7 @@ async function arrancar() {
     datos = await D.cargar();
   } catch (e) {
     vista.innerHTML = `<div class="sum"><h2>No se pudo cargar la wiki</h2>
-      <p>La base de datos puede estar en pausa o sin conexión. Probá de nuevo en un minuto.</p>
+      <p>La base de datos puede estar en pausa o sin conexión. Prueba de nuevo en un minuto.</p>
       <div class="fila centro"><button class="main" id="reintentar" type="button">Reintentar</button></div></div>`;
     $('reintentar').addEventListener('click', arrancar);
     listo();

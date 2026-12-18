@@ -60,3 +60,23 @@ test('mergeImport fills a missing image and avoids id clashes', () => {
   const otro = Object.entries(m.tropas).find(([, t]) => t.nombre === 'Otro');
   assert.ok(otro && otro[0] !== 'a');
 });
+
+test('novedades: qué traería "Bajar de la web" (tilde distinta no es nueva, mismos % no cuentan)', () => {
+  const cur = {
+    v: 1,
+    tropas: { a: { nombre: 'Espadachín', img: 'e.png' }, b: { nombre: 'Lancero', img: '' } },
+    mezclas: { 'a+b': { a: 'a', b: 'b', res: [{ t: 'a', p: 60 }, { t: 'b', p: 40 }] } },
+  };
+  const U = 'https://web.example/img/';
+  const inc = (p) => ({
+    tropas: { x1: { nombre: 'espadachin', img: U + 'e2.png' }, x2: { nombre: 'Lancero', img: U + 'l.png' }, x3: { nombre: 'Nueva', img: U + 'n.png' } },
+    mezclas: {
+      'x1+x2': { a: 'x1', b: 'x2', res: [{ t: 'x2', p: 40 }, { t: 'x1', p }] },
+      'x2+x3': { a: 'x2', b: 'x3', res: [{ t: 'x3', p: 100 }] },
+    },
+  });
+  assert.deepEqual(L.novedades(cur, inc(60)), { tropas: 1, mezclas: 1, faltanImagen: ['x2', 'x3'] });
+  assert.deepEqual(L.novedades(cur, inc(55)), { tropas: 1, mezclas: 2, faltanImagen: ['x2', 'x3'] });
+  const igual = { tropas: { x1: { nombre: 'Espadachín', img: '' } }, mezclas: {} };
+  assert.deepEqual(L.novedades(cur, igual), { tropas: 0, mezclas: 0, faltanImagen: [] });
+});

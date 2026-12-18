@@ -20,7 +20,7 @@ end $$;
 
 -- authenticated sin usuario.
 set role authenticated;
-select pg_temp.falla($$select aportar('{"tropas":[],"mezclas":[]}')$$, 'Tenés que entrar con Discord');
+select pg_temp.falla($$select aportar('{"tropas":[],"mezclas":[]}')$$, 'Tienes que entrar con Discord');
 
 select pg_temp.como('11111111-1111-1111-1111-111111111111', 'Ana');
 do $$

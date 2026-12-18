@@ -146,7 +146,7 @@ declare
   v_nuevas int := 0; v_iguales int := 0; v_pend int := 0;
   v_resumen jsonb;
 begin
-  if v_yo is null then raise exception 'Tenés que entrar con Discord para aportar.'; end if;
+  if v_yo is null then raise exception 'Tienes que entrar con Discord para aportar.'; end if;
   if exists (select 1 from public.bloqueados where uid = v_yo) then raise exception 'Tu cuenta está bloqueada.'; end if;
   if jsonb_typeof(datos -> 'tropas') is distinct from 'array' or jsonb_typeof(datos -> 'mezclas') is distinct from 'array' then
     raise exception 'El aporte no tiene el formato esperado.';
@@ -245,7 +245,7 @@ begin
   if not found then raise exception 'Ese pendiente ya no existe o ya se revisó.'; end if;
   if (select count(*) from public.tropas where id in (v_p.a, v_p.b)) < (case when v_p.a = v_p.b then 1 else 2 end)
      or exists (select 1 from jsonb_array_elements(v_p.res) e where not exists (select 1 from public.tropas t where t.id = e ->> 't')) then
-    raise exception 'Alguna tropa de esta mezcla ya no existe. Rechazala.';
+    raise exception 'Alguna tropa de esta mezcla ya no existe. Recházala.';
   end if;
   insert into public.mezclas(clave, a, b, res, aporte) values (v_p.clave, v_p.a, v_p.b, v_p.res, v_p.aporte)
     on conflict (clave) do update set res = excluded.res;

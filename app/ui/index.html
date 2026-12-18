@@ -123,6 +123,7 @@ label{display:block;font-weight:600;margin:0 0 6px}
       <button id="undo" type="button" title="Ctrl+Z">Deshacer</button>
       <button id="exp" type="button">Exportar catálogo</button>
       <button id="imp" type="button">Importar catálogo</button>
+      <button id="web" type="button">Bajar de la web</button>
       <button id="folder" type="button">Abrir carpeta de datos</button>
     </div>
     <p id="banner" role="alert"></p>
@@ -200,6 +201,17 @@ label{display:block;font-weight:600;margin:0 0 6px}
   <div class="btns">
     <button class="main" id="impMerge" type="button">Combinar</button>
     <button class="danger" id="impReplace" type="button">Reemplazar</button>
+    <span class="grow"></span>
+    <button data-act="close" type="button">Cancelar</button>
+  </div>
+</dialog>
+
+<dialog id="dlgWeb" aria-labelledby="webTitle">
+  <h2 id="webTitle">Bajar de la web</h2>
+  <p id="webText"></p>
+  <p class="hint">Se suma a tu catálogo como en "Combinar": las tropas con el mismo nombre se unen y, en una misma mezcla, los porcentajes de la web reemplazan a los tuyos. Antes se guarda una copia en la carpeta de datos, y después puedes deshacerlo con Ctrl+Z.</p>
+  <div class="btns">
+    <button class="main" id="webSi" type="button">Bajar</button>
     <span class="grow"></span>
     <button data-act="close" type="button">Cancelar</button>
   </div>

@@ -7,7 +7,7 @@
   "private": true,
   "scripts": {
     "start": "electron .",
-    "test": "node --test store.test.js ui/logic.test.js",
+    "test": "node --test store.test.js web.test.js ui/logic.test.js",
     "dist": "electron-builder --win portable"
   },
   "devDependencies": {
@@ -17,8 +17,21 @@
   "build": {
     "appId": "app.mezclador.tropas",
     "productName": "Mezclador de tropas",
-    "files": ["main.js", "preload.js", "store.js", "ui/**/*", "!**/*.test.js"],
-    "win": { "target": "portable" },
-    "portable": { "artifactName": "Mezclador.exe" }
+    "files": [
+      "main.js",
+      "preload.js",
+      "store.js",
+      "web.js",
+      "web.json",
+      "ui/**/*",
+      "!**/*.test.js",
+      "!ui/revisar.js"
+    ],
+    "win": {
+      "target": "portable"
+    },
+    "portable": {
+      "artifactName": "Mezclador.exe"
+    }
   }
 }

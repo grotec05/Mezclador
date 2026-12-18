@@ -3,6 +3,8 @@ const path = require('node:path');
 const fs = require('node:fs');
 const { pathToFileURL } = require('node:url');
 const S = require('./store.js');
+const Web = require('./web.js');
+const WEB = (() => { try { return require('./web.json'); } catch { return {}; } })();
 
 // Two windows would overwrite each other's datos.json: keep one.
 const firstInstance = app.requestSingleInstanceLock();
@@ -30,6 +32,12 @@ function handlers() {
   });
   ipcMain.handle('backup', () => S.backup(DIR));
   ipcMain.handle('openFolder', () => shell.openPath(DIR));
+  // La red se usa solo acá, en el proceso principal; la pantalla no tiene acceso a internet.
+  ipcMain.handle('webTraer', () => (Web.configurada(WEB) ? Web.traer(WEB) : null));
+  ipcMain.handle('webImagenes', (_e, lista) => {
+    if (!Web.configurada(WEB) || !Array.isArray(lista) || lista.length > 5000) throw new Error('Pedido de imágenes no válido.');
+    return Web.bajarImagenes(DIR, lista.map((x) => ({ id: String(x?.id), url: String(x?.url) })), WEB);
+  });
   ipcMain.handle('export', async (_e, data) => {
     const r = await dialog.showSaveDialog(win, {
       title: 'Exportar catálogo',

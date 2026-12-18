@@ -10,4 +10,6 @@ contextBridge.exposeInMainWorld('api', {
   openFolder: () => call('openFolder'),
   exportTo: (data) => call('export', data),
   importFrom: () => call('import'),
+  webTraer: () => call('webTraer'),
+  webImagenes: (lista) => call('webImagenes', lista),
 });

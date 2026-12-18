@@ -71,7 +71,19 @@
     return out;
   };
 
-  const L = { pairKey, parsePct, fmtPct, sumPct, upsertResult, stripTropa, whereFrom, deleteTropa, mergeImport };
+  // Qué traería combinar el catálogo de la web: tropas y mezclas nuevas o con otros %, e imágenes que me faltan.
+  const novedades = (cur, inc) => {
+    const merged = mergeImport(cur, inc);
+    const canon = (m) => JSON.stringify((m?.res || []).map((r) => [r.t, r.p]).sort());
+    const mine = new Map(Object.values(cur.tropas).map((t) => [norm(t.nombre), t]));
+    return {
+      tropas: Object.keys(merged.tropas).length - Object.keys(cur.tropas).length,
+      mezclas: Object.keys(merged.mezclas).filter((k) => canon(merged.mezclas[k]) !== canon(cur.mezclas[k])).length,
+      faltanImagen: Object.entries(inc.tropas).filter(([, t]) => t.img && !mine.get(norm(t.nombre))?.img).map(([id]) => id),
+    };
+  };
+
+  const L = { pairKey, parsePct, fmtPct, sumPct, upsertResult, stripTropa, whereFrom, deleteTropa, mergeImport, novedades };
   if (typeof module !== 'undefined') module.exports = L;
   else root.L = L;
 })(this);

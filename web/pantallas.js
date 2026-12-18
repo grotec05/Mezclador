@@ -15,12 +15,12 @@ function subir() {
   document.title = 'Subir mezclas — Mezclador de tropas';
   if (D.modo !== 'supabase') return sinConexion();
   if (!M.yo) {
-    vista.innerHTML = '<h2>Subir mezclas</h2>' + entrarCaja('Para subir mezclas tenés que entrar con tu cuenta de Discord. Para mirar no hace falta cuenta.');
+    vista.innerHTML = '<h2>Subir mezclas</h2>' + entrarCaja('Para subir mezclas tienes que entrar con tu cuenta de Discord. Para mirar no hace falta cuenta.');
     return;
   }
   vista.innerHTML = `<h2>Subir mezclas</h2>
     <div class="caja">
-      <p>1. En la app del Mezclador tocá <b>Exportar catálogo</b>.<br>2. Elegí acá ese archivo <b>.mezclador</b>. Antes de subir nada te muestro qué va a cambiar.</p>
+      <p>1. En la app del Mezclador toca <b>Exportar catálogo</b>.<br>2. Elige acá ese archivo <b>.mezclador</b>. Antes de subir nada te muestro qué va a cambiar.</p>
       <label for="archivo">Archivo .mezclador</label>
       <input type="file" id="archivo" accept=".mezclador,.json">
     </div>
@@ -73,10 +73,10 @@ const fecha = (s) => new Date(s).toLocaleString('es');
 async function admin() {
   document.title = 'Admin — Mezclador de tropas';
   if (D.modo !== 'supabase') return sinConexion();
-  if (!M.yo) { vista.innerHTML = '<h2>Admin</h2>' + entrarCaja('Entrá con Discord para ver esta página.'); return; }
+  if (!M.yo) { vista.innerHTML = '<h2>Admin</h2>' + entrarCaja('Entra con Discord para ver esta página.'); return; }
   if (!M.admin) {
     vista.innerHTML = `<h2>Admin</h2><div class="caja"><p>Esta página es solo para el admin.</p>
-      <p class="sub">Si sos el dueño de la wiki, este es tu id para darte de alta: <code>${esc(M.yo.uid)}</code></p></div>`;
+      <p class="sub">Si eres el dueño de la wiki, este es tu id para darte de alta: <code>${esc(M.yo.uid)}</code></p></div>`;
     return;
   }
   const [pend, aps] = await Promise.all([D.pendientes(), D.aportes()]);

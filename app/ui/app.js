@@ -190,6 +190,26 @@ async function doImport() {
   $('dlgImp').showModal();
 }
 
+let webInc = null, webNov = null;
+async function doWeb() {
+  const btn = $('web');
+  btn.disabled = true;
+  try {
+    let inc;
+    try { inc = await api.webTraer(); } catch (e) { return toast('No se pudo bajar de la web: ' + errText(e), { err: true }); }
+    if (!inc) return toast('La web todavía no está configurada.');
+    const nv = L.novedades(data, inc);
+    if (!nv.tropas && !nv.mezclas && !nv.faltanImagen.length) return toast('Ya tienes todo lo de la web.');
+    webInc = inc; webNov = nv;
+    const partes = [];
+    if (nv.tropas) partes.push(`${nv.tropas} ${nv.tropas === 1 ? 'tropa nueva' : 'tropas nuevas'}`);
+    if (nv.mezclas) partes.push(`${nv.mezclas} ${nv.mezclas === 1 ? 'mezcla nueva o cambiada' : 'mezclas nuevas o cambiadas'}`);
+    if (nv.faltanImagen.length) partes.push(`${nv.faltanImagen.length} ${nv.faltanImagen.length === 1 ? 'imagen' : 'imágenes'}`);
+    $('webText').textContent = `En la web hay ${partes.join(', ').replace(/, ([^,]*)$/, ' y $1')} que no tienes. ¿Bajarlas?`;
+    $('dlgWeb').showModal();
+  } finally { btn.disabled = false; }
+}
+
 async function doExport() {
   try { const p = await api.exportTo(data); if (p) toast('Catálogo exportado en ' + p); }
   catch (e) { toast('No se pudo exportar: ' + errText(e), { err: true }); }
@@ -221,6 +241,7 @@ $('wNew').addEventListener('click', () => openTropa(null));
 $('wImp').addEventListener('click', doImport);
 $('imp').addEventListener('click', doImport);
 $('exp').addEventListener('click', doExport);
+$('web').addEventListener('click', doWeb);
 $('undo').addEventListener('click', undo);
 $('toastUndo').addEventListener('click', () => { $('toast').className = ''; undo(); });
 $('folder').addEventListener('click', () => api.openFolder());
@@ -299,6 +320,15 @@ $('delYes').addEventListener('click', async () => {
   if (await commit(L.deleteTropa(data, editId), 'Tropa borrada.')) $('dlgTropa').close();
 });
 
+$('webSi').addEventListener('click', async () => {
+  $('dlgWeb').close();
+  try { await api.backup(); } catch (e) { return toast('No se pudo guardar la copia, así que no se bajó nada: ' + errText(e), { err: true }); }
+  let imgs = {};
+  try { imgs = await api.webImagenes(webNov.faltanImagen.map((id) => ({ id, url: webInc.tropas[id].img }))); }
+  catch (e) { toast('No se pudieron bajar las imágenes; se baja lo demás: ' + errText(e), { err: true }); }
+  const tropas = Object.fromEntries(Object.entries(webInc.tropas).map(([id, t]) => [id, { nombre: t.nombre, img: imgs[id] || '' }]));
+  commit(L.mergeImport(data, { ...webInc, tropas }), 'Listo: bajaste lo nuevo de la web. El catálogo anterior quedó en la carpeta "copias".');
+});
 $('impMerge').addEventListener('click', async () => {
   $('dlgImp').close();
   try { await api.backup(); } catch (e) { return toast('No se pudo guardar la copia, así que no se combinó nada: ' + errText(e), { err: true }); }
