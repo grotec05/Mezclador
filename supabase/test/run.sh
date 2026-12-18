@@ -6,9 +6,13 @@ cd "$(dirname "$0")/.."
 export PGUSER="${PGUSER:-postgres}"
 export PGOPTIONS="--client-min-messages=warning"
 DB=mezclador_test
-psql -q -d postgres -c "drop database if exists $DB" -c "create database $DB" >/dev/null
 run() { psql -q -X -v ON_ERROR_STOP=1 -d "$DB" -f "$1" >/dev/null; }
-run test/stubs.sql
-run schema.sql
-run semilla.sql
-for f in test/[!s]*.sql; do run "$f" && echo "ok $(basename "$f")"; done
+# Cada prueba empieza con una base recién cargada.
+for f in test/[!s]*.sql; do
+  psql -q -d postgres -c "drop database if exists $DB" -c "create database $DB" >/dev/null
+  run test/stubs.sql
+  run schema.sql
+  run semilla.sql
+  run schema.sql  # volver a pegarlo no rompe nada
+  run "$f" && echo "ok $(basename "$f")"
+done

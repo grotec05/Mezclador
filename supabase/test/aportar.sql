@@ -1,0 +1,95 @@
+-- aportar(): quién puede, qué se publica al instante, qué queda pendiente y qué se rechaza.
+create or replace function pg_temp.como(uid text, nombre text) returns void language sql as $$
+  select set_config('request.jwt.claims',
+    json_build_object('sub', uid, 'role', 'authenticated', 'user_metadata', json_build_object('full_name', nombre))::text, false)
+$$;
+create or replace function pg_temp.falla(sql text, esperado text) returns void language plpgsql as $$
+begin
+  execute sql;
+  raise exception 'debía fallar con "%": %', esperado, sql;
+exception when others then
+  if sqlerrm not like esperado || '%' then raise exception 'falló con "%" en vez de "%"', sqlerrm, esperado; end if;
+end $$;
+
+-- anon no puede ni llamarla.
+set role anon;
+do $$ begin
+  begin perform aportar('{"tropas":[],"mezclas":[]}'); raise exception 'anon pudo llamar a aportar';
+  exception when insufficient_privilege then null; end;
+end $$;
+
+-- authenticated sin usuario.
+set role authenticated;
+select pg_temp.falla($$select aportar('{"tropas":[],"mezclas":[]}')$$, 'Tenés que entrar con Discord');
+
+select pg_temp.como('11111111-1111-1111-1111-111111111111', 'Ana');
+do $$
+declare r jsonb; lan text; nueva text;
+begin
+  -- Mezcla nueva entre una tropa existente y una nueva.
+  r := aportar('{"tropas":[{"nombre":"Tropa Prueba","img":"subidas/abc-1.png"}],
+                 "mezclas":[{"a":"Lancero","b":"Tropa Prueba","res":[{"t":"Lancero","p":60},{"t":"Tropa Prueba","p":40}]}]}');
+  assert (r->>'nuevas')::int = 1 and (r->>'tropas_nuevas')::int = 1 and (r->>'pendientes')::int = 0, 'nueva: ' || r;
+  assert (r->>'aporte') is not null, 'sin id de aporte';
+  select id into lan from tropas where nombre = 'Lancero';
+  select id into nueva from tropas where nombre = 'Tropa Prueba';
+  assert nueva ~ '^w[0-9a-f]{10}$', 'id de tropa nueva: ' || coalesce(nueva, 'null');
+  assert (select img from tropas where id = nueva) = 'subidas/abc-1.png', 'img de tropa nueva';
+  assert exists (select 1 from mezclas where clave = least(lan, nueva) || '+' || greatest(lan, nueva) collate "C"), 'mezcla no guardada';
+
+  -- Misma tropa escrita distinto: se une, no se crea otra.
+  r := aportar('{"tropas":[],"mezclas":[{"a":"espadachin ","b":"Tropa Prueba","res":[{"t":"ESPADACHIN","p":100}]}]}');
+  assert (r->>'tropas_nuevas')::int = 0 and (r->>'nuevas')::int = 1, 'espadachin: ' || r;
+  assert (select count(*) from tropas where nombre_norm = 'espadachin') = 1, 'se duplicó Espadachín';
+
+  -- El mismo aporte otra vez: no cambia nada.
+  r := aportar('{"tropas":[{"nombre":"Tropa Prueba"}],
+                 "mezclas":[{"a":"Tropa Prueba","b":"Lancero","res":[{"t":"Tropa Prueba","p":40},{"t":"Lancero","p":60.0}]}]}');
+  assert (r->>'nuevas')::int = 0 and (r->>'iguales')::int = 1 and (r->>'pendientes')::int = 0 and (r->>'tropas_nuevas')::int = 0, 'repetido: ' || r;
+
+  -- Otro %: queda pendiente y la mezcla pública no cambia.
+  r := aportar('{"tropas":[],"mezclas":[{"a":"Lancero","b":"Tropa Prueba","res":[{"t":"Lancero","p":50},{"t":"Tropa Prueba","p":50}]}]}');
+  assert (r->>'pendientes')::int = 1 and (r->>'nuevas')::int = 0, 'distinto: ' || r;
+  assert (select (res->0->>'p')::numeric from mezclas where clave = least(lan, nueva) || '+' || greatest(lan, nueva) collate "C") = 60, 'cambió la pública';
+
+  -- Repetida dentro del mismo archivo (y al revés): cuenta una vez, gana la última; tropa que solo aparece en res se crea.
+  r := aportar('{"tropas":[],"mezclas":[
+      {"a":"Tropa Prueba","b":"Tropa Prueba","res":[{"t":"Lancero","p":10}]},
+      {"a":"Tropa Prueba","b":"Tropa Prueba","res":[{"t":"Solo En Res","p":99.999}]}]}');
+  assert (r->>'nuevas')::int = 1 and (r->>'tropas_nuevas')::int = 1, 'repetida en archivo: ' || r;
+  assert (select res from mezclas where clave = nueva || '+' || nueva) =
+         jsonb_build_array(jsonb_build_object('t', (select id from tropas where nombre = 'Solo En Res'), 'p', 100.00)), 'gana la última, redondeada';
+end $$;
+
+-- Datos inválidos: error claro y no se guarda nada del aporte.
+select pg_temp.falla($$select aportar('{"tropas":[{"nombre":"Otra"}],"mezclas":[{"a":"Lancero","b":"Otra","res":[{"t":"Otra","p":101}]}]}')$$,
+  'Hay un porcentaje que no está entre 0 y 100');
+select pg_temp.falla($$select aportar('{"tropas":[{"nombre":"Otra","img":"https://mal.com/x.png"}],"mezclas":[]}')$$, 'La imagen de "Otra" no es válida');
+select pg_temp.falla($$select aportar('{"tropas":[{"nombre":""}],"mezclas":[]}')$$, 'Hay una tropa con nombre vacío');
+select pg_temp.falla($$select aportar('{"tropas":"x"}')$$, 'El aporte no tiene el formato esperado');
+select pg_temp.falla($$select aportar(jsonb_build_object('tropas', (select jsonb_agg(jsonb_build_object('nombre', 't' || i)) from generate_series(1, 1001) i), 'mezclas', '[]'::jsonb))$$,
+  'Demasiadas tropas');
+do $$ begin assert not exists (select 1 from tropas where nombre = 'Otra'), 'quedó guardada una tropa de un aporte con error'; end $$;
+
+-- Usuario bloqueado.
+reset role;
+insert into bloqueados(uid) values ('22222222-2222-2222-2222-222222222222');
+set role authenticated;
+select pg_temp.como('22222222-2222-2222-2222-222222222222', 'Beto');
+select pg_temp.falla($$select aportar('{"tropas":[{"nombre":"De Beto"}],"mezclas":[]}')$$, 'Tu cuenta está bloqueada');
+do $$ begin assert estoy_bloqueado(), 'estoy_bloqueado() debería dar true'; end $$;
+select pg_temp.como('11111111-1111-1111-1111-111111111111', 'Ana');
+do $$ begin assert not estoy_bloqueado(), 'Ana no está bloqueada'; end $$;
+
+-- authenticated tampoco puede tocar las tablas internas ni los helpers.
+do $$ begin
+  begin perform count(*) from pendientes; raise exception 'authenticated leyó pendientes';
+  exception when insufficient_privilege then null; end;
+  begin perform _tropa(1, 'x', null); raise exception 'authenticated llamó a _tropa';
+  exception when insufficient_privilege then null; end;
+end $$;
+reset role;
+do $$ begin
+  assert (select autor_nombre from aportes order by id limit 1) = 'Ana', 'autor_nombre';
+  assert (select count(*) from aportes where autor = '22222222-2222-2222-2222-222222222222') = 0, 'Beto aportó';
+end $$;
