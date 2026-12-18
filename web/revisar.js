@@ -21,6 +21,33 @@ function servir() {
   return new Promise((ok) => srv.listen(0, '127.0.0.1', () => ok(srv)));
 }
 
+// Base de datos falsa para las pantallas que necesitan sesión. Anota cada llamada en window.__llamadas.
+function falso(o) {
+  const llamadas = (window.__llamadas = []);
+  const anota = (...a) => { llamadas.push(a); return Promise.resolve(); };
+  window.D_PRUEBA = {
+    modo: 'supabase', storageBase: '',
+    cargar: async () => ({
+      tropas: { r1aaaaaaaaaa: { nombre: 'Espadachín', img: '' }, r2aaaaaaaaaa: { nombre: 'Lancero', img: '' } },
+      mezclas: {
+        'r1aaaaaaaaaa+r2aaaaaaaaaa': { a: 'r1aaaaaaaaaa', b: 'r2aaaaaaaaaa', res: [{ t: 'r1aaaaaaaaaa', p: 60 }, { t: 'r2aaaaaaaaaa', p: 40 }] },
+        'r2aaaaaaaaaa+r2aaaaaaaaaa': { a: 'r2aaaaaaaaaa', b: 'r2aaaaaaaaaa', res: [{ t: 'r1aaaaaaaaaa', p: 100 }] },
+      },
+    }),
+    sesion: async () => (o.sesion ? { uid: 'u-ana', nombre: 'Ana' } : null),
+    esAdmin: async () => !!o.admin,
+    entrar: () => anota('entrar'), salir: () => anota('salir'),
+    aportar: async (aporte, imagenes) => { llamadas.push(['aportar', aporte, imagenes]); return { aporte: 9, tropas_nuevas: 1, nuevas: 2, iguales: 0, pendientes: 1 }; },
+    pendientes: async () => [{ id: 7, clave: 'r1aaaaaaaaaa+r2aaaaaaaaaa', a: 'r1aaaaaaaaaa', b: 'r2aaaaaaaaaa',
+      res: [{ t: 'r2aaaaaaaaaa', p: 100 }], actual: [{ t: 'r1aaaaaaaaaa', p: 60 }, { t: 'r2aaaaaaaaaa', p: 40 }],
+      autor: 'u-beto', autor_nombre: 'Beto', creado: '2026-12-18T10:00:00Z' }],
+    aportes: async () => [{ id: 3, autor: 'u-beto', autor_nombre: 'Beto', creado: '2026-12-18T10:00:00Z',
+      resumen: { tropas_nuevas: 0, nuevas: 1, iguales: 0, pendientes: 1 }, deshecho: false, bloqueado: false }],
+    aprobar: (id) => anota('aprobar', id), rechazar: (id) => anota('rechazar', id),
+    deshacer: (id) => anota('deshacer', id), bloquear: (uid, si) => anota('bloquear', uid, si),
+  };
+}
+
 let fallas = 0;
 const ok = (cond, msg) => { if (cond) console.log('  ✓ ' + msg); else { fallas++; console.log('  ✗ ' + msg); } };
 
@@ -34,7 +61,7 @@ async function main() {
     const page = await browser.newPage({ viewport: { width: ancho, height: 900 } });
     page.on('pageerror', (e) => errores.push(e.message));
     page.on('console', (m) => { if (m.type() === 'error') errores.push(m.text()); });
-    if (prueba) await page.addInitScript(prueba);
+    if (prueba) await (Array.isArray(prueba) ? page.addInitScript(prueba[0], prueba[1]) : page.addInitScript(prueba));
     await page.goto(base + hash);
     await page.waitForSelector('#vista[data-listo]', { timeout: 10000 }).catch(() => {});
     return page;
@@ -98,6 +125,65 @@ async function main() {
     await captura(p, 'celular-' + (h.split('/')[1] || 'inicio'));
     await p.close();
   }
+
+  console.log('Subir mezclas');
+  const bundle = {
+    v: 1,
+    tropas: { x1: { nombre: 'espadachin', img: '' }, x2: { nombre: 'Lancero', img: '' }, x3: { nombre: 'Nueva', img: 'n.png' } },
+    mezclas: {
+      'x1+x2': { a: 'x1', b: 'x2', res: [{ t: 'x1', p: 60 }, { t: 'x2', p: 40 }] },
+      'x1+x3': { a: 'x1', b: 'x3', res: [{ t: 'x3', p: 100 }] },
+      'x2+x2': { a: 'x2', b: 'x2', res: [{ t: 'x2', p: 100 }] },
+    },
+    imagenes: { 'n.png': 'iVBORw0KGgo=' },
+  };
+  const archivo = (texto) => ({ name: 'mio.mezclador', mimeType: 'application/json', buffer: Buffer.from(texto) });
+  p = await abrir('#/subir', { prueba: [falso, { sesion: false }] });
+  ok(await p.isVisible('#vista >> text=Entrar con Discord'), 'sin sesión pide entrar con Discord');
+  await p.close();
+  p = await abrir('#/subir', { prueba: [falso, { sesion: true }] });
+  ok((await p.textContent('#yo')) === 'Ana', 'muestra el nombre de quien entró');
+  await p.setInputFiles('#archivo', archivo('hola'));
+  await p.waitForSelector('#error');
+  ok((await p.textContent('#error')).includes('El archivo no es un catálogo del Mezclador.'), 'archivo inválido muestra el error');
+  ok(!(await p.isVisible('#confirmar')), 'archivo inválido no deja confirmar');
+  await p.setInputFiles('#archivo', archivo(JSON.stringify(bundle)));
+  await p.waitForSelector('#resumen');
+  const resumen = await p.textContent('#resumen');
+  ok(/1 tropa nueva/.test(resumen) && /1 mezcla nueva/.test(resumen) && /1 mezcla igual/.test(resumen) && /1 mezcla con % distintos/.test(resumen),
+    'el resumen cuenta 1 tropa nueva, 1 nueva, 1 igual y 1 distinta: ' + resumen.replace(/\s+/g, ' '));
+  await captura(p, 'subir');
+  await p.click('#confirmar');
+  await p.waitForSelector('#hecho');
+  const llamadas = await p.evaluate(() => window.__llamadas);
+  ok(llamadas.filter((l) => l[0] === 'aportar').length === 1, 'confirmar llama a aportar una vez');
+  ok(llamadas.find((l) => l[0] === 'aportar')?.[1].mezclas.length === 3, 'manda las 3 mezclas');
+  ok(llamadas.find((l) => l[0] === 'aportar')?.[2]?.['n.png'] === 'iVBORw0KGgo=', 'manda las imágenes del archivo');
+  ok((await p.textContent('#hecho')).includes('2 mezclas nuevas publicadas'), 'muestra el resultado real del servidor');
+  await p.close();
+
+  console.log('Admin');
+  p = await abrir('#/admin', { prueba: [falso, { sesion: true, admin: false }] });
+  ok(await p.isVisible('text=Esta página es solo para el admin.'), 'quien no es admin ve el aviso');
+  ok((await p.textContent('#vista')).includes('u-ana'), 'muestra su id para poder darse de alta');
+  await p.close();
+  p = await abrir('#/admin', { prueba: [falso, { sesion: true, admin: true }] });
+  ok(await p.isVisible('#pendientes >> text=Beto'), 'el admin ve el pendiente de Beto');
+  ok(await p.isVisible('#aportes >> text=Beto'), 'el admin ve el aporte de Beto');
+  await captura(p, 'admin');
+  await p.click('#pendientes button:has-text("Aprobar")');
+  await p.waitForFunction(() => window.__llamadas.some((l) => l[0] === 'aprobar'));
+  await p.click('#aportes button:has-text("Deshacer")');
+  ok(!(await p.evaluate(() => window.__llamadas.some((l) => l[0] === 'deshacer'))), 'deshacer pide confirmación antes');
+  await p.click('#aportes button:has-text("Sí, deshacer")');
+  await p.waitForFunction(() => window.__llamadas.some((l) => l[0] === 'deshacer'));
+  await p.click('#aportes button:has-text("Bloquear")');
+  await p.waitForFunction(() => window.__llamadas.some((l) => l[0] === 'bloquear'));
+  const ll = await p.evaluate(() => window.__llamadas);
+  ok(JSON.stringify(ll.find((l) => l[0] === 'aprobar')) === '["aprobar",7]', 'Aprobar llama a aprobar(7)');
+  ok(JSON.stringify(ll.find((l) => l[0] === 'deshacer')) === '["deshacer",3]', 'Deshacer llama a deshacer(3)');
+  ok(JSON.stringify(ll.find((l) => l[0] === 'bloquear')) === '["bloquear","u-beto",true]', 'Bloquear llama a bloquear(u-beto, true)');
+  await p.close();
 
   ok(errores.length === 0, 'sin errores en la consola' + (errores.length ? ': ' + errores.slice(0, 3).join(' | ') : ''));
   await browser.close();

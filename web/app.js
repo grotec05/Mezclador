@@ -110,7 +110,8 @@ async function cabecera() {
   $('navSubir').hidden = !conectada;
   $('navAdmin').hidden = !admin;
 }
-window.MEZCLADOR = { get datos() { return datos; }, get yo() { return yo; }, get admin() { return admin; }, say, esc, pic, nombre, render, recargar: () => arrancar() };
+window.MEZCLADOR = { get datos() { return datos; }, get yo() { return yo; }, get admin() { return admin; }, say, esc, pic, nombre, render,
+  recargarDatos: async () => { datos = await D.cargar(); idx = window.W.indice(datos); } };
 
 async function arrancar() {
   vista.removeAttribute('data-listo');
@@ -136,5 +137,5 @@ async function arrancar() {
 $('entrar').addEventListener('click', () => D.entrar().catch((e) => say(e.message, true)));
 $('salir').addEventListener('click', async () => { await D.salir(); await cabecera(); render(); });
 window.addEventListener('hashchange', () => { if (datos) render(); });
-arrancar();
+document.addEventListener("DOMContentLoaded", arrancar);
 }

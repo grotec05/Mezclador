@@ -70,3 +70,11 @@ td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertic
 }
 .sub{color:var(--dim);margin:8px 0 0}
 .centro{justify-content:center}
+.error{color:var(--warn);font-weight:700;margin:8px 0 0}
+.error:empty{display:none}
+.lista-simple{margin:0;padding-left:18px}
+code{background:var(--deep);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
+.acciones{white-space:nowrap}
+.acciones span{white-space:normal;display:block;margin-bottom:6px}
+.caja ul{margin:8px 0;padding-left:22px}
+#aportes{overflow-x:auto}
