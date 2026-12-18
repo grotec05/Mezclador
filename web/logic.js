@@ -7,7 +7,9 @@
   const isObj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
 
   const ruta = (hash) => {
-    const partes = String(hash || '').replace(/^#\/?/, '').split('/').map(decodeURIComponent);
+    let partes;
+    try { partes = String(hash || '').replace(/^#\/?/, '').split('/').map(decodeURIComponent); }
+    catch { return { pag: 'inicio' }; }
     const [pag, arg] = partes;
     if (pag === 'tropa' && arg && partes.length === 2) return { pag, id: arg };
     if (pag === 'mezcla' && partes.length === 2) {

@@ -104,3 +104,7 @@ test('imgSrc arma la URL según de dónde viene la imagen', () => {
   assert.equal(W.imgSrc('https://mal.com/x.png', base), null);
   assert.equal(W.imgSrc('subidas/m.png', ''), null);
 });
+
+test('ruta con caracteres mal escritos no rompe: va al inicio', () => {
+  assert.deepEqual(W.ruta('#/tropa/%E0'), { pag: 'inicio' });
+});
