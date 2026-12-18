@@ -77,7 +77,18 @@ Propuesto y sin objeción del usuario (confirmar antes de construir):
 Diseño corto: `docs/2026-12-18-web-wiki-design.md`. El código ahora vive en un repositorio de GitHub.
 `otros/app.py`: una versión aparte en Flask + SQLite que el usuario subió en la sesión del 2026-12-18; no forma parte del plan, quedó de referencia.
 
-Próximo paso: escribir el plan en `docs/plans/` y construir.
+## Estado al 2026-12-18 (rama `web-wiki` en GitHub, todavía sin unir a `main`)
+Plan: `docs/plans/2026-12-18-web-wiki.md`. Hechas las partes 1 a 7:
+- `supabase/`: `schema.sql` (tablas, permisos, `aportar`, funciones de admin), `storage.sql` (bucket de imágenes), `semilla.sql` (catálogo base, generado por `generar_semilla.py`).
+  Pruebas: `PGHOST=... PGPORT=... bash supabase/test/run.sh` contra un Postgres local (`apt-get install postgresql postgresql-contrib`).
+- `web/`: página estática (inicio con buscador y elegir A + B, ficha de tropa, ficha de mezcla, Subir mezclas, Admin). Sin `config.js` funciona en modo demo con `datos/base.json`.
+  Pruebas: `node --test web/logic.test.js` y `node web/revisar.js` (Playwright).
+- `app/`: botón "Bajar de la web" (`web.js`, `web.json`). Pruebas: `npm test` y `node ui/revisar.js` en `app/`.
+- El exe se puede armar en Linux con `npx electron-builder --win portable -c.win.signAndEditExecutable=false` (sin ícono ni metadatos de Windows).
+- Los textos de la web y de la app usan "tú", igual que la app.
+
+Falta (necesita al dueño): parte 8, crear Supabase y la app de Discord, decidir dónde publicar (GitHub Pages pide repositorio público; si no, Cloudflare Pages), publicar con su OK y darlo de alta como admin. Guía: `docs/PUBLICAR.md`.
+Después, parte 9: poner los datos en `app/web.json`, armar el exe nuevo y actualizar `app/dist/LEEME.txt`.
 
 ## Si alguna vez hay que volver a capturar en el juego (ver PROGRESO.md)
 - Nunca tocar MEZCLAR (gasta tropas) ni el botón de gemas que está al lado.
