@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' file: data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mezclador de tropas</title>
+<style>
+@font-face{font-family:Cinzel;font-weight:700;src:url(fonts/cinzel-700.woff2) format("woff2")}
+:root{color-scheme:dark;--bg:#1a0c10;--side:#140a0d;--panel:#26131a;--panel2:#311a22;--line:#4b2b35;--ink:#f6eee8;--dim:#c4afa7;--gold:#f2b84b;--gold2:#c98a1f;--cyan:#5fd6e4;--warn:#ff8a66}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",system-ui,sans-serif}
+button,input{font:inherit;color:inherit}
+button{min-height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);font-weight:600;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--gold)}
+button:disabled{opacity:.45;cursor:default}
+button.main{background:var(--gold);border-color:var(--gold);color:#2a1406}
+button.main:hover{background:#ffc960}
+button.danger{background:transparent;border-color:var(--warn);color:var(--warn)}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+input[type=text],input[type=search]{width:100%;min-height:42px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--side)}
+input::placeholder{color:#8f7a73}
+h1,h2,h3{margin:0;line-height:1.1}
+h1{font:700 22px Cinzel,Georgia,serif;color:var(--gold)}
+h2{font:700 22px Cinzel,Georgia,serif}
+h3{font-size:15px;color:var(--dim);font-weight:600}
+.hint{color:var(--dim);margin:0}
+[hidden]{display:none!important}
+
+.app{display:grid;grid-template-columns:320px minmax(0,1fr);height:100%}
+aside{display:flex;flex-direction:column;background:var(--side);border-right:1px solid var(--line);min-height:0}
+.head{display:grid;gap:12px;padding:18px 16px 12px}
+.list{flex:1;overflow:auto;padding:4px 10px 10px}
+.count{margin:0;padding:10px 16px;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 40px 40px;gap:6px;align-items:center;padding:4px;border-radius:12px}
+.row.on{background:var(--panel)}
+.row .ab{padding:0;min-height:40px;font-weight:800;color:var(--dim)}
+.row .ab.sel{background:var(--gold);border-color:var(--gold);color:#2a1406}
+.name{display:flex;align-items:center;gap:10px;padding:4px 8px 4px 4px;min-height:48px;background:transparent;border-color:transparent;text-align:left;font-weight:600}
+.name span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.th,.big{flex:none;display:grid;place-items:center;overflow:hidden;background:var(--panel2);color:#8f6b74;font:700 18px Cinzel,Georgia,serif;border-radius:9px}
+.th{width:40px;height:40px}
+.th img,.big img{width:100%;height:100%;object-fit:cover}
+
+main{overflow:auto;min-height:0}
+.top{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:12px 24px;background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom:1px solid var(--line)}
+.wrap{max-width:980px;margin:0 auto;padding:24px}
+#banner{display:none;margin:0;padding:12px 24px;background:var(--warn);color:#2a0a04;font-weight:700}
+#banner:not(:empty){display:block}
+
+.pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:20px;align-items:center}
+.slot{display:grid;justify-items:center;gap:8px;padding:18px;min-height:0;border:2px solid var(--line);border-radius:18px;background:var(--panel);text-align:center}
+.slot .big{width:min(100%,170px);aspect-ratio:1;font-size:56px;border-radius:14px}
+.slot b{font:700 19px Cinzel,Georgia,serif}
+.slot small{color:var(--dim);font-size:14px}
+.mid{display:grid;gap:10px;justify-items:center}
+.plus{font:700 44px Cinzel,Georgia,serif;color:var(--gold);line-height:1}
+.mid button{min-width:110px}
+
+.summary{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:28px 0 12px}
+.chip{padding:4px 12px;border-radius:99px;background:var(--panel2);color:var(--dim);font-weight:700;font-size:14px}
+.chip.warn{background:color-mix(in srgb,var(--warn) 22%,var(--panel));color:var(--warn)}
+.results{display:grid;gap:6px}
+.res{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr) 84px 18px 40px;gap:10px;align-items:center;padding:6px 8px;border-radius:12px;background:var(--panel)}
+.bar{height:12px;border-radius:99px;background:var(--side);overflow:hidden}
+.bar i{display:block;height:100%;min-width:3px;border-radius:99px;background:linear-gradient(90deg,var(--gold2),var(--gold))}
+.pct{width:100%;min-height:38px;padding:4px 8px;text-align:right;border-radius:8px;border:1px solid var(--line);background:var(--side);font-weight:700;font-size:16px}
+.unit{color:var(--dim)}
+.x{padding:0;min-height:38px;background:transparent;color:var(--dim)}
+.add{width:100%;margin-top:10px;min-height:52px;border-style:dashed;background:transparent;color:var(--gold);font-weight:700}
+
+.welcome{display:grid;justify-items:center;gap:14px;text-align:center;padding:12vh 24px}
+.welcome h2{font-size:30px;color:var(--gold)}
+.welcome div{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+
+dialog{width:min(620px,calc(100% - 32px));max-height:calc(100% - 32px);padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--ink)}
+dialog::backdrop{background:#000b}
+dialog h2{margin-bottom:14px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btns .grow{flex:1}
+.tgrid{display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px}
+.drop{display:grid;place-items:center;aspect-ratio:1;border:2px dashed var(--line);border-radius:14px;background:var(--side);overflow:hidden;cursor:pointer;color:var(--dim);font-size:14px;text-align:center;padding:0}
+.drop.over{border-color:var(--cyan)}
+.drop img{width:100%;height:100%;object-fit:cover}
+label{display:block;font-weight:600;margin:0 0 6px}
+.note{color:var(--dim);font-size:14px;margin:8px 0 0}
+.err{color:var(--warn);font-size:14px;margin:6px 0 0;min-height:1em}
+.fromBox{margin-top:20px}
+.fromList{display:grid;gap:6px;margin-top:8px;max-height:220px;overflow:auto}
+.from{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;padding:4px 10px 4px 4px;min-height:48px;background:var(--side)}
+.from b{color:var(--gold)}
+.confirm{margin-top:16px;padding:12px 14px;border:1px solid var(--warn);border-radius:12px}
+.confirm p{margin:0}
+#pickGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin-top:14px;max-height:52vh;overflow:auto;padding:2px}
+.pk{display:grid;gap:6px;justify-items:center;padding:8px;min-height:0;background:var(--side);text-align:center;font-size:14px}
+.pk .th{width:100%;height:auto;aspect-ratio:1;font-size:32px}
+.pk.had{opacity:.55}
+.pk span:last-child{overflow-wrap:anywhere}
+
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:none;gap:14px;align-items:center;max-width:calc(100% - 40px);padding:10px 12px 10px 18px;border-radius:12px;background:var(--ink);color:#1a0c10;font-weight:600;box-shadow:0 8px 30px #0008;z-index:9}
+#toast.show{display:flex}
+#toast.err{background:var(--warn)}
+#toast button{min-height:34px;background:#1a0c10;color:var(--ink);border:0}
+@media (max-width:1000px){.app{grid-template-columns:270px minmax(0,1fr)}.res{grid-template-columns:minmax(120px,180px) minmax(0,1fr) 76px 18px 40px}.mid button{min-width:0}}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .25s}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside aria-label="Catálogo">
+    <div class="head">
+      <h1>Mezclador de tropas</h1>
+      <button class="main" id="newT" type="button">+ Nueva tropa</button>
+      <input type="search" id="q" placeholder="Buscar tropa (Ctrl+F)" aria-label="Buscar tropa">
+    </div>
+    <div class="list" id="list"></div>
+    <p class="count" id="count"></p>
+  </aside>
+
+  <main>
+    <div class="top">
+      <button id="undo" type="button" title="Ctrl+Z">Deshacer</button>
+      <button id="exp" type="button">Exportar catálogo</button>
+      <button id="imp" type="button">Importar catálogo</button>
+      <button id="folder" type="button">Abrir carpeta de datos</button>
+    </div>
+    <p id="banner" role="alert"></p>
+
+    <section class="welcome" id="welcome" hidden>
+      <h2>Tu catálogo está vacío</h2>
+      <p class="hint">Crea tu primera tropa con su nombre e imagen, o importa el catálogo que te pasó otra persona.</p>
+      <div><button class="main" id="wNew" type="button">+ Nueva tropa</button><button id="wImp" type="button">Importar catálogo</button></div>
+    </section>
+
+    <section class="wrap" id="mix" hidden aria-label="Mezcla">
+      <div class="pair">
+        <button class="slot" id="slotA" type="button"></button>
+        <div class="mid">
+          <span class="plus" aria-hidden="true">+</span>
+          <button id="swap" type="button" title="Invertir A y B">⇄ Invertir</button>
+          <button id="clear" type="button">Limpiar</button>
+        </div>
+        <button class="slot" id="slotB" type="button"></button>
+      </div>
+      <div class="summary" id="summary"></div>
+      <div class="results" id="results"></div>
+      <button class="add" id="addRes" type="button">+ Agregar resultado</button>
+    </section>
+  </main>
+</div>
+
+<dialog id="dlgPick" aria-labelledby="pickTitle">
+  <h2 id="pickTitle">Elegir tropa</h2>
+  <input type="search" id="pickQ" placeholder="Buscar" aria-label="Buscar tropa">
+  <div id="pickGrid"></div>
+  <div class="btns">
+    <button id="pickNew" type="button">+ Nueva tropa</button>
+    <span class="grow"></span>
+    <button data-act="close" type="button">Cancelar</button>
+  </div>
+</dialog>
+
+<dialog id="dlgTropa" aria-labelledby="tTitle">
+  <form id="fTropa">
+    <h2 id="tTitle">Nueva tropa</h2>
+    <div class="tgrid">
+      <div>
+        <button class="drop" id="tDrop" type="button" aria-label="Elegir imagen"></button>
+        <input type="file" id="tFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+        <p class="note">Toca para elegir, arrastra una imagen o pégala con Ctrl+V.</p>
+      </div>
+      <div>
+        <label for="tName">Nombre</label>
+        <input type="text" id="tName" maxlength="80" autocomplete="off" required>
+        <p class="err" id="tErr" role="alert"></p>
+        <div class="fromBox" id="tFromBox">
+          <h3>¿De dónde sale?</h3>
+          <div class="fromList" id="tFrom"></div>
+        </div>
+      </div>
+    </div>
+    <div class="confirm" id="tConfirm" hidden>
+      <p id="tConfirmText"></p>
+      <div class="btns"><button class="danger" type="button" id="delYes">Sí, borrar</button><button type="button" id="delNo">No</button></div>
+    </div>
+    <div class="btns">
+      <button class="danger" type="button" id="tDel">Borrar tropa</button>
+      <span class="grow"></span>
+      <button type="button" data-act="close">Cancelar</button>
+      <button class="main" type="submit" id="tSave">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlgImp" aria-labelledby="impTitle">
+  <h2 id="impTitle">Importar catálogo</h2>
+  <p id="impText"></p>
+  <p class="hint"><b>Combinar</b> suma lo nuevo a tu catálogo: las tropas con el mismo nombre se unen y los porcentajes importados reemplazan a los tuyos en esas mezclas. <b>Reemplazar</b> borra tu catálogo y deja solo el importado. En los dos casos, antes se guarda una copia en la carpeta de datos.</p>
+  <div class="btns">
+    <button class="main" id="impMerge" type="button">Combinar</button>
+    <button class="danger" id="impReplace" type="button">Reemplazar</button>
+    <span class="grow"></span>
+    <button data-act="close" type="button">Cancelar</button>
+  </div>
+</dialog>
+
+<div id="toast" role="status"><span id="toastText"></span><button id="toastUndo" type="button">Deshacer</button></div>
+
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

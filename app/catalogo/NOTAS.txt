@@ -1,0 +1,2 @@
+# nombre inferido (tooltip cortado): Draggy sacromuerte de 2 cabezas
+Mascota del gladiador sacerdote: tooltip truncado ('...sacerd'), nombre inferido

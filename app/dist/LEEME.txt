@@ -1,0 +1,31 @@
+MEZCLADOR DE TROPAS
+===================
+
+Abrirlo
+- Doble clic en Mezclador.exe. No hace falta instalar nada.
+- La primera vez Windows puede mostrar "Windows protegió su PC".
+  Toca "Más información" y después "Ejecutar de todas formas".
+  (Aparece porque el programa no tiene firma digital paga; es normal.)
+- Puede tardar unos segundos en abrir la primera vez.
+
+Dónde se guardan tus datos
+- En Documentos\Mezclador: el archivo datos.json y la carpeta imagenes.
+- Cada persona tiene su propio catálogo en su PC.
+- Para hacer una copia de seguridad, copia esa carpeta entera.
+
+Pasar tu catálogo a otra persona
+- En la app: "Exportar catálogo". Se crea un archivo .mezclador con todas
+  tus tropas, mezclas e imágenes.
+- La otra persona abre su app y usa "Importar catálogo":
+  - Combinar: suma lo nuevo a lo que ya tiene (las tropas con el mismo
+    nombre se unen).
+  - Reemplazar: deja solo el catálogo importado.
+  - En los dos casos, antes se guarda una copia del catálogo anterior en
+    Documentos\Mezclador\copias.
+
+Atajos
+- Ctrl+Z deshace el último cambio.
+- Ctrl+F busca en el catálogo.
+- En la ventana de una tropa puedes pegar una imagen con Ctrl+V
+  (por ejemplo, un recorte de pantalla) o arrastrarla.
+- Al escribir porcentajes, Enter pasa al siguiente.

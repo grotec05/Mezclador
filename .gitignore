@@ -1,0 +1,5 @@
+node_modules/
+app/dist/*.exe
+app/dist/win-unpacked/
+*.db
+__pycache__/

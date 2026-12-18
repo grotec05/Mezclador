@@ -1,0 +1,24 @@
+{
+  "name": "mezclador",
+  "productName": "Mezclador de tropas",
+  "version": "1.0.0",
+  "description": "Registro de mezclas de tropas",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test store.test.js ui/logic.test.js",
+    "dist": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "45.4.1",
+    "electron-builder": "26.18.1"
+  },
+  "build": {
+    "appId": "app.mezclador.tropas",
+    "productName": "Mezclador de tropas",
+    "files": ["main.js", "preload.js", "store.js", "ui/**/*", "!**/*.test.js"],
+    "win": { "target": "portable" },
+    "portable": { "artifactName": "Mezclador.exe" }
+  }
+}

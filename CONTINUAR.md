@@ -1,0 +1,87 @@
+# Mezclador de tropas — cómo seguir en esta PC
+
+**Para vos (el dueño del proyecto):**
+1. Descomprimí este .zip en una carpeta, por ejemplo `Documentos\Mezclador-codigo`.
+   No uses `Documentos\Mezclador`: ahí guarda sus datos la app.
+2. Abrí la app de Claude, pestaña **Code**, y elegí esa carpeta.
+3. Escribile a Claude: **"Leé CONTINUAR.md y seguimos con la web"**.
+
+---
+
+**Para Claude (notas de la sesión anterior, 2026-12-13 a 2026-12-18):**
+
+## El usuario
+- Habla español: respondé siempre en español, simple y sin jerga. No es técnico; describe lo que quiere lograr y deja el "cómo" a Claude.
+- Juega Empires Reborn (https://empires.socialreborn.com/client/), que tiene un "Mezclador de Almas":
+  tropa A + tropa B da una de N tropas posibles, cada una con su %.
+
+## Qué hay en esta carpeta
+- `mezclador/`: primera versión, página web suelta (ya no se usa; quedó como referencia).
+- `app/`: la app de escritorio (Electron). Cada persona tiene su catálogo en `Documentos\Mezclador`
+  (`datos.json` + `imagenes/` + `copias/`).
+  - `main.js`, `preload.js`, `store.js` (archivos de datos, importar y exportar), `ui/` (pantalla), `ui/logic.js` (lógica pura, con `mergeImport`).
+  - Pruebas: `npm test`. Para armar el exe: `npm install` y después `npm run dist`, que genera `dist/Mezclador.exe`, portable, de unos 110 MB.
+    Si npm saltea el postinstall de electron, correr `node node_modules/electron/install.js`.
+  - Para mandar el exe se partió en 4 partes de 28 MB más `unir.bat` (`copy /b`), por el límite de tamaño al enviar archivos.
+  - `dist/LEEME.txt`: instrucciones para quien recibe el exe.
+- `app/catalogo/`: datos sacados del juego.
+  - `tropas.mezclador`: las 72 tropas del usuario, con nombre e imagen.
+  - `catalogo-completo.mezclador`: 194 tropas y 266 mezclas con sus %. Es el archivo final; ya se lo mandé.
+  - `mezclas.tsv`: datos crudos (`A	B	capturas	nombre=pct|...`). `construir.py` arma el catálogo a partir de él.
+    Las capturas de pantalla que usan `construir.py` y `cartas.py` (unos 67 MB) quedaron en la otra PC y no vienen en este zip.
+  - `PROGRESO.md`: cómo se capturaron las mezclas en el juego, más las reglas de seguridad.
+  - `NOTAS.txt`: nombres de tropa inferidos porque el cartel se veía cortado.
+- `docs/`: diseño y planes de la app.
+
+## Formato del catálogo (.mezclador)
+`{v:1, tropas:{id:{nombre,img}}, mezclas:{"idA+idB" (ordenados):{a,b,res:[{t:id,p:número}]}}, imagenes:{"nombre.png": base64}}`.
+Los nombres de imagen tienen que cumplir `^[a-z0-9-]+\.(png|jpe?g|webp|gif)$`.
+Al importar, "Combinar" une las tropas por nombre (sin tildes ni mayúsculas), y en una misma mezcla los % que llegan reemplazan a los propios.
+"Combinar" y "Reemplazar" guardan antes una copia en `copias/`.
+
+## Hecho
+- App de escritorio con catálogo propio por persona, imágenes, deshacer, exportar e importar.
+- Catálogo completo sacado del juego (194 tropas, 266 mezclas).
+  "Caballero real" no se mezcla con ninguna tropa del usuario.
+  Nombres inferidos: "Esbirro del dios Génesis de la tierra", "Draggy sacromuerte de 2 cabezas",
+  "Jinete de dragón I", "Mascota del gladiador sacerdote".
+- Combinar ahora guarda copia antes, igual que Reemplazar. Ya se mandó el exe nuevo.
+
+## Pendiente: web pública / wiki (está en diseño, todavía no se construyó nada)
+Lo que pidió el usuario:
+- Una web pública, gratis y de libre acceso.
+- Que guarde las mezclas que agreguen los demás.
+- Que la app se sincronice con la web y, cuando el usuario lo pida, baje lo nuevo.
+- Que con todo eso se arme una wiki completa.
+
+Propuesto y sin objeción del usuario (confirmar antes de construir):
+- **Mirar** no pide cuenta. **Aportar** sí pide cuenta.
+- **Botones de la app:**
+  - "Bajar de la web" no pide usuario: muestra cuántas tropas y mezclas nuevas hay y las combina con `mergeImport`, guardando copia antes.
+  - Subir: exportar el `.mezclador` desde la app y subirlo en la web con la cuenta. Así la app sigue sin login.
+- **Moderación:** las mezclas nuevas se publican al instante. Si alguien sube % distintos para una mezcla que ya existe, queda en "pendientes" hasta que el admin (el usuario) apruebe.
+  El admin puede borrar, deshacer y bloquear usuarios.
+  Motivo: el juego muestra los mismos % a todos, así que dos datos distintos para la misma mezcla son un error.
+- **Páginas de la wiki:** buscador; ficha por tropa (imagen, de qué mezclas sale y con qué %, con qué se mezcla); ficha por mezcla A + B.
+  La web arranca con las 266 mezclas de `catalogo-completo.mezclador`.
+- **Hosting gratis:**
+  - La página y las imágenes del catálogo base en Cloudflare Pages (tráfico ilimitado) o GitHub Pages.
+  - Datos, usuarios e imágenes subidas en Supabase, plan gratis: 50.000 usuarios activos por mes, 500 MB de base de datos, 1 GB de archivos, 5 GB de tráfico por mes.
+    Se pausa tras una semana sin actividad; se reactiva gratis.
+- **Login:** solo con **Discord** (respondido el 2026-12-18).
+- **Cuentas:** las crea el usuario (Supabase, Cloudflare o GitHub, y la app de desarrollador de Google o Discord). Claude lo guía paso a paso.
+  Publicar la web es una acción pública: pedir su OK antes.
+- **Nota que ya se le dio:** las imágenes son del juego, y el dueño podría pedir que se saquen.
+
+**Confirmado el 2026-12-18:** login solo Discord; moderación como arriba (pendientes los % distintos, aprueba el admin).
+Diseño corto: `docs/2026-12-18-web-wiki-design.md`. El código ahora vive en un repositorio de GitHub.
+`otros/app.py`: una versión aparte en Flask + SQLite que el usuario subió en la sesión del 2026-12-18; no forma parte del plan, quedó de referencia.
+
+Próximo paso: escribir el plan en `docs/plans/` y construir.
+
+## Si alguna vez hay que volver a capturar en el juego (ver PROGRESO.md)
+- Nunca tocar MEZCLAR (gasta tropas) ni el botón de gemas que está al lado.
+- En "Posibles resultados" nunca tocar una carta ni su ELEGIR, porque gasta cash. Solo pasar el mouse, usar las flechas y la X.
+- No tocar el cartel "Hay una versión nueva del juego".
+- No usar JavaScript en la pestaña del juego. Si aparece "Juego en pausa: cierra las herramientas de desarrollador", parar.
+- No ingresar contraseñas: el usuario inicia sesión él mismo.

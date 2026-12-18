@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mezclador de tropas</title>
+<meta name="claude:search" content="Registro de mezclas de tropas: eliges dos tropas de tu catálogo y ves qué tropas pueden salir y con qué probabilidad. Cargas a mano cada tropa con nombre e imagen y cada resultado con su porcentaje. Pantalla oscura de estilo fantástico, con dos ranuras y una cuadrícula de resultados, parecida a una calculadora de fusiones o de alquimia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Nunito+Sans:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1d0b10;--deep:#12060a;--panel:#2c1219;--line:#4a2430;--ink:#f6ece4;--dim:#c9b2a8;--gold:#f0b545;--cyan:#46d6e6;--warn:#ff7a59}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,6vw,48px);color:var(--gold)}
+h2{font-size:clamp(22px,3.5vw,28px)}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--deep);padding-bottom:20px}
+header p{margin:8px 0 0;color:var(--dim)}
+#mix{background:radial-gradient(ellipse at 50% 0,#4a1a26,var(--bg) 70%)}
+#cat{background:var(--deep)}
+button,input{font:inherit}
+button{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:700;cursor:pointer}
+button:hover{border-color:var(--gold)}
+button.main{background:var(--gold);color:#2a1206;border-color:var(--gold)}
+button.danger{background:transparent;color:var(--warn);border-color:var(--warn)}
+button:focus-visible,input:focus-visible,.card:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+button:disabled{opacity:.5;cursor:not-allowed}
+input[type=text],input[type=search]{width:100%;min-height:44px;padding:8px 12px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:var(--deep);color:var(--ink)}
+label{display:block;font-weight:700;margin:14px 0 6px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(10px,3vw,32px);align-items:center;max-width:720px;margin:24px auto 0}
+.plus{font:700 clamp(32px,6vw,52px) Cinzel,serif;color:var(--gold)}
+.slot{display:grid;justify-items:center;gap:10px;padding:14px;border-radius:16px;background:var(--panel);border:2px solid var(--line);text-align:center;cursor:pointer;color:var(--ink)}
+.slot:hover{border-color:var(--gold)}
+.slot .pic{width:min(100%,180px)}
+.slot b{font-size:18px}
+.slot small{color:var(--dim)}
+.pic{aspect-ratio:1;width:100%;border-radius:12px;background:var(--deep);display:grid;place-items:center;overflow:hidden;font:700 40px Cinzel,serif;color:var(--line)}
+.pic img{width:100%;height:100%;object-fit:cover}
+.sum{text-align:center;margin:28px 0 18px}
+.sum h2{color:var(--ink)}
+.sum p{margin:6px 0 0;color:var(--dim)}
+.sum .off{color:var(--warn);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
+.card{display:grid;gap:6px;padding:8px;border-radius:12px;background:var(--panel);border:1px solid var(--line);color:var(--ink);text-align:center;cursor:pointer;font:inherit;min-height:44px}
+.card:hover{border-color:var(--gold)}
+.card span{font-weight:700;font-size:14px;overflow-wrap:anywhere}
+.card .pct{justify-self:center;padding:2px 10px;border-radius:99px;background:var(--cyan);color:#062228;font-weight:800;font-size:14px}
+.card.add{place-content:center;border-style:dashed;color:var(--gold);font-weight:800;min-height:160px}
+.empty{text-align:center;color:var(--dim);padding:24px 0}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
+.bar h2{flex:1 1 200px}
+.bar input{flex:1 1 220px;width:auto}
+#msg{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);max-width:calc(100% - 32px);padding:10px 16px;border-radius:10px;background:var(--gold);color:#2a1206;font-weight:700;display:none;z-index:9}
+#msg.show{display:block}
+#msg.err{background:var(--warn)}
+#banner{display:none;background:var(--warn);color:#2a0a04;font-weight:700;padding:12px max(5vw,16px)}
+dialog{width:min(560px,calc(100% - 24px));max-height:calc(100% - 24px);padding:20px;border-radius:16px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+dialog::backdrop{background:#000a}
+dialog h2{font-size:22px;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.row .grow{flex:1}
+#tPrev{width:120px;margin-top:10px}
+#pickGrid{margin-top:14px;max-height:55vh;overflow:auto;padding:2px}
+#pickGrid .grid,#pickGrid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
+.note{color:var(--dim);font-size:14px;margin:6px 0 0}
+.confirm{margin-top:16px;padding:12px;border-radius:10px;border:1px solid var(--warn)}
+.confirm p{margin:0}
+@media (max-width:480px){.grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.slot{padding:10px}}
+</style>
+</head>
+<body>
+<div id="banner" role="alert"></div>
+
+<header class="band"><div class="wrap">
+  <h1>Mezclador de tropas</h1>
+  <p>Elige dos tropas y mira todo lo que puede salir de la mezcla.</p>
+  <p id="sub"></p>
+</div></header>
+
+<section id="mix" class="band" aria-label="Mezcla"><div class="wrap">
+  <div class="pair">
+    <button class="slot" id="slotA" data-act="pickA" type="button"></button>
+    <div class="plus" aria-hidden="true">+</div>
+    <button class="slot" id="slotB" data-act="pickB" type="button"></button>
+  </div>
+  <div class="sum" id="sum"></div>
+  <div id="results"></div>
+</div></section>
+
+<section id="cat" class="band" aria-label="Catálogo"><div class="wrap">
+  <div class="bar">
+    <h2 id="catTitle">Catálogo</h2>
+    <input type="search" id="catQ" placeholder="Buscar tropa" aria-label="Buscar tropa en el catálogo">
+    <button class="main" data-act="newTropa" type="button">Nueva tropa</button>
+  </div>
+  <div id="catGrid"></div>
+</div></section>
+
+<dialog id="dlgPick" aria-labelledby="pickTitle">
+  <h2 id="pickTitle">Elegir tropa</h2>
+  <input type="search" id="pickQ" placeholder="Buscar" aria-label="Buscar tropa">
+  <div id="pickGrid" class="grid"></div>
+  <div class="row">
+    <button data-act="pickNew" type="button">Nueva tropa</button>
+    <span class="grow"></span>
+    <button data-act="close" type="button">Cancelar</button>
+  </div>
+</dialog>
+
+<dialog id="dlgTropa" aria-labelledby="tTitle">
+  <form id="fTropa">
+    <h2 id="tTitle">Nueva tropa</h2>
+    <label for="tName">Nombre</label>
+    <input type="text" id="tName" required maxlength="80" autocomplete="off">
+    <label for="tFile">Imagen</label>
+    <input type="file" id="tFile" accept="image/png,image/jpeg,image/webp,image/gif">
+    <p class="note" id="tFileNote"></p>
+    <div class="pic" id="tPrev"></div>
+    <div class="confirm" id="tConfirm" hidden>
+      <p id="tConfirmText"></p>
+      <div class="row"><button class="danger" type="button" data-act="delYes">Sí, borrar</button><button type="button" data-act="delNo">No</button></div>
+    </div>
+    <div class="row">
+      <button class="danger" type="button" id="tDel" data-act="delAsk">Borrar</button>
+      <span class="grow"></span>
+      <button type="button" data-act="close">Cancelar</button>
+      <button class="main" type="submit" id="tSave">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlgRes" aria-labelledby="rTitle">
+  <form id="fRes">
+    <h2 id="rTitle">Resultado</h2>
+    <div class="pic" id="rPic" style="width:120px"></div>
+    <label for="rPct">Probabilidad (%)</label>
+    <input type="text" id="rPct" inputmode="decimal" autocomplete="off" placeholder="Ej.: 15,03">
+    <p class="note" id="rErr" role="alert"></p>
+    <div class="row">
+      <button class="danger" type="button" id="rDel" data-act="resDel">Quitar</button>
+      <span class="grow"></span>
+      <button type="button" data-act="close">Cancelar</button>
+      <button class="main" type="submit">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="msg" role="status"></div>
+
+<script>
+// Pure helpers shared by the page (global L) and the Node tests.
+(function (root) {
+  const pairKey = (a, b) => [a, b].sort().join('+');
+
+  const parsePct = (s) => {
+    const t = String(s ?? '').trim().replace(',', '.');
+    if (!/^\d+(\.\d+)?$/.test(t)) return null;
+    const n = Number(t);
+    return n <= 100 ? n : null;
+  };
+
+  const fmtPct = (n) => n.toLocaleString('es', { maximumFractionDigits: 2 }) + ' %';
+
+  // Rounded so 15.03 + 14.81 + ... doesn't show float noise.
+  const sumPct = (res) => Math.round(res.reduce((s, r) => s + r.p, 0) * 100) / 100;
+
+  const upsertResult = (res, t, p) =>
+    [...res.filter((r) => r.t !== t), { t, p }].sort((x, y) => y.p - x.p);
+
+  const stripTropa = (mezclas, t) => {
+    const del = [], upd = [];
+    for (const m of mezclas) {
+      if (m.a === t || m.b === t) del.push(m.id);
+      else if (m.res.some((r) => r.t === t)) upd.push({ id: m.id, res: m.res.filter((r) => r.t !== t) });
+    }
+    return { del, upd };
+  };
+
+  const L = { pairKey, parsePct, fmtPct, sumPct, upsertResult, stripTropa };
+  if (typeof module !== 'undefined') module.exports = L;
+  else root.L = L;
+})(this);
+</script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+const tropas = new Map(), mezclas = new Map();
+const blobUrls = new Map(), imgUrl = (id) => blobUrls.get(id) || '/_blob/' + id;
+let db = null, assets = null, selA = '', selB = '', pickCb = null, editId = null, resT = null, loaded = 0;
+
+try { [selA, selB] = JSON.parse(localStorage.getItem('mezclador.sel') || '["",""]'); } catch {}
+const saveSel = () => { try { localStorage.setItem('mezclador.sel', JSON.stringify([selA, selB])); } catch {} };
+
+let msgT;
+const say = (text, err) => {
+  const m = $('msg'); m.textContent = text; m.className = 'show' + (err ? ' err' : '');
+  clearTimeout(msgT); msgT = setTimeout(() => (m.className = ''), 3500);
+};
+const fail = (e) => say(e?.code === 'invalid_argument' ? 'No tienes permiso para guardar cambios aquí.' : 'No se pudo guardar: ' + (e?.message || e), true);
+const banner = (text) => { const b = $('banner'); b.textContent = text; b.style.display = text ? 'block' : 'none'; };
+
+const pic = (t) => t?.img
+  ? `<div class="pic"><img src="${esc(imgUrl(t.img))}" alt=""></div>`
+  : `<div class="pic" aria-hidden="true">${esc((t?.nombre || '?').slice(0, 1).toUpperCase())}</div>`;
+const byName = (a, b) => a[1].nombre.localeCompare(b[1].nombre, 'es');
+const filtered = (q) => [...tropas].filter(([, t]) => t.nombre.toLowerCase().includes(q.trim().toLowerCase())).sort(byName);
+const tropaCards = (list, act) => list.map(([id, t]) =>
+  `<button class="card" type="button" data-act="${act}" data-id="${esc(id)}">${pic(t)}<span>${esc(t.nombre)}</span></button>`).join('');
+
+function renderSlot(el, id, label) {
+  const t = tropas.get(id);
+  el.innerHTML = t
+    ? `${pic(t)}<b>${esc(t.nombre)}</b><small>${label} · cambiar</small>`
+    : `<div class="pic" aria-hidden="true">?</div><b>${label}</b><small>Elegir del catálogo</small>`;
+  el.setAttribute('aria-label', t ? `${label}: ${t.nombre}. Cambiar` : `Elegir ${label}`);
+}
+
+function render() {
+  if (selA && !tropas.has(selA) && loaded > 1) selA = '';
+  if (selB && !tropas.has(selB) && loaded > 1) selB = '';
+  renderSlot($('slotA'), selA, 'Tropa A');
+  renderSlot($('slotB'), selB, 'Tropa B');
+
+  const sum = $('sum'), out = $('results');
+  if (!selA || !selB) {
+    sum.innerHTML = '';
+    out.innerHTML = `<p class="empty">${tropas.size ? 'Elige dos tropas para ver qué puede salir.' : 'Empieza creando tropas en el catálogo de abajo.'}</p>`;
+  } else {
+    const res = (mezclas.get(L.pairKey(selA, selB))?.res || []).filter((r) => tropas.has(r.t));
+    const total = L.sumPct(res), diff = Math.round((100 - total) * 100) / 100;
+    sum.innerHTML = res.length
+      ? `<h2>Pueden salir ${res.length} ${res.length === 1 ? 'tropa' : 'tropas'}</h2>
+         <p>Suma de probabilidades: <span class="${diff ? 'off' : ''}">${L.fmtPct(total)}${diff > 0 ? ` · faltan ${L.fmtPct(diff)}` : diff < 0 ? ` · sobran ${L.fmtPct(-diff)}` : ''}</span></p>`
+      : `<h2>Sin resultados cargados</h2><p>Agrega las tropas que pueden salir de esta pareja.</p>`;
+    out.innerHTML = `<div class="grid">${res.map((r) => {
+      const t = tropas.get(r.t);
+      return `<button class="card" type="button" data-act="editRes" data-id="${esc(r.t)}" aria-label="${esc(t.nombre)}, ${L.fmtPct(r.p)}. Editar">${pic(t)}<span>${esc(t.nombre)}</span><b class="pct">${L.fmtPct(r.p)}</b></button>`;
+    }).join('')}<button class="card add" type="button" data-act="addRes">+ Agregar resultado</button></div>`;
+  }
+
+  $('catTitle').textContent = `Catálogo (${tropas.size})`;
+  const list = filtered($('catQ').value);
+  $('catGrid').innerHTML = tropas.size
+    ? (list.length ? `<div class="grid">${tropaCards(list, 'editTropa')}</div>` : '<p class="empty">Ninguna tropa coincide con la búsqueda.</p>')
+    : `<p class="empty">${loaded > 1 ? 'Todavía no hay tropas. Crea la primera con su nombre e imagen.' : 'Cargando…'}</p>`;
+  if ($('dlgPick').open) renderPick();
+}
+
+function renderPick() {
+  const list = filtered($('pickQ').value);
+  $('pickGrid').innerHTML = list.length ? tropaCards(list, 'pickOne') : `<p class="empty">${tropas.size ? 'Ninguna coincide.' : 'El catálogo está vacío.'}</p>`;
+}
+
+function openPick(title, cb) {
+  pickCb = cb; $('pickTitle').textContent = title; $('pickQ').value = '';
+  renderPick(); $('dlgPick').showModal(); $('pickQ').focus();
+}
+
+function openTropa(id, after) {
+  editId = id; tropaAfter = after || null;
+  const t = id ? tropas.get(id) : null;
+  $('tTitle').textContent = t ? 'Editar tropa' : 'Nueva tropa';
+  $('tName').value = t?.nombre || '';
+  $('tFile').value = '';
+  $('tPrev').innerHTML = t?.img ? `<img src="${esc(imgUrl(t.img))}" alt="">` : '';
+  $('tDel').hidden = !t; $('tConfirm').hidden = true;
+  $('tFile').disabled = !assets;
+  $('tFileNote').textContent = assets ? 'PNG, JPG, WEBP o GIF.' : 'Solo quien edita la página puede subir imágenes.';
+  $('dlgTropa').showModal(); $('tName').focus();
+}
+let tropaAfter = null;
+
+function openRes(t) {
+  resT = t;
+  const cur = (mezclas.get(L.pairKey(selA, selB))?.res || []).find((r) => r.t === t);
+  const tr = tropas.get(t);
+  $('rTitle').textContent = tr.nombre;
+  $('rPic').innerHTML = tr.img ? `<img src="${esc(imgUrl(tr.img))}" alt="">` : esc(tr.nombre.slice(0, 1).toUpperCase());
+  $('rPct').value = cur ? String(cur.p).replace('.', ',') : '';
+  $('rErr').textContent = '';
+  $('rDel').hidden = !cur;
+  $('dlgRes').showModal(); $('rPct').focus();
+}
+
+async function saveMezcla(res) {
+  const key = L.pairKey(selA, selB), [a, b] = [selA, selB].sort(), ref = db.doc('mezclas/' + key);
+  await (res.length ? ref.set({ a, b, res }) : ref.delete());
+}
+
+const mixList = () => [...mezclas].map(([id, m]) => ({ id, a: m.a, b: m.b, res: m.res || [] }));
+
+document.addEventListener('click', async (e) => {
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  const act = el.dataset.act, id = el.dataset.id;
+  const needDb = ['newTropa', 'editTropa', 'addRes', 'editRes', 'pickNew'];
+  if (!db && needDb.includes(act)) return say('Inicia sesión en Claude para usar la base de datos.', true);
+
+  if (act === 'pickA' || act === 'pickB') {
+    const side = act === 'pickA' ? 'A' : 'B';
+    openPick('Elegir tropa ' + side, (t) => { if (side === 'A') selA = t; else selB = t; saveSel(); render(); });
+  } else if (act === 'pickOne') {
+    $('dlgPick').close(); pickCb?.(id);
+  } else if (act === 'pickNew') {
+    const cb = pickCb; $('dlgPick').close(); openTropa(null, cb);
+  } else if (act === 'close') {
+    el.closest('dialog').close();
+  } else if (act === 'newTropa') {
+    openTropa(null);
+  } else if (act === 'editTropa') {
+    openTropa(id);
+  } else if (act === 'addRes') {
+    openPick('Agregar resultado', (t) => openRes(t));
+  } else if (act === 'editRes') {
+    openRes(id);
+  } else if (act === 'resDel') {
+    const res = (mezclas.get(L.pairKey(selA, selB))?.res || []).filter((r) => r.t !== resT);
+    try { await saveMezcla(res); $('dlgRes').close(); say('Resultado quitado.'); } catch (err) { fail(err); }
+  } else if (act === 'delAsk') {
+    const { del, upd } = L.stripTropa(mixList(), editId);
+    const n = del.length + upd.length;
+    $('tConfirmText').textContent = n
+      ? `¿Borrar esta tropa? Se usa en ${n} ${n === 1 ? 'mezcla' : 'mezclas'}: se quitará de ${n === 1 ? 'ella' : 'ellas'}. No se puede deshacer.`
+      : '¿Borrar esta tropa? No se puede deshacer.';
+    $('tConfirm').hidden = false;
+  } else if (act === 'delNo') {
+    $('tConfirm').hidden = true;
+  } else if (act === 'delYes') {
+    const t = tropas.get(editId), { del, upd } = L.stripTropa(mixList(), editId);
+    el.disabled = true;
+    try {
+      for (const k of del) await db.doc('mezclas/' + k).delete();
+      for (const u of upd) await db.doc('mezclas/' + u.id).update({ res: u.res });
+      await db.doc('tropas/' + editId).delete();
+      if (t?.img && assets) assets.delete(t.img).catch(() => {});
+      if (selA === editId) selA = ''; if (selB === editId) selB = ''; saveSel();
+      $('dlgTropa').close(); say('Tropa borrada.');
+    } catch (err) { fail(err); } finally { el.disabled = false; }
+  }
+});
+
+$('tFile').addEventListener('change', () => {
+  const f = $('tFile').files[0];
+  if (f) $('tPrev').innerHTML = `<img src="${URL.createObjectURL(f)}" alt="">`;
+});
+
+$('fTropa').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const nombre = $('tName').value.trim();
+  if (!nombre) return $('tName').focus();
+  const f = $('tFile').files[0], old = editId ? tropas.get(editId) : null;
+  $('tSave').disabled = true;
+  try {
+    let img = old?.img || '';
+    if (f) {
+      try { img = (await assets.upload(f)).id; }
+      catch (err) { say('No se pudo subir la imagen: ' + (err?.message || err), true); return; }
+    }
+    let id = editId;
+    if (id) await db.doc('tropas/' + id).set({ nombre, img });
+    else id = (await db.collection('tropas').add({ nombre, img })).id;
+    tropas.set(id, { nombre, img }); // the snapshot may arrive after tropaAfter needs it
+    if (f && old?.img && old.img !== img) assets.delete(old.img).catch(() => {});
+    $('dlgTropa').close(); say('Tropa guardada.');
+    tropaAfter?.(id); tropaAfter = null;
+  } catch (err) { fail(err); } finally { $('tSave').disabled = false; }
+});
+
+$('fRes').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const p = L.parsePct($('rPct').value);
+  if (p === null) { $('rErr').textContent = 'Escribe un número entre 0 y 100, por ejemplo 15,03.'; return; }
+  const res = L.upsertResult(mezclas.get(L.pairKey(selA, selB))?.res || [], resT, p);
+  try { await saveMezcla(res); $('dlgRes').close(); } catch (err) { fail(err); }
+});
+
+$('catQ').addEventListener('input', render);
+$('pickQ').addEventListener('input', renderPick);
+
+render();
+
+// Opened as a plain file (no Claude): same db/assets surface, kept in this browser's IndexedDB.
+async function localStore() {
+  const idb = await new Promise((ok, ko) => {
+    const r = indexedDB.open('mezclador', 1);
+    r.onupgradeneeded = () => { r.result.createObjectStore('docs'); r.result.createObjectStore('blobs'); };
+    r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error);
+  });
+  const tx = (store, mode, fn) => new Promise((ok, ko) => {
+    const t = idb.transaction(store, mode), req = fn(t.objectStore(store));
+    t.oncomplete = () => ok(req.result); t.onerror = () => ko(t.error);
+  });
+  const docs = new Map(), subs = {};
+  const [dk, dv, bk, bv] = [await tx('docs', 'readonly', (s) => s.getAllKeys()), await tx('docs', 'readonly', (s) => s.getAll()),
+    await tx('blobs', 'readonly', (s) => s.getAllKeys()), await tx('blobs', 'readonly', (s) => s.getAll())];
+  dk.forEach((k, i) => docs.set(k, dv[i]));
+  bk.forEach((k, i) => blobUrls.set(k, URL.createObjectURL(bv[i])));
+  const emit = (c) => {
+    const list = [...docs].filter(([k]) => k.startsWith(c + '/')).map(([k, d]) => ({ id: k.slice(c.length + 1), exists: true, data: () => d, metadata: { fromCache: false } }));
+    (subs[c] || []).forEach((f) => f({ docs: list, metadata: { fromCache: false } }));
+  };
+  const put = async (p, d) => {
+    await tx('docs', 'readwrite', (s) => (d ? s.put(d, p) : s.delete(p)));
+    if (d) docs.set(p, d); else docs.delete(p);
+    emit(p.split('/')[0]);
+  };
+  const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  return {
+    db: {
+      collection: (c) => ({
+        onSnapshot(f) { (subs[c] ||= []).push(f); setTimeout(() => emit(c)); return () => {}; },
+        async add(d) { const id = newId(); await put(c + '/' + id, d); return { id }; },
+      }),
+      doc: (p) => ({ set: (d) => put(p, d), update: (d) => put(p, { ...docs.get(p), ...d }), delete: () => put(p, null) }),
+    },
+    assets: {
+      async upload(f) { const id = newId(); await tx('blobs', 'readwrite', (s) => s.put(f, id)); blobUrls.set(id, URL.createObjectURL(f)); return { id }; },
+      async delete(id) { await tx('blobs', 'readwrite', (s) => s.delete(id)); blobUrls.delete(id); },
+    },
+  };
+}
+
+(async () => {
+  if (window.claude) {
+    db = await window.claude.use('db');
+    assets = db && await window.claude.use('assets');
+  } else {
+    try { ({ db, assets } = await localStore()); $('sub').textContent = 'Modo local: tus tropas e imágenes se guardan en este navegador de esta PC.'; }
+    catch { db = null; }
+  }
+  if (!db) { loaded = 2; banner('No hay conexión con la base de datos. Abre esta página con tu sesión de Claude iniciada.'); render(); return; }
+  const timer = setTimeout(() => banner('Los datos están tardando en cargar. Pueden no estar al día.'), 10000);
+  const sub = (name, map) => db.collection(name).onSnapshot((snap) => {
+    map.clear();
+    for (const d of snap.docs) map.set(d.id, d.data());
+    if (!snap.metadata.fromCache && !sub[name]) { sub[name] = 1; loaded++; if (loaded > 1) { clearTimeout(timer); banner(''); } }
+    render();
+  }, (err) => { clearTimeout(timer); banner('Se perdió la conexión con la base de datos: ' + err.message); });
+  sub('tropas', tropas);
+  sub('mezclas', mezclas);
+})();
+}
+</script>
+</body>
+</html>
