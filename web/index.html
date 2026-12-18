@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'">
+<title>Mezclador de tropas — wiki</title>
+<meta name="description" content="Todas las mezclas del Mezclador de Almas: qué tropas pueden salir y con qué probabilidad.">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div id="aviso-demo" class="aviso" hidden>Modo demo: solo lectura, con el catálogo base.</div>
+<header class="band"><div class="wrap top">
+  <a class="logo" href="#/"><h1>Mezclador de tropas</h1></a>
+  <nav>
+    <a href="#/">Tropas</a>
+    <a href="#/subir" id="navSubir" hidden>Subir mezclas</a>
+    <a href="#/admin" id="navAdmin" hidden>Admin</a>
+    <button type="button" id="entrar" hidden>Entrar con Discord</button>
+    <span id="yo" hidden></span>
+    <button type="button" id="salir" hidden>Salir</button>
+  </nav>
+</div></header>
+<main class="band"><div class="wrap" id="vista" aria-live="polite"><p class="vacio">Cargando…</p></div></main>
+<div id="msg" role="status"></div>
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="logic.js"></script>
+<script src="datos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+// Pantallas de la wiki. Datos: D (datos.js). Lógica: W (logic.js).
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+const vista = $('vista');
+let datos = null, idx = null, yo = null, admin = false;
+
+let msgT;
+const say = (text, err) => {
+  const m = $('msg'); m.textContent = text; m.className = 'show' + (err ? ' err' : '');
+  clearTimeout(msgT); msgT = setTimeout(() => (m.className = ''), 4000);
+};
+
+const nombre = (id) => datos.tropas[id]?.nombre || '?';
+const pic = (id) => {
+  const t = datos.tropas[id], src = window.W.imgSrc(t?.img, D.storageBase);
+  return src ? `<div class="pic"><img src="${esc(src)}" alt="" loading="lazy"></div>`
+    : `<div class="pic" aria-hidden="true">${esc((t?.nombre || '?').slice(0, 1).toUpperCase())}</div>`;
+};
+const linkTropa = (id, extra = '') => `<a class="card" href="#/tropa/${encodeURIComponent(id)}">${pic(id)}<span>${esc(nombre(id))}</span>${extra}</a>`;
+const linkMezcla = (a, b) => '#/mezcla/' + encodeURIComponent(a) + '+' + encodeURIComponent(b);
+const listo = () => vista.setAttribute('data-listo', '');
+
+// ───── Inicio ─────
+function inicio() {
+  document.title = 'Mezclador de tropas — wiki';
+  vista.innerHTML = `
+    <form class="elegir" id="fElegir">
+      <div><label for="elegirA">Tropa A</label><input type="text" id="elegirA" list="nombres" autocomplete="off" placeholder="Escribí un nombre"></div>
+      <div class="mas" aria-hidden="true">+</div>
+      <div><label for="elegirB">Tropa B</label><input type="text" id="elegirB" list="nombres" autocomplete="off" placeholder="Escribí un nombre"></div>
+      <button class="main" id="verMezcla" type="submit">Ver mezcla</button>
+      <datalist id="nombres">${idx.porNombre.map((id) => `<option value="${esc(nombre(id))}">`).join('')}</datalist>
+    </form>
+    <div class="buscar"><label for="q">Buscar tropa (${idx.porNombre.length})</label><input type="search" id="q" autocomplete="off" placeholder="Ej.: medusa"></div>
+    <div id="lista"></div>`;
+  const pintar = () => {
+    const ids = window.W.buscar(datos, $('q').value);
+    $('lista').innerHTML = ids.length ? `<div class="grid">${ids.map((id) => linkTropa(id)).join('')}</div>` : '<p class="vacio">Ninguna tropa coincide con la búsqueda.</p>';
+  };
+  $('q').addEventListener('input', pintar);
+  $('fElegir').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const porNombre = (s) => idx.porNombre.find((id) => window.W.norm(nombre(id)) === window.W.norm(s));
+    const a = porNombre($('elegirA').value), b = porNombre($('elegirB').value);
+    if (!a || !b) return say('Elegí dos tropas de la lista.', true);
+    location.hash = linkMezcla(...[a, b].sort());
+  });
+  pintar();
+}
+
+// ───── Ficha de tropa ─────
+function tropa(id) {
+  if (!datos.tropas[id]) return noExiste();
+  document.title = nombre(id) + ' — Mezclador de tropas';
+  const sale = idx.sale[id] || [], con = idx.mezclaCon[id] || [];
+  vista.innerHTML = `
+    <div class="ficha">${pic(id)}<div><h2>${esc(nombre(id))}</h2>
+      <p class="sub">Sale de ${sale.length} ${sale.length === 1 ? 'mezcla' : 'mezclas'} · se mezcla con ${con.length} ${con.length === 1 ? 'tropa' : 'tropas'}</p></div></div>
+    <h3>Sale de</h3>
+    ${sale.length ? `<ul class="lista" id="sale">${sale.map((s) => `<li><a href="${linkMezcla(s.a, s.b)}">${pic(s.a)}${pic(s.b)}<span class="n">${esc(nombre(s.a))} + ${esc(nombre(s.b))}</span><b class="pct">${window.W.fmtPct(s.p)}</b></a></li>`).join('')}</ul>`
+      : '<p class="vacio" id="sale">Ninguna mezcla cargada da esta tropa.</p>'}
+    <h3>Se mezcla con</h3>
+    ${con.length ? `<div class="grid" id="con">${con.map((c) => `<a class="card" href="#/mezcla/${encodeURIComponent(c.clave)}">${pic(c.con)}<span>${esc(nombre(c.con))}</span></a>`).join('')}</div>`
+      : '<p class="vacio" id="con">Todavía no hay mezclas cargadas con esta tropa.</p>'}`;
+}
+
+// ───── Ficha de mezcla ─────
+function mezcla(a, b) {
+  if (!datos.tropas[a] || !datos.tropas[b]) return noExiste();
+  const m = datos.mezclas[window.W.pairKey(a, b)];
+  document.title = nombre(a) + ' + ' + nombre(b) + ' — Mezclador de tropas';
+  const par = `<div class="par">${linkTropa(a)}<div class="mas" aria-hidden="true">+</div>${linkTropa(b)}</div>`;
+  if (!m) {
+    vista.innerHTML = par + `<div class="sum"><h2>Todavía nadie cargó esta mezcla</h2><p>Si la conocés, cargala en tu app y subila desde "Subir mezclas".</p></div>`;
+    return;
+  }
+  const total = Math.round(m.res.reduce((s, r) => s + r.p, 0) * 100) / 100, diff = Math.round((100 - total) * 100) / 100;
+  vista.innerHTML = par + `
+    <div class="sum"><h2>Pueden salir ${m.res.length} ${m.res.length === 1 ? 'tropa' : 'tropas'}</h2>
+      <p>Suma de probabilidades: <span class="${diff ? 'off' : ''}">${window.W.fmtPct(total)}${diff > 0 ? ` · faltan ${window.W.fmtPct(diff)}` : diff < 0 ? ` · sobran ${window.W.fmtPct(-diff)}` : ''}</span></p></div>
+    <div class="grid">${m.res.map((r) => linkTropa(r.t, `<b class="pct">${window.W.fmtPct(r.p)}</b>`)).join('')}</div>`;
+}
+
+function noExiste() {
+  vista.innerHTML = '<div class="sum"><h2>No existe</h2><p>Esa tropa o mezcla no está en la wiki. <a href="#/">Volver al inicio</a></p></div>';
+}
+
+// ───── Navegación ─────
+const paginas = { inicio, tropa: (r) => tropa(r.id), mezcla: (r) => mezcla(r.a, r.b) };
+window.MEZCLADOR_PAGINAS = paginas; // otras pantallas se agregan acá
+
+async function render() {
+  const r = window.W.ruta(location.hash);
+  vista.removeAttribute('data-listo');
+  try { await (paginas[r.pag] || inicio)(r); }
+  catch (e) { vista.innerHTML = `<div class="sum"><h2>Algo salió mal</h2><p>${esc(e.message)}</p></div>`; }
+  listo();
+  window.scrollTo(0, 0);
+}
+
+async function cabecera() {
+  yo = await D.sesion().catch(() => null);
+  admin = yo ? await D.esAdmin().catch(() => false) : false;
+  const conectada = D.modo === 'supabase';
+  $('entrar').hidden = !conectada || !!yo;
+  $('salir').hidden = !yo;
+  $('yo').hidden = !yo;
+  $('yo').textContent = yo ? yo.nombre : '';
+  $('navSubir').hidden = !conectada;
+  $('navAdmin').hidden = !admin;
+}
+window.MEZCLADOR = { get datos() { return datos; }, get yo() { return yo; }, get admin() { return admin; }, say, esc, pic, nombre, render, recargar: () => arrancar() };
+
+async function arrancar() {
+  vista.removeAttribute('data-listo');
+  vista.innerHTML = '<p class="vacio">Cargando…</p>';
+  $('aviso-demo').hidden = D.modo !== 'demo';
+  try {
+    datos = await D.cargar();
+  } catch (e) {
+    vista.innerHTML = `<div class="sum"><h2>No se pudo cargar la wiki</h2>
+      <p>La base de datos puede estar en pausa o sin conexión. Probá de nuevo en un minuto.</p>
+      <div class="fila centro"><button class="main" id="reintentar" type="button">Reintentar</button></div></div>`;
+    $('reintentar').addEventListener('click', arrancar);
+    listo();
+    return;
+  }
+  idx = window.W.indice(datos);
+  await cabecera();
+  const volver = sessionStorage.getItem('mezclador.volver');
+  if (yo && volver !== null) { sessionStorage.removeItem('mezclador.volver'); if (volver && volver !== location.hash) { location.hash = volver; return; } }
+  render();
+}
+
+$('entrar').addEventListener('click', () => D.entrar().catch((e) => say(e.message, true)));
+$('salir').addEventListener('click', async () => { await D.salir(); await cabecera(); render(); });
+window.addEventListener('hashchange', () => { if (datos) render(); });
+arrancar();
+}

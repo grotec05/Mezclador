@@ -3,3 +3,4 @@ app/dist/*.exe
 app/dist/win-unpacked/
 *.db
 __pycache__/
+.capturas/
