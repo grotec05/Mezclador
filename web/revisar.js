@@ -1,5 +1,5 @@
 // Revisa las páginas en un Chromium real. Uso: node web/revisar.js [carpeta-de-capturas]
-// Sirve web/ en local; sin configuración la página usa el modo demo (datos/base.json).
+// Sirve web/ en local con la configuración vacía, así la página usa el modo demo (datos/base.json).
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -13,6 +13,8 @@ const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 function servir() {
   const srv = http.createServer((req, res) => {
     const p = path.normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^(\.\.[/\\])+/, '');
+    // La revisión no se conecta a Supabase: siempre sirve la configuración vacía (modo demo).
+    if (p === '/config.js') { res.writeHead(200, { 'content-type': 'text/javascript' }); return res.end("window.MEZCLADOR_CONFIG = { url: '', anonKey: '' };"); }
     const f = path.join(RAIZ, p.endsWith('/') ? p + 'index.html' : p);
     if (!f.startsWith(RAIZ) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
     res.writeHead(200, { 'content-type': TIPOS[path.extname(f)] || 'application/octet-stream' });
