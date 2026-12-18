@@ -1,9 +1,11 @@
 # Publica la carpeta web/ en GitHub Pages.
-# Por ahora solo se corre a mano (pestaña Actions → "Publicar web" → Run workflow).
-# Cuando la web esté publicada se puede agregar "push: branches: [main]" para publicar sola.
+# Se publica sola cuando cambia algo de web/ en main; también se puede correr a mano (Actions → "Publicar web" → Run workflow).
 name: Publicar web
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['web/**', '.github/workflows/pages.yml']
 permissions:
   contents: read
   pages: write
