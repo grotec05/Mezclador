@@ -1,0 +1,106 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const W = require('./logic.js');
+
+const datos = () => ({
+  tropas: {
+    r1: { nombre: 'Espadachín', img: 'img/e.png' },
+    r2: { nombre: 'Lancero', img: '' },
+    r3: { nombre: 'Medusa', img: 'subidas/m.png' },
+  },
+  mezclas: {
+    'r1+r2': { a: 'r1', b: 'r2', res: [{ t: 'r3', p: 60 }, { t: 'r1', p: 40 }] },
+    'r2+r2': { a: 'r2', b: 'r2', res: [{ t: 'r3', p: 100 }] },
+  },
+});
+
+test('norm, pairKey y fmtPct siguen las reglas de la app', () => {
+  assert.equal(W.norm('  Espadachín '), 'espadachin');
+  assert.equal(W.pairKey('r2', 'r1'), 'r1+r2');
+  assert.equal(W.fmtPct(15.03), '15,03 %');
+  assert.equal(W.fmtPct(100), '100 %');
+});
+
+test('ruta entiende cada página y manda lo desconocido al inicio', () => {
+  assert.deepEqual(W.ruta(''), { pag: 'inicio' });
+  assert.deepEqual(W.ruta('#/'), { pag: 'inicio' });
+  assert.deepEqual(W.ruta('#/tropa/r1'), { pag: 'tropa', id: 'r1' });
+  assert.deepEqual(W.ruta('#/mezcla/r1+r2'), { pag: 'mezcla', a: 'r1', b: 'r2' });
+  assert.deepEqual(W.ruta('#/subir'), { pag: 'subir' });
+  assert.deepEqual(W.ruta('#/admin'), { pag: 'admin' });
+  assert.deepEqual(W.ruta('#/cualquier/cosa'), { pag: 'inicio' });
+  assert.deepEqual(W.ruta('#/mezcla/r1'), { pag: 'inicio' });
+});
+
+test('indice: orden por nombre, de dónde sale cada tropa y con qué se mezcla', () => {
+  const i = W.indice(datos());
+  assert.deepEqual(i.porNombre, ['r1', 'r2', 'r3']);
+  assert.deepEqual(i.sale.r3, [{ a: 'r2', b: 'r2', p: 100 }, { a: 'r1', b: 'r2', p: 60 }]);
+  assert.deepEqual(i.sale.r2 || [], []);
+  assert.deepEqual(i.mezclaCon.r2, [{ con: 'r1', clave: 'r1+r2' }, { con: 'r2', clave: 'r2+r2' }]);
+  assert.deepEqual(i.mezclaCon.r1, [{ con: 'r2', clave: 'r1+r2' }]);
+});
+
+test('buscar ignora tildes y mayúsculas; vacío devuelve todas', () => {
+  assert.deepEqual(W.buscar(datos(), 'espadachin'), ['r1']);
+  assert.deepEqual(W.buscar(datos(), 'MED'), ['r3']);
+  assert.deepEqual(W.buscar(datos(), ''), ['r1', 'r2', 'r3']);
+  assert.deepEqual(W.buscar(datos(), 'zzz'), []);
+});
+
+const bundle = () => ({
+  v: 1,
+  tropas: { x1: { nombre: 'espadachin', img: 'aa.png' }, x2: { nombre: 'Lancero', img: '' }, x3: { nombre: 'Nueva', img: 'bb.png' } },
+  mezclas: {
+    'x1+x2': { a: 'x1', b: 'x2', res: [{ t: 'x3', p: 60 }, { t: 'x1', p: 40 }] },
+    'x2+x3': { a: 'x2', b: 'x3', res: [{ t: 'x1', p: 100 }, { t: 'fantasma', p: 1 }] },
+    'x2+zz': { a: 'x2', b: 'zz', res: [{ t: 'x1', p: 100 }] },
+  },
+  imagenes: { 'aa.png': 'QUFB' },
+});
+
+test('leerBundle acepta un .mezclador y rechaza lo que no lo es', () => {
+  assert.equal(W.leerBundle(JSON.stringify(bundle())).tropas.x1.nombre, 'espadachin');
+  const noEs = 'El archivo no es un catálogo del Mezclador.';
+  assert.throws(() => W.leerBundle('{roto'), { message: noEs });
+  assert.throws(() => W.leerBundle('{"v":2,"tropas":{},"mezclas":{}}'), { message: noEs });
+  assert.throws(() => W.leerBundle('[]'), { message: noEs });
+  const b = bundle(); b.mezclas['x1+x2'].res[0].p = 120;
+  assert.throws(() => W.leerBundle(JSON.stringify(b)), { message: 'Hay un porcentaje que no está entre 0 y 100.' });
+  const c = bundle(); c.mezclas['x1+x2'].res[0].p = '60';
+  assert.throws(() => W.leerBundle(JSON.stringify(c)), { message: 'Hay un porcentaje que no está entre 0 y 100.' });
+});
+
+test('aAporte pasa ids a nombres, marca las imágenes que trae y descarta lo que no apunta a una tropa', () => {
+  const a = W.aAporte(bundle());
+  assert.deepEqual(a.tropas, [{ nombre: 'espadachin', archivo: 'aa.png' }, { nombre: 'Lancero' }, { nombre: 'Nueva' }]);
+  assert.deepEqual(a.mezclas, [
+    { a: 'espadachin', b: 'Lancero', res: [{ t: 'Nueva', p: 60 }, { t: 'espadachin', p: 40 }] },
+    { a: 'Lancero', b: 'Nueva', res: [{ t: 'espadachin', p: 100 }] },
+  ]);
+});
+
+test('resumen cuenta como el servidor: tilde distinta es la misma tropa, mismo % es igual', () => {
+  const aporte = (mezclas, tropas = []) => ({ tropas, mezclas });
+  // espadachin + Lancero con los mismos % (desordenados) → igual.
+  assert.deepEqual(W.resumen(datos(), aporte([{ a: 'Lancero', b: 'espadachin', res: [{ t: 'espadachín', p: 40 }, { t: 'Medusa', p: 60 }] }])),
+    { tropasNuevas: 0, nuevas: 0, iguales: 1, distintas: 0 });
+  // Otro % → distinta.
+  assert.deepEqual(W.resumen(datos(), aporte([{ a: 'Espadachín', b: 'Lancero', res: [{ t: 'Medusa', p: 50 }, { t: 'Espadachín', p: 50 }] }])),
+    { tropasNuevas: 0, nuevas: 0, iguales: 0, distintas: 1 });
+  // Tropa nueva (también una que solo aparece en res) y mezcla nueva; repetida en el archivo cuenta una vez.
+  assert.deepEqual(W.resumen(datos(), aporte([
+    { a: 'Nueva', b: 'Lancero', res: [{ t: 'Otra Nueva', p: 100 }] },
+    { a: 'Lancero', b: 'nueva', res: [{ t: 'Otra Nueva', p: 100 }] },
+    { a: 'Medusa', b: 'Lancero', res: [{ t: 'Lancero', p: 100 }] },
+  ], [{ nombre: 'Nueva' }, { nombre: 'Medusa' }])), { tropasNuevas: 2, nuevas: 2, iguales: 0, distintas: 0 });
+});
+
+test('imgSrc arma la URL según de dónde viene la imagen', () => {
+  const base = 'https://x.supabase.co/storage/v1/object/public/imagenes/';
+  assert.equal(W.imgSrc('img/e.png', base), 'img/e.png');
+  assert.equal(W.imgSrc('subidas/m.png', base), base + 'm.png');
+  assert.equal(W.imgSrc('', base), null);
+  assert.equal(W.imgSrc('https://mal.com/x.png', base), null);
+  assert.equal(W.imgSrc('subidas/m.png', ''), null);
+});
