@@ -1,0 +1,42 @@
+# Arma Mezclador.exe en Windows, comprueba que abre y lo deja para descargar (Actions → "Armar exe" → la última corrida → Artifacts).
+name: Armar exe
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exe:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: node node_modules/electron/install.js
+      - run: npm test
+      - run: npx electron-builder --win portable --publish never
+      - name: Comprobar que el exe abre
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP 'mezclador-prueba'
+          New-Item -ItemType Directory -Force $dir | Out-Null
+          $env:MEZCLADOR_DIR = $dir
+          $env:MEZCLADOR_SELFTEST = '1'
+          Start-Process -FilePath 'dist\Mezclador.exe'
+          $f = Join-Path $dir 'selftest.json'
+          for ($i = 0; $i -lt 90 -and -not (Test-Path $f); $i++) { Start-Sleep -Seconds 2 }
+          if (-not (Test-Path $f)) { throw 'El exe no abrió en 3 minutos' }
+          Get-Content $f
+          $r = Get-Content $f | ConvertFrom-Json
+          if (-not $r.api -or -not $r.welcomeShown) { throw 'El exe abrió pero la pantalla no cargó bien' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Mezclador-exe
+          path: |
+            app/dist/Mezclador.exe
+            app/dist/LEEME.txt
+          retention-days: 30
