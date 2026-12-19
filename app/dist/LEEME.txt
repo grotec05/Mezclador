@@ -23,6 +23,16 @@ Pasar tu catálogo a otra persona
   - En los dos casos, antes se guarda una copia del catálogo anterior en
     Documentos\Mezclador\copias.
 
+Bajar de la web
+- La web con todas las mezclas está en https://grotec05.github.io/Mezclador/
+  (para mirar no hace falta cuenta; para subir mezclas se entra con Discord).
+- En la app, "Bajar de la web" te dice cuántas tropas, mezclas e imágenes
+  nuevas hay y te pregunta antes de bajarlas. Se suma a tu catálogo como
+  en "Combinar", guarda antes una copia en Documentos\Mezclador\copias,
+  y Ctrl+Z lo deshace.
+- Para aportar tus mezclas: "Exportar catálogo" en la app y después
+  "Subir mezclas" en la web.
+
 Atajos
 - Ctrl+Z deshace el último cambio.
 - Ctrl+F busca en el catálogo.
