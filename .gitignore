@@ -6,3 +6,4 @@ __pycache__/
 .capturas/
 app/dist/builder-*.yml
 app/dist/*.blockmap
+entrega/
