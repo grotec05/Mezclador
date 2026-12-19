@@ -88,8 +88,10 @@ Plan: `docs/plans/2026-12-18-web-wiki.md`. Hechas las partes 1 a 7:
 - Los textos de la web y de la app usan "tú", igual que la app.
 
 Publicada el 2026-12-19 en https://grotec05.github.io/Mezclador/ (ojo: M mayúscula). Supabase: proyecto `tqagckikyepnnasiwagu`, Discord activado. Repositorio público; Pages con GitHub Actions; se publica solo al cambiar `web/` en `main`.
-Falta de la parte 8 (lo que quede sin tachar): crear Supabase y la app de Discord, decidir dónde publicar (GitHub Pages pide repositorio público; si no, Cloudflare Pages), publicar con su OK y darlo de alta como admin. Guía: `docs/PUBLICAR.md`.
-Después, parte 9: poner los datos en `app/web.json`, armar el exe nuevo y actualizar `app/dist/LEEME.txt`.
+Terminado el 2026-12-19: el dueño entra con Discord y es admin (tabla `public.admins`); exe nuevo con "Bajar de la web" entregado
+(armado en Linux, sin ícono; no se probó en Windows desde la nube).
+Pendientes menores anotados en la revisión final: sin tope de resultados totales por aporte; sin cuota de imágenes por usuario (1 GB gratis);
+un dato inválido rechaza el archivo entero.
 
 ## Si alguna vez hay que volver a capturar en el juego (ver PROGRESO.md)
 - Nunca tocar MEZCLAR (gasta tropas) ni el botón de gemas que está al lado.
