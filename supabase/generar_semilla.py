@@ -1,27 +1,131 @@
-"""Arma la semilla de la web a partir de un catálogo .mezclador.
+"""Arma la semilla de la web: el catálogo .mezclador más las unidades de la enciclopedia del juego.
 
-Uso: python3 -I supabase/generar_semilla.py app/catalogo/catalogo-completo.mezclador
+Uso: python3 -I supabase/generar_semilla.py app/catalogo/catalogo-completo.mezclador \
+        app/catalogo/enciclopedia.tsv .capturas/enciclopedia
 Escribe supabase/semilla.sql, web/img/<archivo> y web/datos/base.json.
+Las capturas de la enciclopedia (pNN.png) solo hacen falta para recortar las imágenes nuevas.
 """
-import base64, json, os, re, sys
+import base64, hashlib, json, os, re, sys, unicodedata
+
+import numpy as np
+from PIL import Image
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IMG_NAME = re.compile(r'^[a-z0-9-]+\.(png|jpe?g|webp|gif)$')
 ID = re.compile(r'^r[0-9a-f]{10}$')
+OCULTAS = {'golem invocado', 'esbirro de lythos'}  # están en el catálogo pero no en la enciclopedia
+TOTAL, EN_COLOR = 558, 89  # lo que dice el juego: "Unidades obtenidas 89 / 558"
 
 
 def q(s):
     return "'" + str(s).replace("'", "''") + "'"
 
 
-def main(ruta):
-    cat = json.load(open(ruta, encoding='utf-8'))
+def norm(s):
+    return ''.join(c for c in unicodedata.normalize('NFD', s) if unicodedata.category(c) != 'Mn').strip().lower()
+
+
+def cajas(path):
+    """Cartas de una página de la enciclopedia: cuadrados de ~90 px con borde negro, en orden de lectura."""
+    dark = np.asarray(Image.open(path).convert('L')).astype(int) < 80
+    H, W = dark.shape
+    runs = []  # bordes verticales: (x, y, largo)
+    for x in range(W):
+        col, y = dark[:, x], 0
+        while y < H:
+            if col[y]:
+                s = y
+                while y < H and col[y]:
+                    y += 1
+                if 84 <= y - s <= 96:
+                    runs.append((x, s, y - s))
+            else:
+                y += 1
+    boxes = [(x, y, x2 - x, L) for (x, y, L) in runs for (x2, y2, L2) in runs
+             if 86 <= x2 - x <= 94 and abs(y2 - y) <= 3 and abs(L2 - L) <= 4]
+    out = []
+    for b in sorted(boxes, key=lambda b: (b[1], b[0])):
+        if not any(abs(b[0] - o[0]) < 20 and abs(b[1] - o[1]) < 20 for o in out):
+            out.append(b)
+    # Las cartas van en columnas cada 104 px: lo oscuro de un dibujo que parece un cuadro queda afuera.
+    x0 = min(b[0] for b in out)
+    out = [b for b in out if min((b[0] - x0) % 104, 104 - (b[0] - x0) % 104) <= 3]
+    filas = []
+    for b in sorted(out, key=lambda b: b[1]):
+        if filas and b[1] - filas[-1][0][1] <= 10:
+            filas[-1].append(b)
+        else:
+            filas.append([b])
+    # Cada fila empieza en la primera columna: se completan las cartas oscuras que no mostraron borde.
+    res = []
+    for f in filas:
+        y, ultima = min(b[1] for b in f), max(round((b[0] - x0) / 104) for b in f)
+        res += [(x0 + 104 * c, y, 90, 90) for c in range(ultima + 1)]
+    return res
+
+
+def es_gris(img):
+    """Gris si como mucho el 5 % de los píxeles (debajo del cartel del poder) tiene color."""
+    w, h = img.size
+    zona = img.convert('RGB').crop((3, 20 * h // 81, w - 3, h - 3)) if h == 81 else img.convert('RGB')
+    a = np.asarray(zona).astype(int)
+    mx, mn = a.max(axis=2), a.min(axis=2)
+    color = (mx > 60) & ((mx - mn) * 255 > 25 * np.maximum(mx, 1))
+    return color.mean() <= 0.05
+
+
+def leer_enciclopedia(ruta_tsv):
+    filas = []
+    for linea in open(ruta_tsv, encoding='utf-8'):
+        if linea.startswith('#') or not linea.strip():
+            continue
+        c = linea.rstrip('\n').split('\t')
+        filas.append({'pagina': int(c[0]), 'grupo': c[1], 'nombre': c[2], 'poder': int(c[3]) if len(c) > 3 and c[3] else None})
+    return filas
+
+
+def main(ruta_cat, ruta_tsv, capturas):
+    cat = json.load(open(ruta_cat, encoding='utf-8'))
     tropas, mezclas, imgs = cat['tropas'], cat['mezclas'], cat.get('imagenes', {})
+    enc = leer_enciclopedia(ruta_tsv)
+
+    # Controles antes de escribir nada.
+    assert len(enc) == TOTAL, f'{len(enc)} unidades en el TSV'
+    nombres = [norm(u['nombre']) for u in enc]
+    assert len(set(nombres)) == TOTAL, 'nombres repetidos en el TSV'
+    por_pagina = {}
+    for u in enc:
+        por_pagina.setdefault(u['pagina'], []).append(u)
+    color = 0
+    for p, us in sorted(por_pagina.items()):
+        pagina = Image.open(os.path.join(capturas, f'p{p:02d}.png')).convert('RGB')
+        bs = cajas(os.path.join(capturas, f'p{p:02d}.png'))
+        assert len(bs) == len(us), f'página {p}: {len(bs)} cartas y {len(us)} filas en el TSV'
+        for u, (x, y, w, h) in zip(us, bs):
+            u['carta'] = pagina.crop((x + 1, y + 1, x + 89, y + 89)).resize((81, 81), Image.LANCZOS)
+            u['gris'] = es_gris(u['carta'])
+            color += not u['gris']
+    assert color == EN_COLOR, f'{color} cartas en color'
+    enc_por_nombre = {norm(u['nombre']): (i + 1, u) for i, u in enumerate(enc)}
+    faltan = {norm(t['nombre']) for t in tropas.values()} - set(enc_por_nombre)
+    assert faltan <= OCULTAS, f'tropas del catálogo que no están en la enciclopedia: {faltan}'
+
     os.makedirs(os.path.join(RAIZ, 'web', 'img'), exist_ok=True)
     os.makedirs(os.path.join(RAIZ, 'web', 'datos'), exist_ok=True)
-
     base = {'tropas': {}, 'mezclas': {}}
     filas_t = []
+
+    def agregar(tid, nombre, img, poder, grupo, orden, gris):
+        t = {'nombre': nombre, 'img': img}
+        if poder is not None: t['poder'] = poder
+        if grupo: t['grupo'] = grupo
+        if orden: t['orden'] = orden
+        if gris: t['gris'] = True
+        base['tropas'][tid] = t
+        sql = lambda v: 'null' if v is None or v == '' else (str(v) if isinstance(v, int) else q(v))
+        filas_t.append(f"({q(tid)}, {q(nombre)}, {sql(img)}, {sql(poder)}, {sql(grupo)}, {sql(orden)}, {'true' if gris else 'false'})")
+
+    del_catalogo = set()
     for tid, t in tropas.items():
         assert ID.match(tid), tid
         img = t.get('img') or ''
@@ -30,8 +134,21 @@ def main(ruta):
             with open(os.path.join(RAIZ, 'web', 'img', img), 'wb') as f:
                 f.write(base64.b64decode(imgs[img]))
             img = 'img/' + img
-        base['tropas'][tid] = {'nombre': t['nombre'], 'img': img}
-        filas_t.append(f"({q(tid)}, {q(t['nombre'])}, {q(img) if img else 'null'})")
+        orden, u = enc_por_nombre.get(norm(t['nombre']), (None, None))
+        agregar(tid, t['nombre'], img, u and u['poder'], u and u['grupo'], orden, False)
+        del_catalogo.add(norm(t['nombre']))
+
+    nuevas = grises = 0
+    for orden, u in enumerate(enc, 1):
+        if norm(u['nombre']) in del_catalogo:
+            continue
+        h = hashlib.sha1(norm(u['nombre']).encode('utf-8')).hexdigest()[:10]
+        tid, archivo = 'r' + h, 'e' + h + '.png'
+        assert tid not in tropas and tid not in base['tropas'], tid
+        u['carta'].save(os.path.join(RAIZ, 'web', 'img', archivo), optimize=True)
+        agregar(tid, u['nombre'], 'img/' + archivo, u['poder'], u['grupo'], orden, u['gris'])
+        nuevas += 1
+        grises += u['gris']
 
     filas_m = []
     for clave, m in mezclas.items():
@@ -43,13 +160,18 @@ def main(ruta):
         filas_m.append(f"({q(clave)}, {q(a)}, {q(b)}, {q(json.dumps(res, separators=(',', ':')))}::jsonb)")
 
     with open(os.path.join(RAIZ, 'supabase', 'semilla.sql'), 'w', encoding='utf-8') as f:
-        f.write('-- Catálogo base (generado por generar_semilla.py). Pegar una sola vez, después de schema.sql.\n')
-        f.write('insert into public.tropas(id, nombre, img) values\n' + ',\n'.join(filas_t) + '\non conflict (id) do nothing;\n')
+        f.write('-- Catálogo base (generado por generar_semilla.py). Pegar después de schema.sql.\n'
+                '-- Se puede volver a pegar: une las tropas por nombre, les pone poder, grupo y orden,\n'
+                '-- y no toca ids, imágenes ya puestas ni lo que aportaron los usuarios.\n')
+        f.write('insert into public.tropas(id, nombre, img, poder, grupo, orden, gris) values\n' + ',\n'.join(filas_t) +
+                '\non conflict (nombre_norm) do update set poder = coalesce(excluded.poder, tropas.poder),'
+                ' grupo = excluded.grupo, orden = excluded.orden, img = coalesce(tropas.img, excluded.img),'
+                ' gris = case when tropas.img is null then excluded.gris else tropas.gris end;\n')
         f.write('insert into public.mezclas(clave, a, b, res) values\n' + ',\n'.join(filas_m) + '\non conflict (clave) do nothing;\n')
     with open(os.path.join(RAIZ, 'web', 'datos', 'base.json'), 'w', encoding='utf-8') as f:
         json.dump(base, f, ensure_ascii=False, separators=(',', ':'))
-    print(f'{len(filas_t)} tropas, {len(filas_m)} mezclas')
+    print(f'{len(filas_t)} tropas ({nuevas} nuevas, {grises} grises), {len(filas_m)} mezclas')
 
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    main(*sys.argv[1:4])
