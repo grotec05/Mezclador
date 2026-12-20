@@ -7,3 +7,5 @@ __pycache__/
 app/dist/builder-*.yml
 app/dist/*.blockmap
 entrega/
+app/dist/*.tmp/
+app-bajar.png
