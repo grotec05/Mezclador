@@ -1,7 +1,15 @@
 -- Cualquiera (anon) lee tropas y mezclas, pero no puede escribir ni ver lo interno.
 set role anon;
 do $$ begin
-  assert (select count(*) from tropas) = 194, 'anon debería ver 194 tropas';
+  assert (select count(*) from tropas) = 560, 'anon debería ver 560 tropas';
+  assert (select count(*) from tropas where poder is not null) = 556, 'tropas con poder (558 menos Mosca y Mishy)';
+  assert (select count(*) from tropas where grupo is not null and orden is not null) = 558, 'tropas de la enciclopedia';
+  assert (select count(*) from tropas where gris) = 360, 'tropas con imagen gris';
+  assert (select poder from tropas where nombre = 'Lancero') = 32, 'poder de Lancero';
+  assert (select grupo || ' ' || orden from tropas where nombre = 'Lancero') = 'Espadas 1', 'grupo y orden de Lancero';
+  assert (select poder from tropas where nombre = 'Escorpión (mitológico)') = 1980, 'Escorpión mitológico';
+  assert (select poder from tropas where id = 'rab3e38a414') = 112, 'el Escorpión de asedio sigue con su id';
+  assert (select poder from tropas where nombre = 'Gólem invocado') is null, 'oculta sin poder';
   assert (select count(*) from mezclas) = 266, 'anon debería ver 266 mezclas';
   begin
     insert into tropas(id, nombre) values ('rx', 'x');

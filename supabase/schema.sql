@@ -17,6 +17,11 @@ create table if not exists public.tropas (
   img text check (img ~ '^(img|subidas)/[a-z0-9-]+\.(png|jpe?g|webp|gif)$'),
   creado timestamptz not null default now()
 );
+-- Datos de la enciclopedia del juego. gris: la imagen es la de una unidad que el dueño no tiene (se puede reemplazar).
+alter table public.tropas add column if not exists poder int check (poder between 0 and 10000000);
+alter table public.tropas add column if not exists grupo text check (char_length(grupo) between 1 and 80);
+alter table public.tropas add column if not exists orden int;
+alter table public.tropas add column if not exists gris boolean not null default false;
 
 create table if not exists public.aportes (
   id bigserial primary key,
@@ -100,7 +105,9 @@ create or replace function public._canon(res jsonb) returns jsonb
   $$;
 
 -- Busca la tropa por nombre (sin tildes ni mayúsculas); si no está la crea. Anota en cambios lo que hizo.
-create or replace function public._tropa(p_aporte bigint, p_nombre text, p_img text) returns text
+-- A una tropa que ya está le pone la imagen si no tiene o si es gris, y el poder si no tiene; nunca pisa lo demás.
+drop function if exists public._tropa(bigint, text, text);
+create or replace function public._tropa(p_aporte bigint, p_nombre text, p_img text, p_poder int default null) returns text
   language plpgsql security definer set search_path = ''
   as $$
 declare
@@ -115,11 +122,19 @@ begin
   if p_img is not null and p_img !~ '^subidas/[a-z0-9-]+\.(png|jpe?g|webp|gif)$' then
     raise exception 'La imagen de "%" no es válida.', p_nombre;
   end if;
+  if p_poder is not null and p_poder not between 0 and 10000000 then
+    raise exception 'El poder de "%" no es válido.', p_nombre;
+  end if;
   select * into v_fila from public.tropas where nombre_norm = public.norm(p_nombre);
   if found then
-    if v_fila.img is null and p_img is not null then
-      insert into public.cambios(aporte, tabla, clave, antes) values (p_aporte, 'tropas', v_fila.id, jsonb_build_object('img', null));
-      update public.tropas set img = p_img where id = v_fila.id;
+    if p_img is not null and (v_fila.img is null or v_fila.gris) then
+      insert into public.cambios(aporte, tabla, clave, antes)
+        values (p_aporte, 'tropas', v_fila.id, jsonb_build_object('img', v_fila.img, 'gris', v_fila.gris));
+      update public.tropas set img = p_img, gris = false where id = v_fila.id;
+    end if;
+    if p_poder is not null and v_fila.poder is null then
+      insert into public.cambios(aporte, tabla, clave, antes) values (p_aporte, 'tropas', v_fila.id, jsonb_build_object('poder', null));
+      update public.tropas set poder = p_poder where id = v_fila.id;
     end if;
     return v_fila.id;
   end if;
@@ -127,12 +142,12 @@ begin
     v_id := 'w' || substr(md5(gen_random_uuid()::text), 1, 10);
     exit when not exists (select 1 from public.tropas where id = v_id);
   end loop;
-  insert into public.tropas(id, nombre, img) values (v_id, p_nombre, p_img);
+  insert into public.tropas(id, nombre, img, poder) values (v_id, p_nombre, p_img, p_poder);
   insert into public.cambios(aporte, tabla, clave, antes) values (p_aporte, 'tropas', v_id, null);
   return v_id;
 end $$;
 
--- Entrada: {tropas:[{nombre, img?}], mezclas:[{a:nombre, b:nombre, res:[{t:nombre, p}]}]}.
+-- Entrada: {tropas:[{nombre, img?, poder?}], mezclas:[{a:nombre, b:nombre, res:[{t:nombre, p}]}]}.
 -- Mezcla nueva → se publica. Igual a la que hay → no cambia. Distinta → queda pendiente para el admin.
 create or replace function public.aportar(datos jsonb) returns jsonb
   language plpgsql security definer set search_path = ''
@@ -158,7 +173,11 @@ begin
     values (v_yo, left(auth.jwt() -> 'user_metadata' ->> 'full_name', 80)) returning id into v_aporte;
 
   for v_t in select * from jsonb_array_elements(datos -> 'tropas') loop
-    perform public._tropa(v_aporte, v_t ->> 'nombre', v_t ->> 'img');
+    if v_t ? 'poder' and jsonb_typeof(v_t -> 'poder') <> 'null'
+       and (jsonb_typeof(v_t -> 'poder') <> 'number' or (v_t ->> 'poder') !~ '^[0-9]{1,8}$') then
+      raise exception 'El poder de "%" no es válido.', v_t ->> 'nombre';
+    end if;
+    perform public._tropa(v_aporte, v_t ->> 'nombre', v_t ->> 'img', (v_t ->> 'poder')::int);
   end loop;
 
   for v_m in select * from jsonb_array_elements(datos -> 'mezclas') loop
@@ -204,7 +223,7 @@ begin
   return v_resumen || jsonb_build_object('aporte', v_aporte);
 end $$;
 
-revoke all on function public._canon(jsonb), public._tropa(bigint, text, text) from public, anon, authenticated;
+revoke all on function public._canon(jsonb), public._tropa(bigint, text, text, int) from public, anon, authenticated;
 revoke all on function public.aportar(jsonb), public.estoy_bloqueado() from public, anon;
 grant execute on function public.aportar(jsonb), public.estoy_bloqueado() to authenticated;
 
@@ -271,17 +290,25 @@ create or replace function public.admin_aportes(limite int default 50) returns j
     from (select * from public.aportes order by id desc limit least(greatest(limite, 1), 500)) a), '[]'::jsonb);
 end $$;
 
--- Borra lo que el aporte agregó y devuelve las imágenes que puso. Las tropas que crearon aportes
+-- Borra lo que el aporte agregó y devuelve las imágenes y el poder que había antes. Las tropas que crearon aportes
 -- deshechos se borran cuando ya nada las usa. Hacerlo dos veces no tiene efecto.
 create or replace function public.deshacer_aporte(p_id bigint) returns void
   language plpgsql security definer set search_path = ''
-  as $$ begin
+  as $$
+declare v_c public.cambios;
+begin
   perform public._solo_admin();
   if not exists (select 1 from public.aportes where id = p_id and not deshecho) then return; end if;
   delete from public.mezclas m using public.cambios c
     where c.aporte = p_id and c.tabla = 'mezclas' and c.antes is null and m.clave = c.clave;
-  update public.tropas t set img = (c.antes ->> 'img')
-    from public.cambios c where c.aporte = p_id and c.tabla = 'tropas' and c.antes is not null and t.id = c.clave;
+  -- Cada cambio guarda solo lo que tocó (img y gris, o poder). Uno por uno: una tropa puede tener dos.
+  for v_c in select * from public.cambios where aporte = p_id and tabla = 'tropas' and antes is not null order by id desc loop
+    update public.tropas t set
+        img = case when v_c.antes ? 'img' then v_c.antes ->> 'img' else t.img end,
+        gris = case when v_c.antes ? 'gris' then (v_c.antes ->> 'gris')::boolean else t.gris end,
+        poder = case when v_c.antes ? 'poder' then (v_c.antes ->> 'poder')::int else t.poder end
+      where t.id = v_c.clave;
+  end loop;
   update public.pendientes set estado = 'rechazada' where aporte = p_id and estado = 'pendiente';
   update public.aportes set deshecho = true where id = p_id;
   delete from public.tropas t

@@ -76,7 +76,7 @@ begin
   perform deshacer_aporte((ap->2->>'id')::bigint);  -- dos veces: sin efecto
   assert pg_temp.id('X') is null, 'X quedó huérfana';
   assert (select count(*) from mezclas) = 266, 'mezclas base: ' || (select count(*) from mezclas);
-  assert (select count(*) from tropas) = 195, 'tropas: base + Sin Foto';
+  assert (select count(*) from tropas) = 561, 'tropas: base + Sin Foto';
   assert (select count(*) from jsonb_array_elements(admin_aportes()) e where (e->>'deshecho')::bool) = 3, 'marcados como deshechos';
 
   -- Bloquear y desbloquear.
@@ -89,4 +89,17 @@ select pg_temp.como('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'Admin');
 do $$ begin perform bloquear('11111111-1111-1111-1111-111111111111', false); end $$;
 select pg_temp.como('11111111-1111-1111-1111-111111111111', 'Ana');
 do $$ begin perform aportar('{"tropas":[{"nombre":"Y"}],"mezclas":[]}'); end $$;
+reset role;
+
+-- Deshacer devuelve la imagen gris y saca el poder que puso el aporte.
+set role authenticated;
+select pg_temp.como('22222222-2222-2222-2222-222222222222', 'Beto');
+do $$ begin perform aportar('{"tropas":[{"nombre":"Mishy","img":"subidas/m-2.png","poder":5}],"mezclas":[]}'); end $$;
+select pg_temp.como('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'Admin');
+do $$ declare antes text; begin
+  assert (select img from tropas where nombre = 'Mishy') = 'subidas/m-2.png', 'Mishy no cambió';
+  perform deshacer_aporte((admin_aportes()->0->>'id')::bigint);
+  assert (select img like 'img/e%' and gris and poder is null from tropas where nombre = 'Mishy'), 'Mishy no volvió a gris sin poder: ' ||
+    (select img || ' ' || gris || ' ' || coalesce(poder::text, 'null') from tropas where nombre = 'Mishy');
+end $$;
 reset role;

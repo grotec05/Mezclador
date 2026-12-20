@@ -93,3 +93,38 @@ do $$ begin
   assert (select autor_nombre from aportes order by id limit 1) = 'Ana', 'autor_nombre';
   assert (select count(*) from aportes where autor = '22222222-2222-2222-2222-222222222222') = 0, 'Beto aportó';
 end $$;
+
+-- Poder e imágenes grises.
+set role authenticated;
+select pg_temp.como('11111111-1111-1111-1111-111111111111', 'Ana');
+do $$
+declare r jsonb; gris_img text;
+begin
+  select img into gris_img from tropas where nombre = 'Mishy';
+  assert (select gris from tropas where nombre = 'Mishy') and gris_img like 'img/e%', 'Mishy empieza gris';
+  -- Mishy es gris y no tiene poder: la imagen aportada la reemplaza y el poder se llena.
+  r := aportar('{"tropas":[{"nombre":"Mishy","img":"subidas/m-1.png","poder":5}],"mezclas":[]}');
+  assert (select img || ' ' || gris || ' ' || poder from tropas where nombre = 'Mishy') = 'subidas/m-1.png false 5', 'Mishy: ' ||
+    (select img || ' ' || gris || ' ' || coalesce(poder::text, 'null') from tropas where nombre = 'Mishy');
+  -- Un poder que ya está no se pisa; una imagen en color tampoco.
+  r := aportar('{"tropas":[{"nombre":"Lancero","img":"subidas/x-1.png","poder":999}],"mezclas":[]}');
+  assert (select poder from tropas where nombre = 'Lancero') = 32, 'se pisó el poder de Lancero';
+  assert (select img from tropas where nombre = 'Lancero') = 'img/67ea399f3b2f7ead.png', 'se pisó la imagen de Lancero';
+  -- Tropa nueva con poder.
+  r := aportar('{"tropas":[{"nombre":"Con Poder","poder":7}],"mezclas":[]}');
+  assert (select poder from tropas where nombre = 'Con Poder') = 7, 'tropa nueva con poder';
+end $$;
+select pg_temp.falla($$select aportar('{"tropas":[{"nombre":"P1","poder":-1}],"mezclas":[]}')$$, 'El poder de "P1" no es válido');
+select pg_temp.falla($$select aportar('{"tropas":[{"nombre":"P2","poder":10000001}],"mezclas":[]}')$$, 'El poder de "P2" no es válido');
+select pg_temp.falla($$select aportar('{"tropas":[{"nombre":"P3","poder":"abc"}],"mezclas":[]}')$$, 'El poder de "P3" no es válido');
+select pg_temp.falla($$select aportar('{"tropas":[{"nombre":"P4","poder":1.5}],"mezclas":[]}')$$, 'El poder de "P4" no es válido');
+reset role;
+
+-- Volver a pegar la semilla no pisa lo que aportaron los usuarios.
+\ir ../semilla.sql
+do $$ begin
+  assert (select img || ' ' || gris || ' ' || poder from tropas where nombre = 'Mishy') = 'subidas/m-1.png false 5', 'la semilla pisó a Mishy';
+  assert (select img from tropas where nombre = 'Tropa Prueba') = 'subidas/abc-1.png', 'la semilla pisó una tropa aportada';
+  assert (select count(*) from tropas where nombre in ('Con Poder', 'Solo En Res')) = 2, 'la semilla borró tropas aportadas';
+  assert (select poder from tropas where nombre = 'Lancero') = 32, 'Lancero';
+end $$;
