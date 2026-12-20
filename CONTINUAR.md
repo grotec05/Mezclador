@@ -142,3 +142,17 @@ un dato inválido rechaza el archivo entero.
 - Diseño: `docs/2026-12-20-revision-design.md`; plan: `docs/plans/2026-12-20-revision.md`.
 - Para ponerlo en vivo hay que pegar primero `schema.sql` en Supabase (no hace falta la semilla) y después unir a `main`.
   La web nueva llama a funciones nuevas.
+- En vivo desde el 2026-12-20 (el dueño pegó schema.sql).
+
+## Imágenes con el poder (2026-12-20)
+- El dueño pidió que todas las imágenes muestren el poder. Dijo que el poder importa más que el color.
+- 122 imágenes no tenían el cartel del poder:
+  - 120 del catálogo, sacadas de la pantalla de resultados (con estrellas abajo);
+  - 2 aportadas: Caballero elfo imperial y Draggy Bahamut supremo.
+- Pasaron a la carta de la enciclopedia: 12 en color y 110 en gris (`gris = true`; un aporte en color las puede reemplazar).
+- Mosca (sin poder) y las 2 ocultas quedaron como estaban.
+- `generar_semilla.py` usa `tiene_cartel()` (cartel oscuro arriba al centro; revisado a ojo: sin cartel ≤ 0,30, con cartel ≥ 0,34)
+  y `SUBIDAS_SIN_CARTEL`. `semilla.sql` trae un `update` que cambia la imagen solo si la tropa todavía tiene la vieja.
+- En vivo desde el 2026-12-20: 469 grises y 486 cartas. Las 560 imágenes cargan.
+- Pendiente si el dueño lo pide: la app de escritorio sigue con las imágenes viejas ("Bajar de la web" solo completa las que faltan).
+  Las imágenes viejas siguen en `web/img/` sin usarse; se pueden borrar.
