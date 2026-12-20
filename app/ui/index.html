@@ -39,6 +39,8 @@ aside{display:flex;flex-direction:column;background:var(--side);border-right:1px
 .row .ab.sel{background:var(--gold);border-color:var(--gold);color:#2a1406}
 .name{display:flex;align-items:center;gap:10px;padding:4px 8px 4px 4px;min-height:48px;background:transparent;border-color:transparent;text-align:left;font-weight:600}
 .name span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pw{color:var(--gold, #f0b545);font-weight:700;font-size:.85em;margin-left:6px}
+#tPoder{max-width:12em}
 .th,.big{flex:none;display:grid;place-items:center;overflow:hidden;background:var(--panel2);color:#8f6b74;font:700 18px Cinzel,Georgia,serif;border-radius:9px}
 .th{width:40px;height:40px}
 .th img,.big img{width:100%;height:100%;object-fit:cover}
@@ -174,6 +176,8 @@ label{display:block;font-weight:600;margin:0 0 6px}
       <div>
         <label for="tName">Nombre</label>
         <input type="text" id="tName" maxlength="80" autocomplete="off" required>
+        <label for="tPoder">Poder</label>
+        <input type="text" id="tPoder" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="Opcional">
         <p class="err" id="tErr" role="alert"></p>
         <div class="fromBox" id="tFromBox">
           <h3>¿De dónde sale?</h3>

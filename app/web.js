@@ -34,10 +34,11 @@ async function todo(cfg, fetchFn, tabla, cols, orden) {
 }
 
 async function traer(cfg, fetchFn = fetch) {
-  const [ts, ms] = await Promise.all([todo(cfg, fetchFn, 'tropas', 'id,nombre,img', 'id'), todo(cfg, fetchFn, 'mezclas', 'clave,a,b,res', 'clave')]);
+  const [ts, ms] = await Promise.all([todo(cfg, fetchFn, 'tropas', 'id,nombre,img,poder', 'id'), todo(cfg, fetchFn, 'mezclas', 'clave,a,b,res', 'clave')]);
   return {
     v: 1,
-    tropas: Object.fromEntries(ts.map((t) => [t.id, { nombre: String(t.nombre), img: urlImagen(cfg, t.img) }])),
+    tropas: Object.fromEntries(ts.map((t) => [t.id, { nombre: String(t.nombre), img: urlImagen(cfg, t.img),
+      ...(Number.isInteger(t.poder) && { poder: t.poder }) }])),
     mezclas: Object.fromEntries(ms.filter((m) => Array.isArray(m.res)).map((m) => [m.clave, { a: m.a, b: m.b, res: m.res.map((r) => ({ t: r.t, p: Number(r.p) })) }])),
   };
 }

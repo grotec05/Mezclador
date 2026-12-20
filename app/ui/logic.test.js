@@ -75,8 +75,35 @@ test('novedades: qué traería "Bajar de la web" (tilde distinta no es nueva, mi
       'x2+x3': { a: 'x2', b: 'x3', res: [{ t: 'x3', p: 100 }] },
     },
   });
-  assert.deepEqual(L.novedades(cur, inc(60)), { tropas: 1, mezclas: 1, faltanImagen: ['x2', 'x3'] });
-  assert.deepEqual(L.novedades(cur, inc(55)), { tropas: 1, mezclas: 2, faltanImagen: ['x2', 'x3'] });
+  assert.deepEqual(L.novedades(cur, inc(60)), { tropas: 1, mezclas: 1, faltanImagen: ['x2', 'x3'], poder: 0 });
+  assert.deepEqual(L.novedades(cur, inc(55)), { tropas: 1, mezclas: 2, faltanImagen: ['x2', 'x3'], poder: 0 });
   const igual = { tropas: { x1: { nombre: 'Espadachín', img: '' } }, mezclas: {} };
-  assert.deepEqual(L.novedades(cur, igual), { tropas: 0, mezclas: 0, faltanImagen: [] });
+  assert.deepEqual(L.novedades(cur, igual), { tropas: 0, mezclas: 0, faltanImagen: [], poder: 0 });
+});
+
+test('mergeImport pone el poder solo a la tropa que no lo tiene', () => {
+  const cur = { v: 1, tropas: { a: { nombre: 'Lancero', img: '' }, b: { nombre: 'Mago', img: '', poder: 700 } }, mezclas: {} };
+  const inc = { tropas: { x: { nombre: 'lancero', img: '', poder: 32 }, y: { nombre: 'Mago', img: '', poder: 1 }, z: { nombre: 'Nueva', img: '', poder: 5 } }, mezclas: {} };
+  const out = L.mergeImport(cur, inc);
+  assert.equal(out.tropas.a.poder, 32);
+  assert.equal(out.tropas.b.poder, 700);
+  assert.equal(out.tropas.z.poder, 5);
+});
+
+test('novedades cuenta las tropas que reciben poder', () => {
+  const cur = { v: 1, tropas: { a: { nombre: 'Lancero', img: 'l.png' }, b: { nombre: 'Mago', img: 'm.png', poder: 700 } }, mezclas: {} };
+  const inc = { tropas: { x: { nombre: 'Lancero', img: '', poder: 32 }, y: { nombre: 'Mago', img: '', poder: 700 } }, mezclas: {} };
+  assert.deepEqual(L.novedades(cur, inc), { tropas: 0, mezclas: 0, faltanImagen: [], poder: 1 });
+});
+
+test('parsePoder', () => {
+  assert.equal(L.parsePoder(''), null);
+  assert.equal(L.parsePoder('  '), null);
+  assert.equal(L.parsePoder('1500'), 1500);
+  assert.equal(L.parsePoder('1.500'), 1500);
+  assert.equal(L.parsePoder('16.000'), 16000);
+  assert.equal(L.parsePoder('abc'), undefined);
+  assert.equal(L.parsePoder('1,5'), undefined);
+  assert.equal(L.parsePoder('-3'), undefined);
+  assert.equal(L.parsePoder('10000001'), undefined);
 });

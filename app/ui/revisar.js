@@ -31,6 +31,7 @@ function apiFalsa(modo) {
       if (modo === 'sin-config') return null;
       if (modo === 'caida') throw new Error('No se pudo conectar con la web. Revisa tu conexión a internet.');
       if (modo === 'igual') return { v: 1, tropas: { x1: { nombre: 'Espadachín', img: '' } }, mezclas: {} };
+      if (modo === 'poder') return { v: 1, tropas: { x1: { nombre: 'Espadachín', img: '', poder: 54 } }, mezclas: {} };
       return web;
     },
     webImagenes: async (lista) => { llamadas.push(['webImagenes', lista]); return { x3: 'n.png' }; },
@@ -83,6 +84,41 @@ function apiFalsa(modo) {
     ok(!(await p.isVisible('#dlgWeb[open]')), `${modo}: no abre el aviso`);
     await p.close();
   }
+
+  console.log('Poder');
+  p = await abrir('poder');
+  await p.click('#web');
+  await p.waitForSelector('#dlgWeb[open]');
+  ok((await p.textContent('#webText')).includes('el poder de 1 tropa'), 'si lo único nuevo es el poder, igual lo ofrece');
+  await p.click('#webSi');
+  await toast(p);
+  ok((await p.evaluate(() => window.__guardado.tropas.a.poder)) === 54, 'baja el poder de Espadachín');
+  ok((await p.textContent('#list')).includes('⚔ 54'), 'la lista muestra ⚔ 54');
+  await p.click('[data-act="open"][data-id="b"]');
+  await p.waitForSelector('#dlgTropa[open]');
+  ok(await p.isVisible('#tPoder'), 'el diálogo de tropa tiene Poder');
+  await p.fill('#tPoder', 'abc');
+  await p.click('#tSave');
+  ok((await p.textContent('#tErr')).includes('número entero'), 'un poder que no es número muestra el error');
+  await p.fill('#tPoder', '1.500');
+  await p.click('#tSave');
+  await p.waitForSelector('#dlgTropa', { state: 'hidden' });
+  ok((await p.evaluate(() => window.__guardado.tropas.b.poder)) === 1500, 'guarda el poder 1500');
+  ok((await p.textContent('#list')).includes('⚔ 1500'), 'la lista muestra ⚔ 1500');
+  await p.click('[data-act="open"][data-id="b"]');
+  await p.waitForSelector('#dlgTropa[open]');
+  await p.fill('#tName', 'Lancero bueno');
+  await p.click('#tSave');
+  await p.waitForSelector('#dlgTropa', { state: 'hidden' });
+  ok((await p.evaluate(() => window.__guardado.tropas.b)).poder === 1500, 'cambiar el nombre no borra el poder');
+  await p.click('[data-act="open"][data-id="b"]');
+  await p.waitForSelector('#dlgTropa[open]');
+  await p.fill('#tPoder', '');
+  await p.click('#tSave');
+  await p.waitForSelector('#dlgTropa', { state: 'hidden' });
+  ok(!('poder' in (await p.evaluate(() => window.__guardado.tropas.b))), 'dejarlo vacío lo saca');
+  ok(!p.errores.length, 'sin errores: ' + p.errores.join(' | '));
+  await p.close();
 
   await browser.close();
   console.log(fallas ? `${fallas} revisiones fallaron` : 'ok revisar');

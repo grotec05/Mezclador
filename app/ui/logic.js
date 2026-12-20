@@ -9,6 +9,17 @@
     return n <= 100 ? n : null;
   };
 
+  // '' → null (sin poder); '1500' o '1.500' → 1500; cualquier otra cosa → undefined (error).
+  const parsePoder = (s) => {
+    const t = String(s ?? '').trim();
+    if (!t) return null;
+    if (!/^\d{1,3}(\.\d{3})*$|^\d+$/.test(t)) return undefined;
+    const n = Number(t.replace(/\./g, ''));
+    return n <= 10000000 ? n : undefined;
+  };
+
+  const fmtPoder = (n) => (Number.isInteger(n) ? '⚔ ' + n.toLocaleString('es') : '');
+
   const fmtPct = (n) => n.toLocaleString('es', { maximumFractionDigits: 2 }) + ' %';
 
   // Rounded so 15.03 + 14.81 + ... doesn't show float noise.
@@ -51,6 +62,7 @@
       if (hit) {
         map[id] = hit;
         if (!out.tropas[hit].img && t.img) out.tropas[hit] = { ...out.tropas[hit], img: t.img };
+        if (out.tropas[hit].poder == null && Number.isInteger(t.poder)) out.tropas[hit] = { ...out.tropas[hit], poder: t.poder };
         continue;
       }
       let nid = id;
@@ -80,10 +92,11 @@
       tropas: Object.keys(merged.tropas).length - Object.keys(cur.tropas).length,
       mezclas: Object.keys(merged.mezclas).filter((k) => canon(merged.mezclas[k]) !== canon(cur.mezclas[k])).length,
       faltanImagen: Object.entries(inc.tropas).filter(([, t]) => t.img && !mine.get(norm(t.nombre))?.img).map(([id]) => id),
+      poder: Object.values(inc.tropas).filter((t) => Number.isInteger(t.poder) && mine.has(norm(t.nombre)) && mine.get(norm(t.nombre)).poder == null).length,
     };
   };
 
-  const L = { pairKey, parsePct, fmtPct, sumPct, upsertResult, stripTropa, whereFrom, deleteTropa, mergeImport, novedades };
+  const L = { pairKey, parsePct, parsePoder, fmtPoder, fmtPct, sumPct, upsertResult, stripTropa, whereFrom, deleteTropa, mergeImport, novedades };
   if (typeof module !== 'undefined') module.exports = L;
   else root.L = L;
 })(this);

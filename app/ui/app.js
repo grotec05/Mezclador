@@ -75,7 +75,7 @@ function renderList() {
   $('count').textContent = all ? `${all} ${all === 1 ? 'tropa' : 'tropas'} en tu catálogo` : '';
   $('list').innerHTML = list.length ? list.map(([id, t]) => `
     <div class="row${id === selA || id === selB ? ' on' : ''}">
-      <button class="name" type="button" data-act="open" data-id="${esc(id)}" title="Ver o editar">${thumb(t)}<span>${esc(t.nombre)}</span></button>
+      <button class="name" type="button" data-act="open" data-id="${esc(id)}" title="Ver o editar">${thumb(t)}<span>${esc(t.nombre)}${t.poder != null ? `<small class="pw">${L.fmtPoder(t.poder)}</small>` : ''}</span></button>
       <button class="ab${id === selA ? ' sel' : ''}" type="button" data-act="setA" data-id="${esc(id)}" aria-label="Usar ${esc(t.nombre)} como tropa A">A</button>
       <button class="ab${id === selB ? ' sel' : ''}" type="button" data-act="setB" data-id="${esc(id)}" aria-label="Usar ${esc(t.nombre)} como tropa B">B</button>
     </div>`).join('')
@@ -155,6 +155,7 @@ function openTropa(id, after) {
   const t = id ? T(id) : null;
   $('tTitle').textContent = t ? 'Editar tropa' : 'Nueva tropa';
   $('tName').value = t?.nombre || '';
+  $('tPoder').value = t?.poder != null ? String(t.poder) : '';
   $('tErr').textContent = '';
   $('tFile').value = '';
   showPreview(t?.img ? imgUrl(t.img) : '');
@@ -199,11 +200,12 @@ async function doWeb() {
     try { inc = await api.webTraer(); } catch (e) { return toast('No se pudo bajar de la web: ' + errText(e), { err: true }); }
     if (!inc) return toast('La web todavía no está configurada.');
     const nv = L.novedades(data, inc);
-    if (!nv.tropas && !nv.mezclas && !nv.faltanImagen.length) return toast('Ya tienes todo lo de la web.');
+    if (!nv.tropas && !nv.mezclas && !nv.faltanImagen.length && !nv.poder) return toast('Ya tienes todo lo de la web.');
     webInc = inc; webNov = nv;
     const partes = [];
     if (nv.tropas) partes.push(`${nv.tropas} ${nv.tropas === 1 ? 'tropa nueva' : 'tropas nuevas'}`);
     if (nv.mezclas) partes.push(`${nv.mezclas} ${nv.mezclas === 1 ? 'mezcla nueva o cambiada' : 'mezclas nuevas o cambiadas'}`);
+    if (nv.poder) partes.push(`el poder de ${nv.poder} ${nv.poder === 1 ? 'tropa' : 'tropas'}`);
     if (nv.faltanImagen.length) partes.push(`${nv.faltanImagen.length} ${nv.faltanImagen.length === 1 ? 'imagen' : 'imágenes'}`);
     $('webText').textContent = `En la web hay ${partes.join(', ').replace(/, ([^,]*)$/, ' y $1')} que no tienes. ¿Bajarlas?`;
     $('dlgWeb').showModal();
@@ -295,12 +297,17 @@ $('fTropa').addEventListener('submit', async (e) => {
     $('tErr').textContent = 'Ya existe una tropa con ese nombre.';
     return $('tName').focus();
   }
+  const poder = L.parsePoder($('tPoder').value);
+  if (poder === undefined) {
+    $('tErr').textContent = 'El poder tiene que ser un número entero, por ejemplo 1500.';
+    return $('tPoder').focus();
+  }
   $('tSave').disabled = true;
   try {
     let img = editId ? T(editId).img : '';
     if (pending) img = await api.saveImage(pending.bytes, pending.ext);
     const id = editId || newId();
-    const ok = await commit({ ...data, tropas: { ...data.tropas, [id]: { nombre, img } } }, editId ? 'Tropa guardada.' : 'Tropa creada.');
+    const ok = await commit({ ...data, tropas: { ...data.tropas, [id]: { nombre, img, ...(poder != null && { poder }) } } }, editId ? 'Tropa guardada.' : 'Tropa creada.');
     if (ok) { $('dlgTropa').close(); const cb = tropaAfter; tropaAfter = null; cb?.(id); }
   } catch (err) {
     toast('No se pudo guardar la imagen: ' + errText(err), { err: true });
@@ -326,7 +333,7 @@ $('webSi').addEventListener('click', async () => {
   let imgs = {};
   try { imgs = await api.webImagenes(webNov.faltanImagen.map((id) => ({ id, url: webInc.tropas[id].img }))); }
   catch (e) { toast('No se pudieron bajar las imágenes; se baja lo demás: ' + errText(e), { err: true }); }
-  const tropas = Object.fromEntries(Object.entries(webInc.tropas).map(([id, t]) => [id, { nombre: t.nombre, img: imgs[id] || '' }]));
+  const tropas = Object.fromEntries(Object.entries(webInc.tropas).map(([id, t]) => [id, { ...t, img: imgs[id] || '' }]));
   commit(L.mergeImport(data, { ...webInc, tropas }), 'Listo: bajaste lo nuevo de la web. El catálogo anterior quedó en la carpeta "copias".');
 });
 $('impMerge').addEventListener('click', async () => {

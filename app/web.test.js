@@ -65,3 +65,12 @@ test('bajarImagenes solo baja imágenes https de la web, de hasta 2 MB', async (
   assert.deepEqual([...fs.readFileSync(path.join(dir, 'imagenes', r.ok1))], [...png]);
   assert.equal(fs.readdirSync(path.join(dir, 'imagenes')).length, 2);
 });
+
+test('traer trae el poder cuando la web lo tiene', async () => {
+  const fetchFn = async (url) => (new URL(url).pathname.endsWith('/tropas')
+    ? resp([{ id: 'r0000000001', nombre: 'Lancero', img: null, poder: 32 }, { id: 'r0000000002', nombre: 'Mishy', img: null, poder: null }])
+    : resp([]));
+  const d = await Web.traer(cfg, fetchFn);
+  assert.equal(d.tropas.r0000000001.poder, 32);
+  assert.ok(!('poder' in d.tropas.r0000000002));
+});
