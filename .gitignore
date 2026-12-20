@@ -9,3 +9,4 @@ app/dist/*.blockmap
 entrega/
 app/dist/*.tmp/
 app-bajar.png
+app/dist/*.7z
