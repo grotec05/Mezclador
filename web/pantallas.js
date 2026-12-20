@@ -35,31 +35,45 @@ function subir() {
     let bundle;
     try { bundle = W.leerBundle(await f.text()); } catch (err) { return error(err.message); }
     const aporte = W.aAporte(bundle), r = W.resumen(M.datos, aporte);
-    if (!r.tropasNuevas && !r.nuevas && !r.distintas) {
+    // Tropas que ya están y reciben imagen o poder (W.revisar sigue la misma regla que el servidor).
+    const conImg = { tropas: aporte.tropas.map((t) => ({ ...t, ...(t.archivo && { img: t.archivo }) })), mezclas: [] };
+    const cambiosTropa = W.revisar(M.datos, conImg).tropas.filter((t) => !t.nueva).length;
+    if (!r.tropasNuevas && !r.nuevas && !r.distintas && !cambiosTropa) {
       paso.innerHTML = '<div class="caja" id="resumen"><h3>Ya está todo en la wiki</h3><p>Ese archivo no tiene nada nuevo para subir. ¡Gracias igual!</p></div>';
       return;
     }
-    paso.innerHTML = `<div class="caja" id="resumen"><h3>Esto es lo que va a pasar</h3><ul>
-        <li>${n(r.tropasNuevas, 'tropa nueva', 'tropas nuevas')}</li>
-        <li>${n(r.nuevas, 'mezcla nueva', 'mezclas nuevas')}: ${r.nuevas === 1 ? 'se publica' : 'se publican'} al instante</li>
-        <li>${n(r.iguales, 'mezcla igual', 'mezclas iguales')} a las que ya hay: ${r.iguales === 1 ? 'no cambia' : 'no cambian'}</li>
-        <li>${n(r.distintas, 'mezcla con % distintos', 'mezclas con % distintos')}: ${r.distintas === 1 ? 'queda pendiente hasta que el admin la revise' : 'quedan pendientes hasta que el admin las revise'}</li>
-      </ul><div class="fila"><button class="main" type="button" id="confirmar">Subir</button></div><p class="error" id="error" role="alert"></p></div>`;
-    const btn = document.getElementById('confirmar');
+    const lista = [
+      r.tropasNuevas && `<li>${n(r.tropasNuevas, 'tropa nueva', 'tropas nuevas')}</li>`,
+      cambiosTropa && `<li>${n(cambiosTropa, 'tropa con imagen o poder nuevo', 'tropas con imagen o poder nuevo')}</li>`,
+      r.nuevas && `<li>${n(r.nuevas, 'mezcla nueva', 'mezclas nuevas')}</li>`,
+      r.distintas && `<li>${n(r.distintas, 'mezcla con % distintos', 'mezclas con % distintos')} a los de la wiki${M.admin ? ': reemplazan a los que hay' : ''}</li>`,
+      r.iguales && `<li>${n(r.iguales, 'mezcla igual', 'mezclas iguales')} a las que ya hay: no ${r.iguales === 1 ? 'cambia' : 'cambian'}</li>`,
+    ].filter(Boolean).join('');
+    paso.innerHTML = `<div class="caja" id="resumen"><h3>${M.admin ? 'Esto se publica al instante' : 'Esto es lo que vas a mandar'}</h3><ul>${lista}</ul>
+      ${M.admin ? '' : '<p class="sub" id="aviso-revision">El admin lo revisa antes de publicarlo. Hasta entonces no aparece en la wiki.</p>'}
+      <div class="fila"><button class="main" type="button" id="confirmar">${M.admin ? 'Publicar' : 'Mandar a revisión'}</button></div><p class="error" id="error" role="alert"></p></div>`;
+    const btn = document.getElementById('confirmar'), texto = btn.textContent;
     btn.addEventListener('click', async () => {
       btn.disabled = true; btn.textContent = 'Subiendo…';
       try {
         const res = await D.aportar(aporte, bundle.imagenes || {});
-        paso.innerHTML = `<div class="caja" id="hecho"><h3>¡Listo, gracias!</h3><ul>
-            <li>${n(res.nuevas, 'mezcla nueva publicada', 'mezclas nuevas publicadas')}</li>
-            <li>${n(res.tropas_nuevas, 'tropa nueva', 'tropas nuevas')}</li>
-            <li>${n(res.pendientes, 'mezcla quedó pendiente', 'mezclas quedaron pendientes')} de revisión</li>
-            <li>${n(res.iguales, 'mezcla ya estaba igual', 'mezclas ya estaban iguales')}</li>
-          </ul></div>`;
+        if (res.nada) {
+          paso.innerHTML = '<div class="caja" id="hecho"><h3>Ya está todo en la wiki</h3><p>No había nada nuevo para subir. ¡Gracias igual!</p></div>';
+        } else if (res.pendiente) {
+          paso.innerHTML = `<div class="caja" id="hecho"><h3>¡Gracias!</h3>
+            <p>Tu aporte quedó pendiente de revisión. Cuando el admin lo apruebe, aparece en la wiki.</p></div>`;
+        } else {
+          paso.innerHTML = `<div class="caja" id="hecho"><h3>¡Listo, publicado!</h3><ul>
+              <li>${n(res.nuevas, 'mezcla nueva', 'mezclas nuevas')}</li>
+              <li>${n(res.reemplazadas || 0, 'mezcla con % nuevos', 'mezclas con % nuevos')}</li>
+              <li>${n(res.tropas_nuevas, 'tropa nueva', 'tropas nuevas')}</li>
+              <li>${n(res.tropas_cambiadas || 0, 'tropa con imagen o poder nuevo', 'tropas con imagen o poder nuevo')}</li>
+            </ul></div>`;
+          await M.recargarDatos().catch(() => {});
+        }
         document.getElementById('archivo').value = '';
-        await M.recargarDatos().catch(() => {});
       } catch (err) {
-        btn.disabled = false; btn.textContent = 'Subir';
+        btn.disabled = false; btn.textContent = texto;
         document.getElementById('error').textContent = 'No se pudo subir: ' + err.message;
       }
     });
@@ -69,6 +83,53 @@ function subir() {
 // ───── Admin ─────
 const resLista = (res) => (res || []).map((r) => `<li>${esc(M.nombre(r.t))} — ${W.fmtPct(Number(r.p))}</li>`).join('') || '<li>(no existe)</li>';
 const fecha = (s) => new Date(s).toLocaleString('es');
+const ESTADO = { pendiente: 'esperando revisión', aprobado: 'aprobado', rechazado: 'rechazado' };
+
+// Una tropa como se ve en la revisión: su imagen (la de la wiki o la que trae el aporte) y su nombre.
+const foto = (id, img) => {
+  const src = W.imgSrc(img, D.storageBase);
+  if (src) return `<div class="pic"><img src="${esc(src)}" alt="" loading="lazy"></div>`;
+  return id ? M.pic(id) : '<div class="pic" aria-hidden="true">?</div>';
+};
+const resRevision = (res, imgs) => `<ul class="mini">${res.map((r) => `<li>${foto(r.id, r.id ? null : imgs.get(W.norm(r.nombre)))}
+  <span>${esc(r.nombre)}${r.id ? '' : ' <b class="etq">nueva</b>'}</span><b class="pct">${W.fmtPct(r.p)}</b></li>`).join('')}</ul>`;
+
+function paquete(a) {
+  const rv = W.revisar(M.datos, a.datos || {});
+  const imgs = new Map((a.datos?.tropas || []).filter((t) => t.img).map((t) => [W.norm(t.nombre), t.img]));
+  const mezclas = rv.mezclas.map((m) => `<div class="item">
+      <label><input type="checkbox" checked data-m="${m.i}"> <b>${esc(m.a)} + ${esc(m.b)}</b>
+        <b class="etq">${m.estado === 'nueva' ? 'mezcla nueva' : 'cambia los %'}</b></label>
+      ${m.estado === 'nueva' ? resRevision(m.res, imgs)
+        : `<div class="compara"><div><b>Ahora</b><ul class="lista-simple">${resLista(m.actual)}</ul></div>
+            <div><b>Propuesto</b>${resRevision(m.res, imgs)}</div></div>`}</div>`).join('');
+  const tropas = rv.tropas.map((t) => `<div class="item"><label class="sin-cortar"><input type="checkbox" checked data-t="${t.i}">
+      <span class="tropa">${foto(t.id, t.img)}<span><b>${esc(t.nombre)}</b>
+        <b class="etq">${t.nueva ? 'tropa nueva' : [t.img && 'imagen nueva', t.poder != null && 'poder nuevo'].filter(Boolean).join(' y ')}</b>
+        ${t.poder != null ? `<span class="pw">${esc(W.fmtPoder(t.poder))}</span>` : ''}</span></span></label></div>`).join('');
+  const nuevasT = rv.tropas.some((t) => t.nueva);
+  return `<div class="caja paquete" data-aporte="${a.id}">
+    <p><b>${esc(a.autor_nombre || 'sin nombre')}</b>${a.bloqueado ? ' <b class="off">(bloqueado)</b>' : ''} · ${esc(fecha(a.creado))}</p>
+    ${mezclas ? `<h4>Mezclas</h4>${mezclas}` : ''}
+    ${tropas ? `<h4>Tropas</h4>${tropas}` : ''}
+    ${nuevasT && mezclas ? '<p class="sub">Si apruebas una mezcla que usa una tropa nueva, la tropa se crea aunque no la marques (sin su imagen ni su poder).</p>' : ''}
+    ${rv.iguales ? `<p class="sub">${n(rv.iguales, 'mezcla ya estaba igual', 'mezclas ya estaban iguales')} en la wiki.</p>` : ''}
+    ${!mezclas && !tropas ? '<p class="sub">Todo lo de este aporte ya está en la wiki.</p>' : ''}
+    <div class="fila acciones-rev"><button class="main" type="button" data-act="aprobarAporte" data-id="${a.id}">Aprobar lo marcado</button>
+      <button type="button" class="danger" data-act="preguntarRechazo" data-id="${a.id}">Rechazar todo</button>
+      <button type="button" data-act="bloquear" data-uid="${esc(a.autor)}" data-si="${a.bloqueado ? '' : '1'}">${a.bloqueado ? 'Desbloquear' : 'Bloquear'} a ${esc(a.autor_nombre || 'esta persona')}</button></div></div>`;
+}
+
+function queHizo(a) {
+  const r = a.resumen || {};
+  const partes = [n(r.nuevas || 0, 'mezcla nueva', 'mezclas nuevas'), n(r.tropas_nuevas || 0, 'tropa nueva', 'tropas nuevas')];
+  if (r.reemplazadas) partes.push(n(r.reemplazadas, 'con % nuevos', 'con % nuevos'));
+  if (r.tropas_cambiadas) partes.push(n(r.tropas_cambiadas, 'tropa con imagen o poder', 'tropas con imagen o poder'));
+  if (r.pendientes) partes.push(n(r.pendientes, 'pendiente', 'pendientes'));
+  const estado = ESTADO[a.estado];
+  return partes.join(', ') + (estado ? ` · <b class="${a.estado === 'aprobado' ? 'ok' : 'off'}">${estado}</b>` : '')
+    + (a.deshecho ? ' · <b class="off">deshecho</b>' : '');
+}
 
 async function admin() {
   document.title = 'Admin — Mezclador de tropas';
@@ -79,21 +140,22 @@ async function admin() {
       <p class="sub">Si eres el dueño de la wiki, este es tu id para darte de alta: <code>${esc(M.yo.uid)}</code></p></div>`;
     return;
   }
-  const [pend, aps] = await Promise.all([D.pendientes(), D.aportes()]);
+  const [rev, pend, aps] = await Promise.all([M.contarRevision(), D.pendientes(), D.aportes()]);
   vista.innerHTML = `<div id="admin"><h2>Admin</h2>
-    <h3>Pendientes (${pend.length})</h3>
-    <div id="pendientes">${pend.length ? pend.map((p) => `<div class="caja">
+    <h3>Para revisar (${rev.length})</h3>
+    <div id="revisar">${rev.length ? rev.map(paquete).join('') : '<p class="vacio">No hay nada para revisar.</p>'}</div>
+    ${pend.length ? `<h3>Mezclas con % distintos de antes (${pend.length})</h3>
+    <div id="pendientes">${pend.map((p) => `<div class="caja">
         <p><b>${esc(M.nombre(p.a))} + ${esc(M.nombre(p.b))}</b> · propuesto por ${esc(p.autor_nombre || 'sin nombre')} · ${esc(fecha(p.creado))}</p>
         <table><tr><th>Ahora</th><th>Propuesto</th></tr><tr><td><ul class="lista-simple">${resLista(p.actual)}</ul></td><td><ul class="lista-simple">${resLista(p.res)}</ul></td></tr></table>
         <div class="fila"><button class="main" type="button" data-act="aprobar" data-id="${p.id}">Aprobar</button>
-          <button type="button" data-act="rechazar" data-id="${p.id}">Rechazar</button></div></div>`).join('')
-      : '<p class="vacio">No hay pendientes.</p>'}</div>
+          <button type="button" data-act="rechazar" data-id="${p.id}">Rechazar</button></div></div>`).join('')}</div>` : ''}
     <h3>Últimos aportes</h3>
     <div id="aportes">${aps.length ? `<table><tr><th>Fecha</th><th>Quién</th><th>Qué hizo</th><th></th></tr>${aps.map((a) => {
-      const r = a.resumen || {};
+      const sePuede = !a.deshecho && a.estado !== 'pendiente' && a.estado !== 'rechazado';
       return `<tr><td>${esc(fecha(a.creado))}</td><td>${esc(a.autor_nombre || 'sin nombre')}${a.bloqueado ? ' <b class="off">(bloqueado)</b>' : ''}</td>
-        <td>${n(r.nuevas || 0, 'mezcla nueva', 'mezclas nuevas')}, ${n(r.tropas_nuevas || 0, 'tropa nueva', 'tropas nuevas')}, ${n(r.pendientes || 0, 'pendiente', 'pendientes')}${a.deshecho ? ' · <b class="off">deshecho</b>' : ''}</td>
-        <td class="acciones">${a.deshecho ? '' : `<button type="button" class="danger" data-act="preguntar" data-id="${a.id}">Deshacer</button>`}
+        <td>${queHizo(a)}</td>
+        <td class="acciones">${sePuede ? `<button type="button" class="danger" data-act="preguntar" data-id="${a.id}">Deshacer</button>` : ''}
           <button type="button" data-act="bloquear" data-uid="${esc(a.autor)}" data-si="${a.bloqueado ? '' : '1'}">${a.bloqueado ? 'Desbloquear' : 'Bloquear'}</button></td></tr>`;
     }).join('')}</table>` : '<p class="vacio">Todavía no hay aportes.</p>'}</div></div>`;
 
@@ -102,15 +164,29 @@ async function admin() {
     if (!b) return;
     const act = b.dataset.act, id = Number(b.dataset.id);
     if (act === 'preguntar') {
-      b.parentNode.innerHTML = `<span>¿Deshacer este aporte? Se borran sus mezclas y tropas nuevas.</span>
+      b.parentNode.innerHTML = `<span>¿Deshacer este aporte? Se borran sus mezclas y tropas nuevas, y vuelve lo que había antes.</span>
         <button type="button" class="danger" data-act="deshacer" data-id="${id}">Sí, deshacer</button>
         <button type="button" data-act="no">No</button>`;
       return;
     }
+    if (act === 'preguntarRechazo') {
+      b.parentNode.innerHTML = `<span>¿Rechazar todo este aporte? No se publica nada de él.</span>
+        <button type="button" class="danger" data-act="rechazarAporte" data-id="${id}">Sí, rechazar</button>
+        <button type="button" data-act="no">No</button>`;
+      return;
+    }
     if (act === 'no') return M.render();
+    let marcadas;
+    if (act === 'aprobarAporte') {
+      const caja = b.closest('.paquete');
+      marcadas = ['m', 't'].map((k) => [...caja.querySelectorAll(`input[data-${k}]:checked`)].map((x) => Number(x.dataset[k])));
+      if (!marcadas[0].length && !marcadas[1].length) return M.say('No marcaste nada. Si no quieres nada de este aporte, toca Rechazar todo.', true);
+    }
     b.disabled = true;
     try {
-      if (act === 'aprobar') { await D.aprobar(id); M.say('Mezcla aprobada.'); }
+      if (act === 'aprobarAporte') { await D.aprobarAporte(id, marcadas[0], marcadas[1]); M.say('Aprobado: lo marcado ya está en la wiki.'); }
+      else if (act === 'rechazarAporte') { await D.rechazarAporte(id); M.say('Aporte rechazado.'); }
+      else if (act === 'aprobar') { await D.aprobar(id); M.say('Mezcla aprobada.'); }
       else if (act === 'rechazar') { await D.rechazar(id); M.say('Pendiente rechazado.'); }
       else if (act === 'deshacer') { await D.deshacer(id); M.say('Aporte deshecho.'); }
       else if (act === 'bloquear') { const si = !!b.dataset.si; await D.bloquear(b.dataset.uid, si); M.say(si ? 'Usuario bloqueado.' : 'Usuario desbloqueado.'); }

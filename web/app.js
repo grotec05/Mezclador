@@ -120,8 +120,15 @@ async function cabecera() {
   $('yo').textContent = yo ? yo.nombre : '';
   $('navSubir').hidden = !conectada;
   $('navAdmin').hidden = !admin;
+  if (admin) contarRevision().catch(() => {});
 }
-window.MEZCLADOR = { get datos() { return datos; }, get yo() { return yo; }, get admin() { return admin; }, say, esc, pic, nombre, render,
+// Lo que espera revisión; de paso pone la cuenta en el menú: "Admin (N)".
+async function contarRevision() {
+  const l = await D.revisar();
+  $('navAdmin').textContent = l.length ? `Admin (${l.length})` : 'Admin';
+  return l;
+}
+window.MEZCLADOR = { get datos() { return datos; }, get yo() { return yo; }, get admin() { return admin; }, say, esc, pic, nombre, render, contarRevision,
   recargarDatos: async () => { datos = await D.cargar(); idx = window.W.indice(datos); } };
 
 async function arrancar() {

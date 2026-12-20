@@ -81,3 +81,20 @@ code{background:var(--deep);padding:2px 6px;border-radius:6px;overflow-wrap:anyw
 .pw{justify-self:center;padding:1px 9px;border-radius:99px;background:var(--deep);color:var(--gold);font-weight:800;font-size:13px}
 .poder{color:var(--gold);font-weight:800;margin:8px 0 0}
 .grupo h3{margin-top:24px}
+.paquete h4{margin:14px 0 6px;color:var(--gold)}
+.paquete .item{padding:8px 0;border-top:1px solid var(--line)}
+.paquete label{display:flex;flex-wrap:wrap;gap:8px;align-items:center;cursor:pointer}
+.paquete input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold);flex:none}
+.etq{padding:1px 8px;border-radius:99px;background:var(--deep);color:var(--cyan);font-size:13px}
+.ok{color:var(--cyan);font-weight:700}
+.mini{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.mini li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:8px;align-items:center}
+.mini .pic,.tropa .pic{width:36px;font-size:16px;border-radius:8px}
+.tropa{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:center}
+.tropa .pic{width:56px}
+.tropa > span{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.compara{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 16px;margin-top:6px}
+.compara > div > b{color:var(--dim)}
+.paquete label.sin-cortar{flex-wrap:nowrap}
+.tropa{min-width:0}
+.mini span{overflow-wrap:anywhere}

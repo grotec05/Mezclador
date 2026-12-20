@@ -91,6 +91,9 @@
   window.D = {
     modo, storageBase, cargar, sesion, entrar, salir, aportar, imagenGris,
     esAdmin: async () => (sb ? rpc('es_admin') : false),
+    revisar: () => rpc('admin_revisar'),
+    aprobarAporte: (id, mezclas, tropas) => rpc('aprobar_aporte', { p_id: id, p_mezclas: mezclas, p_tropas: tropas }),
+    rechazarAporte: (id) => rpc('rechazar_aporte', { p_id: id }),
     pendientes: () => rpc('admin_pendientes'),
     aprobar: (id) => rpc('aprobar', { p_id: id }),
     rechazar: (id) => rpc('rechazar', { p_id: id }),

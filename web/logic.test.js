@@ -147,3 +147,36 @@ test('aAporte lleva el poder cuando es un número', () => {
   const b = { v: 1, imagenes: {}, mezclas: {}, tropas: { x: { nombre: 'Lancero', img: '', poder: 32 }, y: { nombre: 'Otra', img: '', poder: 'x' } } };
   assert.deepEqual(W.aAporte(b).tropas, [{ nombre: 'Lancero', poder: 32 }, { nombre: 'Otra' }]);
 });
+
+test('revisar arma lo que el admin ve de un aporte pendiente, con el índice original de cada cosa', () => {
+  const web = datos();
+  web.tropas.r2.gris = true; web.tropas.r2.img = 'img/l.png';   // Lancero: imagen gris, sin poder
+  web.tropas.r3.poder = 50;                                      // Medusa: ya tiene poder e imagen en color
+  const r = W.revisar(web, {
+    tropas: [
+      { nombre: 'Nueva', img: 'subidas/n.png', poder: 3 },       // 0: tropa nueva
+      { nombre: 'lancero', img: 'subidas/l.png', poder: 7 },     // 1: imagen para la gris y poder
+      { nombre: 'Medusa', img: 'subidas/m2.png', poder: 9 },     // 2: no cambia nada → no se muestra
+      { nombre: 'Espadachin', poder: 4 },                        // 3: solo poder
+    ],
+    mezclas: [
+      { a: 'Nueva', b: 'Lancero', res: [{ t: 'Nueva', p: 100 }] },                                 // 0: pisada por la 3
+      { a: 'Espadachín', b: 'Lancero', res: [{ t: 'Medusa', p: 50 }, { t: 'Espadachín', p: 50 }] }, // 1: distinta
+      { a: 'lancero', b: 'Lancero', res: [{ t: 'Medusa', p: 100 }] },                              // 2: igual
+      { a: 'Lancero', b: 'nueva', res: [{ t: 'Lancero', p: 30 }, { t: 'Otra', p: 70 }] },          // 3: nueva
+    ],
+  });
+  assert.equal(r.iguales, 1);
+  assert.deepEqual(r.mezclas, [
+    { i: 1, estado: 'distinta', a: 'Espadachín', b: 'Lancero',
+      res: [{ nombre: 'Espadachín', id: 'r1', p: 50 }, { nombre: 'Medusa', id: 'r3', p: 50 }],
+      actual: [{ t: 'r3', p: 60 }, { t: 'r1', p: 40 }] },
+    { i: 3, estado: 'nueva', a: 'Lancero', b: 'nueva',
+      res: [{ nombre: 'Otra', p: 70 }, { nombre: 'Lancero', id: 'r2', p: 30 }], actual: null },
+  ]);
+  assert.deepEqual(r.tropas, [
+    { i: 0, nombre: 'Nueva', nueva: true, img: 'subidas/n.png', poder: 3 },
+    { i: 1, nombre: 'Lancero', id: 'r2', nueva: false, img: 'subidas/l.png', poder: 7 },
+    { i: 3, nombre: 'Espadachín', id: 'r1', nueva: false, poder: 4 },
+  ]);
+});

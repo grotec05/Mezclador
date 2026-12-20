@@ -121,6 +121,50 @@
     return out;
   };
 
+  // Lo que el admin ve de un aporte pendiente (datos con nombres, como lo guardó el servidor). Cada cosa lleva su índice
+  // original (i), que es lo que se manda al aprobar. Misma regla que _aplicar(): gana la última mezcla repetida; una tropa
+  // que ya está solo recibe imagen si no tiene o es gris, y poder si no tiene. Lo que no cambia nada no se muestra.
+  const revisar = (web, datos) => {
+    const ids = new Map(Object.entries(web.tropas).map(([id, t]) => [norm(t.nombre), id]));
+    const quien = (nombre) => {
+      const id = ids.get(norm(nombre));
+      return id ? { nombre: web.tropas[id].nombre, id } : { nombre: String(nombre ?? '').trim() };
+    };
+    const clave = (x) => x.id || 'nuevo:' + norm(x.nombre);
+    const vistas = new Map();
+    (datos.mezclas || []).forEach((m, i) => {
+      const a = quien(m.a), b = quien(m.b);
+      const res = new Map();
+      for (const r of m.res || []) { const t = quien(r.t); res.set(clave(t), { ...t, p: r2(Number(r.p)) }); }
+      const k = pairKey(clave(a), clave(b));
+      vistas.delete(k);
+      vistas.set(k, { i, a, b, res: [...res.values()] });
+    });
+    const out = { mezclas: [], tropas: [], iguales: 0 };
+    for (const [k, v] of vistas) {
+      const actual = v.a.id && v.b.id ? web.mezclas[k] : null;
+      const res = v.res.sort((x, y) => y.p - x.p || x.nombre.localeCompare(y.nombre, 'es'));
+      if (actual) {
+        const ya = new Map(actual.res.map((r) => [r.t, r2(r.p)]));
+        if (ya.size === res.length && res.every((r) => ya.get(r.id) === r.p)) { out.iguales++; continue; }
+      }
+      out.mezclas.push({ i: v.i, estado: actual ? 'distinta' : 'nueva', a: v.a.nombre, b: v.b.nombre, res, actual: actual ? actual.res : null });
+    }
+    out.mezclas.sort((x, y) => x.i - y.i);
+    const vistasT = new Set();
+    (datos.tropas || []).forEach((t, i) => {
+      const q = quien(t.nombre), n = norm(t.nombre);
+      if (vistasT.has(n)) return;
+      vistasT.add(n);
+      const ya = q.id ? web.tropas[q.id] : null;
+      const img = t.img && (!ya || !ya.img || ya.gris) ? t.img : null;
+      const poder = Number.isInteger(t.poder) && (!ya || ya.poder == null) ? t.poder : null;
+      if (ya && img == null && poder == null) return;
+      out.tropas.push({ i, nombre: q.nombre, ...(q.id && { id: q.id }), nueva: !ya, ...(img && { img }), ...(poder != null && { poder }) });
+    });
+    return out;
+  };
+
   const ARCHIVO = /^(img|subidas)\/([a-z0-9-]+\.(png|jpe?g|webp|gif))$/;
   const imgSrc = (img, storageBase) => {
     const m = ARCHIVO.exec(img || '');
@@ -129,7 +173,7 @@
     return storageBase ? storageBase + m[2] : null;
   };
 
-  const W = { norm, pairKey, fmtPct, fmtPoder, ruta, indice, unidades, buscar, esGris, leerBundle, aAporte, resumen, imgSrc };
+  const W = { norm, pairKey, fmtPct, fmtPoder, ruta, indice, unidades, buscar, esGris, leerBundle, aAporte, resumen, revisar, imgSrc };
   if (typeof module !== 'undefined') module.exports = W;
   else root.W = W;
 })(this);

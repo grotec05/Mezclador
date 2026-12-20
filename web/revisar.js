@@ -39,12 +39,29 @@ function falso(o) {
     sesion: async () => (o.sesion ? { uid: 'u-ana', nombre: 'Ana' } : null),
     esAdmin: async () => !!o.admin,
     entrar: () => anota('entrar'), salir: () => anota('salir'),
-    aportar: async (aporte, imagenes) => { llamadas.push(['aportar', aporte, imagenes]); return { aporte: 9, tropas_nuevas: 1, nuevas: 2, iguales: 0, pendientes: 1 }; },
+    aportar: async (aporte, imagenes) => {
+      llamadas.push(['aportar', aporte, imagenes]);
+      return o.admin ? { aporte: 9, pendiente: false, tropas_nuevas: 1, tropas_cambiadas: 0, nuevas: 2, reemplazadas: 1, iguales: 1 }
+        : { aporte: 9, pendiente: true, tropas_nuevas: 1, tropas_cambiadas: 0, nuevas: 1, reemplazadas: 1, iguales: 1 };
+    },
+    revisar: async () => [{ id: 11, autor: 'u-beto', autor_nombre: 'Beto', creado: '2026-12-19T10:00:00Z', bloqueado: false,
+      resumen: { nuevas: 1, reemplazadas: 1, tropas_nuevas: 1, tropas_cambiadas: 1, iguales: 1 },
+      datos: {
+        tropas: [{ nombre: 'Nueva Beto', img: 'subidas/nb.png', poder: 12 }, { nombre: 'lancero', poder: 5 }],
+        mezclas: [
+          { a: 'Espadachín', b: 'Lancero', res: [{ t: 'Lancero', p: 100 }] },
+          { a: 'Lancero', b: 'Nueva Beto', res: [{ t: 'Nueva Beto', p: 100 }] },
+          { a: 'Lancero', b: 'Lancero', res: [{ t: 'Espadachín', p: 100 }] },
+        ],
+      } }],
+    aprobarAporte: (id, m, t) => anota('aprobarAporte', id, m, t), rechazarAporte: (id) => anota('rechazarAporte', id),
     pendientes: async () => [{ id: 7, clave: 'r1aaaaaaaaaa+r2aaaaaaaaaa', a: 'r1aaaaaaaaaa', b: 'r2aaaaaaaaaa',
       res: [{ t: 'r2aaaaaaaaaa', p: 100 }], actual: [{ t: 'r1aaaaaaaaaa', p: 60 }, { t: 'r2aaaaaaaaaa', p: 40 }],
       autor: 'u-beto', autor_nombre: 'Beto', creado: '2026-12-18T10:00:00Z' }],
     aportes: async () => [{ id: 3, autor: 'u-beto', autor_nombre: 'Beto', creado: '2026-12-18T10:00:00Z',
-      resumen: { tropas_nuevas: 0, nuevas: 1, iguales: 0, pendientes: 1 }, deshecho: false, bloqueado: false }],
+      resumen: { tropas_nuevas: 0, nuevas: 1, iguales: 0, pendientes: 1 }, deshecho: false, bloqueado: false, estado: 'publicado' },
+      { id: 11, autor: 'u-beto', autor_nombre: 'Beto', creado: '2026-12-19T10:00:00Z',
+        resumen: { tropas_nuevas: 1, nuevas: 1, iguales: 1, reemplazadas: 1 }, deshecho: false, bloqueado: false, estado: 'pendiente' }],
     aprobar: (id) => anota('aprobar', id), rechazar: (id) => anota('rechazar', id),
     deshacer: (id) => anota('deshacer', id), bloquear: (uid, si) => anota('bloquear', uid, si),
   };
@@ -175,6 +192,8 @@ async function main() {
   const resumen = await p.textContent('#resumen');
   ok(/1 tropa nueva/.test(resumen) && /1 mezcla nueva/.test(resumen) && /1 mezcla igual/.test(resumen) && /1 mezcla con % distintos/.test(resumen),
     'el resumen cuenta 1 tropa nueva, 1 nueva, 1 igual y 1 distinta: ' + resumen.replace(/\s+/g, ' '));
+  ok(resumen.includes('Esto es lo que vas a mandar') && await p.isVisible('#aviso-revision'), 'avisa que el admin lo revisa antes de publicarlo');
+  ok((await p.textContent('#confirmar')).trim() === 'Mandar a revisión', 'el botón dice "Mandar a revisión"');
   await captura(p, 'subir');
   await p.click('#confirmar');
   await p.waitForSelector('#hecho');
@@ -182,7 +201,19 @@ async function main() {
   ok(llamadas.filter((l) => l[0] === 'aportar').length === 1, 'confirmar llama a aportar una vez');
   ok(llamadas.find((l) => l[0] === 'aportar')?.[1].mezclas.length === 3, 'manda las 3 mezclas');
   ok(llamadas.find((l) => l[0] === 'aportar')?.[2]?.['n.png'] === 'iVBORw0KGgo=', 'manda las imágenes del archivo');
-  ok((await p.textContent('#hecho')).includes('2 mezclas nuevas publicadas'), 'muestra el resultado real del servidor');
+  ok((await p.textContent('#hecho')).includes('Tu aporte quedó pendiente de revisión'), 'al que sube le dice que quedó pendiente');
+  await p.close();
+  // El admin publica directo.
+  p = await abrir('#/subir', { prueba: [falso, { sesion: true, admin: true }] });
+  await p.setInputFiles('#archivo', archivo(JSON.stringify(bundle)));
+  await p.waitForSelector('#resumen');
+  ok((await p.textContent('#resumen')).includes('Esto se publica al instante') && !(await p.isVisible('#aviso-revision')),
+    'al admin le dice que se publica al instante');
+  await p.click('#confirmar');
+  await p.waitForSelector('#hecho');
+  const hecho = await p.textContent('#hecho');
+  ok(hecho.includes('¡Listo, publicado!') && hecho.includes('2 mezclas nuevas') && hecho.includes('1 mezcla con % nuevos'),
+    'al admin le muestra lo publicado: ' + hecho.replace(/\s+/g, ' '));
   await p.close();
 
   console.log('Admin');
@@ -191,7 +222,32 @@ async function main() {
   ok((await p.textContent('#vista')).includes('u-ana'), 'muestra su id para poder darse de alta');
   await p.close();
   p = await abrir('#/admin', { prueba: [falso, { sesion: true, admin: true }] });
-  ok(await p.isVisible('#pendientes >> text=Beto'), 'el admin ve el pendiente de Beto');
+  ok((await p.textContent('#navAdmin')).trim() === 'Admin (1)', 'el menú dice cuántos aportes esperan: Admin (1)');
+  const rev = await p.textContent('#revisar');
+  ok(rev.includes('Beto') && rev.includes('cambia los %') && rev.includes('mezcla nueva') && rev.includes('tropa nueva')
+     && rev.includes('poder nuevo') && rev.includes('1 mezcla ya estaba igual'), 'el paquete de Beto muestra todo: ' + rev.replace(/\s+/g, ' '));
+  ok((await p.locator('#revisar input[type=checkbox]').count()) === 4, '2 mezclas y 2 tropas para marcar (la igual no se muestra)');
+  ok((await p.locator('#revisar input:checked').count()) === 4, 'todo arranca marcado');
+  ok(await p.isVisible('#revisar .compara >> text=Ahora'), 'la mezcla que cambia muestra lo de ahora al lado de lo propuesto');
+  ok(!(await p.isVisible('#aportes tr:has-text("esperando revisión") button:has-text("Deshacer")')), 'un aporte pendiente no se puede deshacer');
+  await captura(p, 'admin-revisar');
+  await p.setViewportSize({ width: 390, height: 900 });
+  ok(await sinScrollLateral(p), 'Admin sin scroll lateral a 390 px');
+  await captura(p, 'admin-revisar-celular');
+  await p.setViewportSize({ width: 1280, height: 900 });
+  await p.uncheck('#revisar input[data-m="0"]');
+  await p.click('#revisar button:has-text("Aprobar lo marcado")');
+  await p.waitForFunction(() => window.__llamadas.some((l) => l[0] === 'aprobarAporte'));
+  ok(JSON.stringify((await p.evaluate(() => window.__llamadas)).find((l) => l[0] === 'aprobarAporte')) === '["aprobarAporte",11,[1],[0,1]]',
+    'Aprobar lo marcado manda solo lo marcado');
+  await p.waitForSelector('#vista[data-listo] #revisar');
+  await p.click('#revisar button:has-text("Rechazar todo")');
+  ok(!(await p.evaluate(() => window.__llamadas.some((l) => l[0] === 'rechazarAporte'))), 'rechazar pide confirmación antes');
+  await p.click('#revisar button:has-text("Sí, rechazar")');
+  await p.waitForFunction(() => window.__llamadas.some((l) => l[0] === 'rechazarAporte'));
+  ok(JSON.stringify((await p.evaluate(() => window.__llamadas)).find((l) => l[0] === 'rechazarAporte')) === '["rechazarAporte",11]', 'Rechazar todo llama a rechazarAporte(11)');
+  await p.waitForSelector('#vista[data-listo] #revisar');
+  ok(await p.isVisible('#pendientes >> text=Beto'), 'el admin ve el pendiente viejo de Beto');
   ok(await p.isVisible('#aportes >> text=Beto'), 'el admin ve el aporte de Beto');
   await captura(p, 'admin');
   await p.click('#pendientes button:has-text("Aprobar")');
@@ -200,7 +256,7 @@ async function main() {
   ok(!(await p.evaluate(() => window.__llamadas.some((l) => l[0] === 'deshacer'))), 'deshacer pide confirmación antes');
   await p.click('#aportes button:has-text("Sí, deshacer")');
   await p.waitForFunction(() => window.__llamadas.some((l) => l[0] === 'deshacer'));
-  await p.click('#aportes button:has-text("Bloquear")');
+  await p.click('#aportes button:has-text("Bloquear") >> nth=0');
   await p.waitForFunction(() => window.__llamadas.some((l) => l[0] === 'bloquear'));
   const ll = await p.evaluate(() => window.__llamadas);
   ok(JSON.stringify(ll.find((l) => l[0] === 'aprobar')) === '["aprobar",7]', 'Aprobar llama a aprobar(7)');
