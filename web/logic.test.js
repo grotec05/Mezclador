@@ -108,3 +108,42 @@ test('imgSrc arma la URL según de dónde viene la imagen', () => {
 test('ruta con caracteres mal escritos no rompe: va al inicio', () => {
   assert.deepEqual(W.ruta('#/tropa/%E0'), { pag: 'inicio' });
 });
+
+test('unidades agrupa como la enciclopedia y deja al final las que no tienen grupo', () => {
+  const d = { tropas: {
+    a: { nombre: 'Zeta', grupo: 'Dragones', orden: 5 },
+    b: { nombre: 'Beta', grupo: 'Espadas', orden: 2 },
+    c: { nombre: 'Alfa', grupo: 'Espadas', orden: 1 },
+    d: { nombre: 'Oculta' },
+    e: { nombre: 'Aaa oculta' },
+  }, mezclas: {} };
+  assert.deepEqual(W.unidades(d), [
+    { grupo: 'Espadas', ids: ['c', 'b'] },
+    { grupo: 'Dragones', ids: ['a'] },
+    { grupo: 'Otras', ids: ['e', 'd'] },
+  ]);
+  assert.deepEqual(W.unidades({ tropas: { a: { nombre: 'A', grupo: 'G', orden: 1 } } }), [{ grupo: 'G', ids: ['a'] }]);
+});
+
+test('esGris mira si casi todos los píxeles son grises', () => {
+  const px = (...rgb) => Uint8ClampedArray.from(Array(4).fill([...rgb, 255]).flat());
+  assert.equal(W.esGris(px(120, 120, 120)), true);
+  assert.equal(W.esGris(px(200, 30, 30)), false);
+  assert.equal(W.esGris(px(20, 0, 0)), true); // muy oscuro: no cuenta como color
+});
+
+test('fmtPoder', () => {
+  assert.equal(W.fmtPoder(32), '⚔ 32');
+  assert.equal(W.fmtPoder(16000), '⚔ 16.000');
+  assert.equal(W.fmtPoder(null), '');
+  assert.equal(W.fmtPoder(undefined), '');
+});
+
+test('ruta entiende la página de unidades', () => {
+  assert.deepEqual(W.ruta('#/unidades'), { pag: 'unidades' });
+});
+
+test('aAporte lleva el poder cuando es un número', () => {
+  const b = { v: 1, imagenes: {}, mezclas: {}, tropas: { x: { nombre: 'Lancero', img: '', poder: 32 }, y: { nombre: 'Otra', img: '', poder: 'x' } } };
+  assert.deepEqual(W.aAporte(b).tropas, [{ nombre: 'Lancero', poder: 32 }, { nombre: 'Otra' }]);
+});

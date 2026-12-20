@@ -78,3 +78,6 @@ code{background:var(--deep);padding:2px 6px;border-radius:6px;overflow-wrap:anyw
 .acciones span{white-space:normal;display:block;margin-bottom:6px}
 .caja ul{margin:8px 0;padding-left:22px}
 #aportes{overflow-x:auto}
+.pw{justify-self:center;padding:1px 9px;border-radius:99px;background:var(--deep);color:var(--gold);font-weight:800;font-size:13px}
+.poder{color:var(--gold);font-weight:800;margin:8px 0 0}
+.grupo h3{margin-top:24px}

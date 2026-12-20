@@ -75,7 +75,7 @@ async function main() {
   let p = await abrir('#/');
   ok(await p.isVisible('#aviso-demo'), 'muestra el aviso de modo demo');
   ok(!(await p.isVisible('#entrar')), 'en modo demo no muestra "Entrar con Discord"');
-  ok((await p.locator('#vista .card').count()) === 194, 'muestra las 194 tropas');
+  ok((await p.locator('#vista .card').count()) === 560, 'muestra las 560 tropas');
   await p.fill('#q', 'medusa');
   ok((await p.locator('#vista .card').count()) === 1, 'buscar "medusa" deja una sola tropa');
   await captura(p, 'inicio');
@@ -91,6 +91,27 @@ async function main() {
   ok(/#\/mezcla\//.test(p.url()), 'abre una ficha de mezcla');
   ok(await p.isVisible('text=Suma de probabilidades'), 'la mezcla muestra la suma de %');
   await captura(p, 'mezcla');
+  await p.close();
+
+  console.log('Unidades y poder');
+  p = await abrir('#/unidades');
+  ok((await p.locator('.grupo h3').first().textContent()).trim() === 'Espadas', 'el primer grupo es Espadas');
+  ok((await p.locator('.grupo .card').first().textContent()).includes('Lancero'), 'la primera unidad es Lancero');
+  ok((await p.locator('.grupo .card .pw').first().textContent()).trim() === '⚔ 32', 'Lancero muestra ⚔ 32');
+  ok((await p.locator('.grupo .card').count()) === 560, 'Unidades muestra las 560');
+  ok((await p.locator('.grupo h3').last().textContent()).trim() === 'Otras', 'las ocultas van en "Otras"');
+  ok(await sinScrollLateral(await p.setViewportSize({ width: 390, height: 900 }).then(() => p)), 'Unidades sin scroll lateral a 390 px');
+  await captura(p, 'unidades');
+  await p.close();
+  p = await abrir('#/tropa/r2e777172f6');
+  ok((await p.textContent('.poder')).includes('⚔ 32') && (await p.textContent('.poder')).includes('Espadas'), 'la ficha de Lancero muestra poder y grupo');
+  await p.close();
+  p = await abrir('#/tropa/r5022fcae78');
+  ok((await p.textContent('h2')).trim() === 'Mishy', 'abre una tropa gris sin poder');
+  const gris = (img) => p.evaluate(async (u) => window.D.imagenGris(new Uint8Array(await (await fetch(u)).arrayBuffer()), 'image/png'), img);
+  ok(await gris('img/e5022fcae78.png'), 'la imagen de Mishy se ve gris');
+  ok(!(await gris('img/67ea399f3b2f7ead.png')), 'la de Lancero se ve en color');
+  ok(!(await p.isVisible('.poder')) || !(await p.textContent('.poder')).includes('⚔'), 'Mishy no muestra poder');
   await p.close();
 
   console.log('Elegir dos tropas desde el inicio');

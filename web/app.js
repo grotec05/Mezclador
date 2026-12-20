@@ -56,6 +56,7 @@ function tropa(id) {
   const sale = idx.sale[id] || [], con = idx.mezclaCon[id] || [];
   vista.innerHTML = `
     <div class="ficha">${pic(id)}<div><h2>${esc(nombre(id))}</h2>
+      ${datos.tropas[id].poder != null || datos.tropas[id].grupo ? `<p class="poder">${[window.W.fmtPoder(datos.tropas[id].poder), esc(datos.tropas[id].grupo || '')].filter(Boolean).join(' · ')}</p>` : ''}
       <p class="sub">Sale de ${sale.length} ${sale.length === 1 ? 'mezcla' : 'mezclas'} · se mezcla con ${con.length} ${con.length === 1 ? 'tropa' : 'tropas'}</p></div></div>
     <h3>Sale de</h3>
     ${sale.length ? `<ul class="lista" id="sale">${sale.map((s) => `<li><a href="${linkMezcla(s.a, s.b)}">${pic(s.a)}${pic(s.b)}<span class="n">${esc(nombre(s.a))} + ${esc(nombre(s.b))}</span><b class="pct">${window.W.fmtPct(s.p)}</b></a></li>`).join('')}</ul>`
@@ -82,12 +83,22 @@ function mezcla(a, b) {
     <div class="grid">${m.res.map((r) => linkTropa(r.t, `<b class="pct">${window.W.fmtPct(r.p)}</b>`)).join('')}</div>`;
 }
 
+// ───── Unidades (como la enciclopedia del juego) ─────
+function unidades() {
+  document.title = 'Unidades — Mezclador de tropas';
+  const grupos = window.W.unidades(datos);
+  vista.innerHTML = `<h2>Unidades (${idx.porNombre.length})</h2>
+    <p class="sub">En el orden de la enciclopedia del juego. Las imágenes en gris son de unidades que todavía nadie subió en color.</p>
+    ${grupos.map((g) => `<section class="grupo"><h3>${esc(g.grupo)}</h3><div class="grid">${g.ids.map((id) =>
+      linkTropa(id, datos.tropas[id].poder != null ? `<b class="pw">${window.W.fmtPoder(datos.tropas[id].poder)}</b>` : '')).join('')}</div></section>`).join('')}`;
+}
+
 function noExiste() {
   vista.innerHTML = '<div class="sum"><h2>No existe</h2><p>Esa tropa o mezcla no está en la wiki. <a href="#/">Volver al inicio</a></p></div>';
 }
 
 // ───── Navegación ─────
-const paginas = { inicio, tropa: (r) => tropa(r.id), mezcla: (r) => mezcla(r.a, r.b) };
+const paginas = { inicio, unidades, tropa: (r) => tropa(r.id), mezcla: (r) => mezcla(r.a, r.b) };
 window.MEZCLADOR_PAGINAS = paginas; // otras pantallas se agregan acá
 
 async function render() {

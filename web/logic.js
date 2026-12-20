@@ -16,7 +16,7 @@
       const [a, b] = (arg || '').split('+');
       if (a && b) return { pag, a, b };
     }
-    if ((pag === 'subir' || pag === 'admin') && partes.length === 1) return { pag };
+    if ((pag === 'subir' || pag === 'admin' || pag === 'unidades') && partes.length === 1) return { pag };
     return { pag: 'inicio' };
   };
 
@@ -34,6 +34,32 @@
     for (const l of Object.values(mezclaCon)) l.sort((x, y) => nombre(x.con).localeCompare(nombre(y.con), 'es'));
     return { porNombre: porNombre(datos.tropas, Object.keys(datos.tropas)), sale, mezclaCon };
   };
+
+  // Como la enciclopedia del juego: grupos en su orden, y al final las que no tienen grupo (ocultas o aportadas).
+  const unidades = (datos) => {
+    const grupos = new Map(), otras = [];
+    const ids = Object.keys(datos.tropas).sort((x, y) => (datos.tropas[x].orden ?? Infinity) - (datos.tropas[y].orden ?? Infinity));
+    for (const id of ids) {
+      const g = datos.tropas[id].grupo;
+      if (g && datos.tropas[id].orden != null) (grupos.get(g) || grupos.set(g, []).get(g)).push(id);
+      else otras.push(id);
+    }
+    const out = [...grupos].map(([grupo, l]) => ({ grupo, ids: l }));
+    if (otras.length) out.push({ grupo: 'Otras', ids: porNombre(datos.tropas, otras) });
+    return out;
+  };
+
+  // Misma regla que generar_semilla.py: gris si como mucho el 5 % de los píxeles tiene color.
+  const esGris = (rgba) => {
+    let color = 0, n = 0;
+    for (let i = 0; i < rgba.length; i += 4, n++) {
+      const mx = Math.max(rgba[i], rgba[i + 1], rgba[i + 2]), mn = Math.min(rgba[i], rgba[i + 1], rgba[i + 2]);
+      if (mx > 60 && (mx - mn) * 255 > 25 * mx) color++;
+    }
+    return !n || color / n <= 0.05;
+  };
+
+  const fmtPoder = (n) => (typeof n === 'number' && Number.isFinite(n) ? '⚔ ' + n.toLocaleString('es') : '');
 
   const buscar = (datos, q) => {
     const n = norm(q);
@@ -56,7 +82,8 @@
   const aAporte = (b) => {
     const nom = (id) => b.tropas[id]?.nombre;
     const tropas = Object.values(b.tropas).map((t) =>
-      t.img && b.imagenes?.[t.img] ? { nombre: t.nombre, archivo: t.img } : { nombre: t.nombre });
+      ({ nombre: t.nombre, ...(t.img && b.imagenes?.[t.img] && { archivo: t.img }),
+        ...(Number.isInteger(t.poder) && t.poder >= 0 && { poder: t.poder }) }));
     const mezclas = [];
     for (const m of Object.values(b.mezclas)) {
       if (!nom(m.a) || !nom(m.b)) continue;
@@ -102,7 +129,7 @@
     return storageBase ? storageBase + m[2] : null;
   };
 
-  const W = { norm, pairKey, fmtPct, ruta, indice, buscar, leerBundle, aAporte, resumen, imgSrc };
+  const W = { norm, pairKey, fmtPct, fmtPoder, ruta, indice, unidades, buscar, esGris, leerBundle, aAporte, resumen, imgSrc };
   if (typeof module !== 'undefined') module.exports = W;
   else root.W = W;
 })(this);

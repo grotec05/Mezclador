@@ -28,9 +28,11 @@
       if (!r.ok) throw new Error('No se pudo leer el catálogo base.');
       return (ultimo = await r.json());
     }
-    const [ts, ms] = await Promise.all([todo('tropas', 'id,nombre,img', 'id'), todo('mezclas', 'clave,a,b,res', 'clave')]);
+    const [ts, ms] = await Promise.all([todo('tropas', 'id,nombre,img,poder,grupo,orden,gris', 'id'), todo('mezclas', 'clave,a,b,res', 'clave')]);
+    const extra = (t) => ({ ...(t.poder != null && { poder: t.poder }), ...(t.grupo && { grupo: t.grupo }),
+      ...(t.orden != null && { orden: t.orden }), ...(t.gris && { gris: true }) });
     return (ultimo = {
-      tropas: Object.fromEntries(ts.map((t) => [t.id, { nombre: t.nombre, img: t.img || '' }])),
+      tropas: Object.fromEntries(ts.map((t) => [t.id, { nombre: t.nombre, img: t.img || '', ...extra(t) }])),
       mezclas: Object.fromEntries(ms.map((m) => [m.clave, { a: m.a, b: m.b, res: m.res }])),
     });
   }
@@ -51,17 +53,29 @@
 
   async function salir() { if (sb) await sb.auth.signOut(); }
 
-  // Sube las imágenes que hagan falta (tropa nueva o sin imagen en la web) y después llama a aportar().
+  // ¿La imagen es gris? Se mira igual que en generar_semilla.py: a 81×81, debajo del cartel del poder.
+  async function imagenGris(bytes, tipo) {
+    try {
+      const bmp = await createImageBitmap(new Blob([bytes], { type: tipo }));
+      const c = document.createElement('canvas'); c.width = c.height = 81;
+      const g = c.getContext('2d'); g.drawImage(bmp, 0, 0, 81, 81);
+      return window.W.esGris(g.getImageData(3, 20, 75, 58).data);
+    } catch { return true; } // si no se puede leer, mejor no reemplazar
+  }
+
+  // Sube las imágenes que hagan falta (tropa nueva, sin imagen o con imagen gris en la web) y después llama a aportar().
+  // A una imagen gris solo la reemplaza otra en color: así no vuelve una copia gris bajada de la misma web.
   async function aportar(aporte, imagenes) {
     const web = ultimo || (await cargar());
-    const conImg = new Set(Object.values(web.tropas).filter((t) => t.img).map((t) => window.W.norm(t.nombre)));
+    const conImg = new Set(Object.values(web.tropas).filter((t) => t.img && !t.gris).map((t) => window.W.norm(t.nombre)));
+    const gris = new Set(Object.values(web.tropas).filter((t) => t.img && t.gris).map((t) => window.W.norm(t.nombre)));
     const tropas = [];
     for (const t of aporte.tropas) {
-      const out = { nombre: t.nombre };
+      const out = { nombre: t.nombre, ...(t.poder != null && { poder: t.poder }) };
       const ext = (t.archivo || '').split('.').pop().toLowerCase();
       if (t.archivo && !conImg.has(window.W.norm(t.nombre)) && MIME[ext] && imagenes?.[t.archivo]) {
         const bytes = Uint8Array.from(atob(imagenes[t.archivo]), (c) => c.charCodeAt(0));
-        if (bytes.length <= 2 * 1024 * 1024) {
+        if (bytes.length <= 2 * 1024 * 1024 && !(gris.has(window.W.norm(t.nombre)) && (await imagenGris(bytes, MIME[ext])))) {
           const nombre = crypto.randomUUID() + '.' + (ext === 'jpeg' ? 'jpg' : ext);
           const { error } = await sb.storage.from('imagenes').upload(nombre, new Blob([bytes], { type: MIME[ext] }), { contentType: MIME[ext] });
           if (error) falla(error);
@@ -75,7 +89,7 @@
   }
 
   window.D = {
-    modo, storageBase, cargar, sesion, entrar, salir, aportar,
+    modo, storageBase, cargar, sesion, entrar, salir, aportar, imagenGris,
     esAdmin: async () => (sb ? rpc('es_admin') : false),
     pendientes: () => rpc('admin_pendientes'),
     aprobar: (id) => rpc('aprobar', { p_id: id }),
