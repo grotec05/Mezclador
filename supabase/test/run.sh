@@ -16,3 +16,15 @@ for f in test/[!s]*.sql; do
   run schema.sql  # volver a pegarlo no rompe nada
   run "$f" && echo "ok $(basename "$f")"
 done
+
+# Pegar el esquema y la semilla nuevos sobre la base anterior, con un aporte ya hecho (como en la web real).
+psql -q -d postgres -c "drop database if exists $DB" -c "create database $DB" >/dev/null
+run test/stubs.sql
+run test/migracion/schema-anterior.sql
+run test/migracion/semilla-anterior.sql
+run test/migracion/aporte-anterior.sql
+run schema.sql
+run semilla.sql
+run semilla.sql
+run schema.sql
+run test/migracion/despues.sql && echo "ok migracion"

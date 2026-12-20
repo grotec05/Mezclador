@@ -311,9 +311,11 @@ begin
   end loop;
   update public.pendientes set estado = 'rechazada' where aporte = p_id and estado = 'pendiente';
   update public.aportes set deshecho = true where id = p_id;
+  -- Las unidades de la enciclopedia (con orden) nunca se borran, aunque las haya creado antes un aporte.
   delete from public.tropas t
     where t.id in (select c.clave from public.cambios c join public.aportes a on a.id = c.aporte
                    where a.deshecho and c.tabla = 'tropas' and c.antes is null)
+      and t.orden is null
       and not exists (select 1 from public.mezclas m
                       where m.a = t.id or m.b = t.id or m.res @> jsonb_build_array(jsonb_build_object('t', t.id)))
       and not exists (select 1 from public.pendientes p where p.estado = 'pendiente'
