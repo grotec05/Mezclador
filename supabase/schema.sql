@@ -31,6 +31,12 @@ create table if not exists public.aportes (
   resumen jsonb not null default '{}',
   deshecho boolean not null default false
 );
+-- Revisión: lo que sube alguien que no es el admin queda 'pendiente' (con el aporte entero en datos) hasta que el admin
+-- lo aprueba o lo rechaza. Lo del admin, y todo lo de antes de la revisión, es 'publicado'.
+alter table public.aportes add column if not exists estado text not null default 'publicado'
+  check (estado in ('publicado', 'pendiente', 'aprobado', 'rechazado'));
+alter table public.aportes add column if not exists datos jsonb;
+alter table public.aportes add column if not exists revisado timestamptz;
 
 create table if not exists public.mezclas (
   clave text collate "C" primary key,
@@ -68,6 +74,7 @@ create table if not exists public.bloqueados (uid uuid primary key, creado times
 create index if not exists mezclas_a on public.mezclas(a);
 create index if not exists mezclas_b on public.mezclas(b);
 create index if not exists cambios_aporte on public.cambios(aporte);
+create index if not exists aportes_pendientes on public.aportes(autor) where estado = 'pendiente';
 create index if not exists pendientes_estado on public.pendientes(estado);
 
 -- Permisos: lectura pública de tropas y mezclas; nada más es accesible directo.
@@ -147,18 +154,74 @@ begin
   return v_id;
 end $$;
 
--- Entrada: {tropas:[{nombre, img?, poder?}], mezclas:[{a:nombre, b:nombre, res:[{t:nombre, p}]}]}.
--- Mezcla nueva → se publica. Igual a la que hay → no cambia. Distinta → queda pendiente para el admin.
+-- Aplica un aporte ya revisado (o del admin). Entrada: {tropas:[{nombre, img?, poder?}], mezclas:[{a:nombre, b:nombre, res:[{t:nombre, p}]}]}.
+-- Mezcla nueva → se publica. Igual a la que hay → no cambia. Distinta → reemplaza a la que hay (y se anota la anterior).
+create or replace function public._aplicar(p_aporte bigint, datos jsonb) returns jsonb
+  language plpgsql security definer set search_path = ''
+  as $$
+declare
+  v_t jsonb; v_m jsonb; v_r jsonb; v_fila record; v_actual record;
+  v_a text; v_b text; v_x text; v_res jsonb;
+  v_vistas jsonb := '{}'::jsonb;
+  v_nuevas int := 0; v_iguales int := 0; v_reemp int := 0;
+begin
+  for v_t in select * from jsonb_array_elements(datos -> 'tropas') loop
+    if v_t ? 'poder' and jsonb_typeof(v_t -> 'poder') <> 'null'
+       and (jsonb_typeof(v_t -> 'poder') <> 'number' or (v_t ->> 'poder') !~ '^[0-9]{1,8}$') then
+      raise exception 'El poder de "%" no es válido.', v_t ->> 'nombre';
+    end if;
+    perform public._tropa(p_aporte, v_t ->> 'nombre', v_t ->> 'img', (v_t ->> 'poder')::int);
+  end loop;
+
+  for v_m in select * from jsonb_array_elements(datos -> 'mezclas') loop
+    if jsonb_typeof(v_m -> 'res') is distinct from 'array' or jsonb_array_length(v_m -> 'res') not between 1 and 60 then
+      raise exception 'Cada mezcla tiene que tener entre 1 y 60 resultados (mezcla % + %).', v_m ->> 'a', v_m ->> 'b';
+    end if;
+    v_a := public._tropa(p_aporte, v_m ->> 'a', null);
+    v_b := public._tropa(p_aporte, v_m ->> 'b', null);
+    if v_a collate "C" > v_b collate "C" then v_x := v_a; v_a := v_b; v_b := v_x; end if;
+    v_res := '[]'::jsonb;
+    for v_r in select * from jsonb_array_elements(v_m -> 'res') loop
+      if jsonb_typeof(v_r -> 'p') is distinct from 'number' or (v_r ->> 'p')::numeric not between 0 and 100 then
+        raise exception 'Hay un porcentaje que no está entre 0 y 100 (mezcla % + %).', v_m ->> 'a', v_m ->> 'b';
+      end if;
+      v_res := v_res || jsonb_build_array(jsonb_build_object('t', public._tropa(p_aporte, v_r ->> 't', null), 'p', v_r -> 'p'));
+    end loop;
+    v_vistas := v_vistas || jsonb_build_object(v_a || '+' || v_b, jsonb_build_object('a', v_a, 'b', v_b, 'res', public._canon(v_res)));
+  end loop;
+
+  for v_fila in select key as clave, value as m from jsonb_each(v_vistas) loop
+    select res, aporte into v_actual from public.mezclas where clave = v_fila.clave;
+    if not found then
+      insert into public.mezclas(clave, a, b, res, aporte)
+        values (v_fila.clave, v_fila.m ->> 'a', v_fila.m ->> 'b', v_fila.m -> 'res', p_aporte);
+      insert into public.cambios(aporte, tabla, clave, antes) values (p_aporte, 'mezclas', v_fila.clave, null);
+      v_nuevas := v_nuevas + 1;
+    elsif public._canon(v_actual.res) = v_fila.m -> 'res' then
+      v_iguales := v_iguales + 1;
+    else
+      insert into public.cambios(aporte, tabla, clave, antes)
+        values (p_aporte, 'mezclas', v_fila.clave, jsonb_build_object('res', v_actual.res, 'aporte', v_actual.aporte));
+      update public.mezclas set res = v_fila.m -> 'res', aporte = p_aporte where clave = v_fila.clave;
+      v_reemp := v_reemp + 1;
+    end if;
+  end loop;
+
+  return jsonb_build_object(
+    'tropas_nuevas', (select count(*) from public.cambios where aporte = p_aporte and tabla = 'tropas' and antes is null),
+    'tropas_cambiadas', (select count(distinct clave) from public.cambios where aporte = p_aporte and tabla = 'tropas' and antes is not null),
+    'nuevas', v_nuevas, 'iguales', v_iguales, 'reemplazadas', v_reemp);
+end $$;
+
+-- Lo del admin se publica al instante. Lo de los demás queda pendiente entero hasta que el admin lo revise: se prueba
+-- aplicarlo (para rechazar ya los datos inválidos y contar qué cambiaría) y se deshace la prueba. Si no cambia nada, no se guarda.
 create or replace function public.aportar(datos jsonb) returns jsonb
   language plpgsql security definer set search_path = ''
   as $$
 declare
   v_yo uuid := auth.uid();
+  v_admin boolean;
   v_aporte bigint;
-  v_t jsonb; v_m jsonb; v_r jsonb; v_fila record;
-  v_a text; v_b text; v_x text; v_res jsonb; v_actual jsonb;
-  v_vistas jsonb := '{}'::jsonb;
-  v_nuevas int := 0; v_iguales int := 0; v_pend int := 0;
   v_resumen jsonb;
 begin
   if v_yo is null then raise exception 'Tienes que entrar con Discord para aportar.'; end if;
@@ -168,62 +231,37 @@ begin
   end if;
   if jsonb_array_length(datos -> 'tropas') > 1000 then raise exception 'Demasiadas tropas en un aporte (máximo 1000).'; end if;
   if jsonb_array_length(datos -> 'mezclas') > 2000 then raise exception 'Demasiadas mezclas en un aporte (máximo 2000).'; end if;
+  v_admin := public.es_admin();
+  if not v_admin and (select count(*) from public.aportes where autor = v_yo and estado = 'pendiente') >= 20 then
+    raise exception 'Ya tienes 20 aportes esperando revisión. Espera a que el admin los revise.';
+  end if;
 
-  insert into public.aportes(autor, autor_nombre)
-    values (v_yo, left(auth.jwt() -> 'user_metadata' ->> 'full_name', 80)) returning id into v_aporte;
+  insert into public.aportes(autor, autor_nombre, estado)
+    values (v_yo, left(auth.jwt() -> 'user_metadata' ->> 'full_name', 80), case when v_admin then 'publicado' else 'pendiente' end)
+    returning id into v_aporte;
 
-  for v_t in select * from jsonb_array_elements(datos -> 'tropas') loop
-    if v_t ? 'poder' and jsonb_typeof(v_t -> 'poder') <> 'null'
-       and (jsonb_typeof(v_t -> 'poder') <> 'number' or (v_t ->> 'poder') !~ '^[0-9]{1,8}$') then
-      raise exception 'El poder de "%" no es válido.', v_t ->> 'nombre';
-    end if;
-    perform public._tropa(v_aporte, v_t ->> 'nombre', v_t ->> 'img', (v_t ->> 'poder')::int);
-  end loop;
+  if v_admin then
+    v_resumen := public._aplicar(v_aporte, datos);
+    update public.aportes set resumen = v_resumen where id = v_aporte;
+    return v_resumen || jsonb_build_object('aporte', v_aporte, 'pendiente', false);
+  end if;
 
-  for v_m in select * from jsonb_array_elements(datos -> 'mezclas') loop
-    if jsonb_typeof(v_m -> 'res') is distinct from 'array' or jsonb_array_length(v_m -> 'res') not between 1 and 60 then
-      raise exception 'Cada mezcla tiene que tener entre 1 y 60 resultados (mezcla % + %).', v_m ->> 'a', v_m ->> 'b';
-    end if;
-    v_a := public._tropa(v_aporte, v_m ->> 'a', null);
-    v_b := public._tropa(v_aporte, v_m ->> 'b', null);
-    if v_a collate "C" > v_b collate "C" then v_x := v_a; v_a := v_b; v_b := v_x; end if;
-    v_res := '[]'::jsonb;
-    for v_r in select * from jsonb_array_elements(v_m -> 'res') loop
-      if jsonb_typeof(v_r -> 'p') is distinct from 'number' or (v_r ->> 'p')::numeric not between 0 and 100 then
-        raise exception 'Hay un porcentaje que no está entre 0 y 100 (mezcla % + %).', v_m ->> 'a', v_m ->> 'b';
-      end if;
-      v_res := v_res || jsonb_build_array(jsonb_build_object('t', public._tropa(v_aporte, v_r ->> 't', null), 'p', v_r -> 'p'));
-    end loop;
-    v_vistas := v_vistas || jsonb_build_object(v_a || '+' || v_b, jsonb_build_object('a', v_a, 'b', v_b, 'res', public._canon(v_res)));
-  end loop;
-
-  for v_fila in select key as clave, value as m from jsonb_each(v_vistas) loop
-    select res into v_actual from public.mezclas where clave = v_fila.clave;
-    if not found then
-      insert into public.mezclas(clave, a, b, res, aporte)
-        values (v_fila.clave, v_fila.m ->> 'a', v_fila.m ->> 'b', v_fila.m -> 'res', v_aporte);
-      insert into public.cambios(aporte, tabla, clave, antes) values (v_aporte, 'mezclas', v_fila.clave, null);
-      v_nuevas := v_nuevas + 1;
-    elsif public._canon(v_actual) = v_fila.m -> 'res' then
-      v_iguales := v_iguales + 1;
-    else
-      if not exists (select 1 from public.pendientes
-                     where clave = v_fila.clave and estado = 'pendiente' and res = v_fila.m -> 'res') then
-        insert into public.pendientes(aporte, clave, a, b, res)
-          values (v_aporte, v_fila.clave, v_fila.m ->> 'a', v_fila.m ->> 'b', v_fila.m -> 'res');
-      end if;
-      v_pend := v_pend + 1;
-    end if;
-  end loop;
-
-  v_resumen := jsonb_build_object(
-    'tropas_nuevas', (select count(*) from public.cambios where aporte = v_aporte and tabla = 'tropas' and antes is null),
-    'nuevas', v_nuevas, 'iguales', v_iguales, 'pendientes', v_pend);
-  update public.aportes set resumen = v_resumen where id = v_aporte;
-  return v_resumen || jsonb_build_object('aporte', v_aporte);
+  begin
+    v_resumen := public._aplicar(v_aporte, datos);
+    raise exception using errcode = 'MZ001';  -- deshace la prueba
+  exception when sqlstate 'MZ001' then null;
+  end;
+  if (v_resumen ->> 'nuevas')::int + (v_resumen ->> 'reemplazadas')::int
+     + (v_resumen ->> 'tropas_nuevas')::int + (v_resumen ->> 'tropas_cambiadas')::int = 0 then
+    delete from public.aportes where id = v_aporte;
+    return v_resumen || jsonb_build_object('nada', true, 'pendiente', false);
+  end if;
+  update public.aportes set resumen = v_resumen, datos = jsonb_build_object('tropas', aportar.datos -> 'tropas', 'mezclas', aportar.datos -> 'mezclas')
+    where id = v_aporte;
+  return v_resumen || jsonb_build_object('aporte', v_aporte, 'pendiente', true);
 end $$;
 
-revoke all on function public._canon(jsonb), public._tropa(bigint, text, text, int) from public, anon, authenticated;
+revoke all on function public._canon(jsonb), public._tropa(bigint, text, text, int), public._aplicar(bigint, jsonb) from public, anon, authenticated;
 revoke all on function public.aportar(jsonb), public.estoy_bloqueado() from public, anon;
 grant execute on function public.aportar(jsonb), public.estoy_bloqueado() to authenticated;
 
@@ -285,12 +323,59 @@ create or replace function public.admin_aportes(limite int default 50) returns j
   return coalesce((
     select jsonb_agg(jsonb_build_object(
       'id', a.id, 'autor', a.autor, 'autor_nombre', a.autor_nombre, 'creado', a.creado,
-      'resumen', a.resumen, 'deshecho', a.deshecho,
+      'resumen', a.resumen, 'deshecho', a.deshecho, 'estado', a.estado,
       'bloqueado', exists (select 1 from public.bloqueados b where b.uid = a.autor)) order by a.id desc)
     from (select * from public.aportes order by id desc limit least(greatest(limite, 1), 500)) a), '[]'::jsonb);
 end $$;
 
--- Borra lo que el aporte agregó y devuelve las imágenes y el poder que había antes. Las tropas que crearon aportes
+-- Los aportes que esperan revisión, del más viejo al más nuevo, con todo lo que trae cada uno.
+create or replace function public.admin_revisar() returns jsonb
+  language plpgsql security definer set search_path = ''
+  as $$ begin
+  perform public._solo_admin();
+  return coalesce((
+    select jsonb_agg(jsonb_build_object(
+      'id', a.id, 'autor', a.autor, 'autor_nombre', a.autor_nombre, 'creado', a.creado,
+      'resumen', a.resumen, 'datos', a.datos,
+      'bloqueado', exists (select 1 from public.bloqueados b where b.uid = a.autor)) order by a.id)
+    from (select * from public.aportes where estado = 'pendiente' order by id limit 50) a), '[]'::jsonb);
+end $$;
+
+-- Publica lo que el admin marcó de un aporte pendiente (índices desde 0 en datos.tropas y datos.mezclas) y descarta el resto.
+-- Una tropa que usa una mezcla aprobada se crea aunque no esté marcada (sin su imagen ni su poder). Sin nada marcado es rechazar.
+create or replace function public.aprobar_aporte(p_id bigint, p_mezclas int[], p_tropas int[]) returns jsonb
+  language plpgsql security definer set search_path = ''
+  as $$
+declare
+  v_ap public.aportes;
+  v_datos jsonb;
+  v_resumen jsonb;
+begin
+  perform public._solo_admin();
+  select * into v_ap from public.aportes where id = p_id for update;
+  if not found or v_ap.estado <> 'pendiente' then raise exception 'Ese aporte ya se revisó o ya no existe.'; end if;
+  v_datos := jsonb_build_object(
+    'tropas', coalesce((select jsonb_agg(x.e order by x.i) from jsonb_array_elements(v_ap.datos -> 'tropas') with ordinality x(e, i)
+                        where (x.i - 1) = any(coalesce(p_tropas, '{}'))), '[]'::jsonb),
+    'mezclas', coalesce((select jsonb_agg(x.e order by x.i) from jsonb_array_elements(v_ap.datos -> 'mezclas') with ordinality x(e, i)
+                         where (x.i - 1) = any(coalesce(p_mezclas, '{}'))), '[]'::jsonb));
+  if jsonb_array_length(v_datos -> 'tropas') + jsonb_array_length(v_datos -> 'mezclas') = 0 then
+    update public.aportes set estado = 'rechazado', revisado = now() where id = p_id;
+    return jsonb_build_object('rechazado', true);
+  end if;
+  v_resumen := public._aplicar(p_id, v_datos);
+  update public.aportes set estado = 'aprobado', revisado = now(), resumen = v_resumen where id = p_id;
+  return v_resumen;
+end $$;
+
+create or replace function public.rechazar_aporte(p_id bigint) returns void
+  language plpgsql security definer set search_path = ''
+  as $$ begin
+  perform public._solo_admin();
+  update public.aportes set estado = 'rechazado', revisado = now() where id = p_id and estado = 'pendiente';
+end $$;
+
+-- Borra lo que el aporte agregó y devuelve las imágenes, el poder y los % que había antes. Las tropas que crearon aportes
 -- deshechos se borran cuando ya nada las usa. Hacerlo dos veces no tiene efecto.
 create or replace function public.deshacer_aporte(p_id bigint) returns void
   language plpgsql security definer set search_path = ''
@@ -298,9 +383,15 @@ create or replace function public.deshacer_aporte(p_id bigint) returns void
 declare v_c public.cambios;
 begin
   perform public._solo_admin();
-  if not exists (select 1 from public.aportes where id = p_id and not deshecho) then return; end if;
+  if not exists (select 1 from public.aportes where id = p_id and not deshecho and estado in ('publicado', 'aprobado')) then
+    return;
+  end if;
   delete from public.mezclas m using public.cambios c
     where c.aporte = p_id and c.tabla = 'mezclas' and c.antes is null and m.clave = c.clave;
+  -- Una mezcla que el aporte reemplazó vuelve a sus % de antes, si nadie la cambió después.
+  update public.mezclas m set res = c.antes -> 'res', aporte = (c.antes ->> 'aporte')::bigint
+    from public.cambios c
+    where c.aporte = p_id and c.tabla = 'mezclas' and c.antes ? 'res' and m.clave = c.clave and m.aporte = p_id;
   -- Cada cambio guarda solo lo que tocó (img y gris, o poder). Uno por uno: una tropa puede tener dos.
   for v_c in select * from public.cambios where aporte = p_id and tabla = 'tropas' and antes is not null order by id desc loop
     update public.tropas t set
@@ -332,7 +423,9 @@ end $$;
 
 revoke all on function public._solo_admin() from public, anon, authenticated;
 revoke all on function public.admin_pendientes(), public.aprobar(bigint), public.rechazar(bigint),
-  public.admin_aportes(int), public.deshacer_aporte(bigint), public.bloquear(uuid, boolean) from public, anon;
+  public.admin_aportes(int), public.deshacer_aporte(bigint), public.bloquear(uuid, boolean),
+  public.admin_revisar(), public.aprobar_aporte(bigint, int[], int[]), public.rechazar_aporte(bigint) from public, anon;
 grant execute on function public.admin_pendientes(), public.aprobar(bigint), public.rechazar(bigint),
-  public.admin_aportes(int), public.deshacer_aporte(bigint), public.bloquear(uuid, boolean) to authenticated;
+  public.admin_aportes(int), public.deshacer_aporte(bigint), public.bloquear(uuid, boolean),
+  public.admin_revisar(), public.aprobar_aporte(bigint, int[], int[]), public.rechazar_aporte(bigint) to authenticated;
 grant execute on function public.es_admin() to anon, authenticated;

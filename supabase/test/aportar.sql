@@ -1,4 +1,5 @@
--- aportar(): quién puede, qué se publica al instante, qué queda pendiente y qué se rechaza.
+-- aportar(): quién puede, cómo se aplica un aporte (como admin, que publica directo) y qué se rechaza.
+-- Lo que sube una persona común y la revisión del admin están en admin.sql.
 create or replace function pg_temp.como(uid text, nombre text) returns void language sql as $$
   select set_config('request.jwt.claims',
     json_build_object('sub', uid, 'role', 'authenticated', 'user_metadata', json_build_object('full_name', nombre))::text, false)
@@ -22,14 +23,18 @@ end $$;
 set role authenticated;
 select pg_temp.falla($$select aportar('{"tropas":[],"mezclas":[]}')$$, 'Tienes que entrar con Discord');
 
-select pg_temp.como('11111111-1111-1111-1111-111111111111', 'Ana');
+reset role;
+insert into admins(uid) values ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa');
+set role authenticated;
+select pg_temp.como('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'Admin');
 do $$
 declare r jsonb; lan text; nueva text;
 begin
   -- Mezcla nueva entre una tropa existente y una nueva.
   r := aportar('{"tropas":[{"nombre":"Tropa Prueba","img":"subidas/abc-1.png"}],
                  "mezclas":[{"a":"Lancero","b":"Tropa Prueba","res":[{"t":"Lancero","p":60},{"t":"Tropa Prueba","p":40}]}]}');
-  assert (r->>'nuevas')::int = 1 and (r->>'tropas_nuevas')::int = 1 and (r->>'pendientes')::int = 0, 'nueva: ' || r;
+  assert (r->>'nuevas')::int = 1 and (r->>'tropas_nuevas')::int = 1 and (r->>'reemplazadas')::int = 0, 'nueva: ' || r::text;
+  assert not (r->>'pendiente')::bool, 'lo del admin no queda pendiente';
   assert (r->>'aporte') is not null, 'sin id de aporte';
   select id into lan from tropas where nombre = 'Lancero';
   select id into nueva from tropas where nombre = 'Tropa Prueba';
@@ -39,29 +44,30 @@ begin
 
   -- Misma tropa escrita distinto: se une, no se crea otra.
   r := aportar('{"tropas":[],"mezclas":[{"a":"espadachin ","b":"Tropa Prueba","res":[{"t":"ESPADACHIN","p":100}]}]}');
-  assert (r->>'tropas_nuevas')::int = 0 and (r->>'nuevas')::int = 1, 'espadachin: ' || r;
+  assert (r->>'tropas_nuevas')::int = 0 and (r->>'nuevas')::int = 1, 'espadachin: ' || r::text;
   assert (select count(*) from tropas where nombre_norm = 'espadachin') = 1, 'se duplicó Espadachín';
 
   -- El mismo aporte otra vez: no cambia nada.
   r := aportar('{"tropas":[{"nombre":"Tropa Prueba"}],
                  "mezclas":[{"a":"Tropa Prueba","b":"Lancero","res":[{"t":"Tropa Prueba","p":40},{"t":"Lancero","p":60.0}]}]}');
-  assert (r->>'nuevas')::int = 0 and (r->>'iguales')::int = 1 and (r->>'pendientes')::int = 0 and (r->>'tropas_nuevas')::int = 0, 'repetido: ' || r;
+  assert (r->>'nuevas')::int = 0 and (r->>'iguales')::int = 1 and (r->>'reemplazadas')::int = 0 and (r->>'tropas_nuevas')::int = 0, 'repetido: ' || r::text;
 
-  -- Otro %: queda pendiente y la mezcla pública no cambia.
-  r := aportar('{"tropas":[],"mezclas":[{"a":"Lancero","b":"Tropa Prueba","res":[{"t":"Lancero","p":50},{"t":"Tropa Prueba","p":50}]}]}');
-  assert (r->>'pendientes')::int = 1 and (r->>'nuevas')::int = 0, 'distinto: ' || r;
-  assert (select (res->0->>'p')::numeric from mezclas where clave = least(lan, nueva) || '+' || greatest(lan, nueva) collate "C") = 60, 'cambió la pública';
+  -- Otro % del admin: reemplaza a la mezcla pública y anota la anterior.
+  r := aportar('{"tropas":[],"mezclas":[{"a":"Lancero","b":"Tropa Prueba","res":[{"t":"Lancero","p":50},{"t":"Tropa Prueba","p":45}]}]}');
+  assert (r->>'reemplazadas')::int = 1 and (r->>'nuevas')::int = 0, 'distinto: ' || r::text;
+  assert (select (res->0->>'p')::numeric from mezclas where clave = least(lan, nueva) || '+' || greatest(lan, nueva) collate "C") = 50, 'no se reemplazó';
 
   -- Repetida dentro del mismo archivo (y al revés): cuenta una vez, gana la última; tropa que solo aparece en res se crea.
   r := aportar('{"tropas":[],"mezclas":[
       {"a":"Tropa Prueba","b":"Tropa Prueba","res":[{"t":"Lancero","p":10}]},
       {"a":"Tropa Prueba","b":"Tropa Prueba","res":[{"t":"Solo En Res","p":99.999}]}]}');
-  assert (r->>'nuevas')::int = 1 and (r->>'tropas_nuevas')::int = 1, 'repetida en archivo: ' || r;
+  assert (r->>'nuevas')::int = 1 and (r->>'tropas_nuevas')::int = 1, 'repetida en archivo: ' || r::text;
   assert (select res from mezclas where clave = nueva || '+' || nueva) =
          jsonb_build_array(jsonb_build_object('t', (select id from tropas where nombre = 'Solo En Res'), 'p', 100.00)), 'gana la última, redondeada';
 end $$;
 
--- Datos inválidos: error claro y no se guarda nada del aporte.
+-- Datos inválidos (de una persona común): error claro y no se guarda nada del aporte.
+select pg_temp.como('11111111-1111-1111-1111-111111111111', 'Ana');
 select pg_temp.falla($$select aportar('{"tropas":[{"nombre":"Otra"}],"mezclas":[{"a":"Lancero","b":"Otra","res":[{"t":"Otra","p":101}]}]}')$$,
   'Hay un porcentaje que no está entre 0 y 100');
 select pg_temp.falla($$select aportar('{"tropas":[{"nombre":"Otra","img":"https://mal.com/x.png"}],"mezclas":[]}')$$, 'La imagen de "Otra" no es válida');
@@ -87,16 +93,19 @@ do $$ begin
   exception when insufficient_privilege then null; end;
   begin perform _tropa(1, 'x', null); raise exception 'authenticated llamó a _tropa';
   exception when insufficient_privilege then null; end;
+  begin perform _aplicar(1, '{"tropas":[],"mezclas":[]}'); raise exception 'authenticated llamó a _aplicar';
+  exception when insufficient_privilege then null; end;
 end $$;
 reset role;
 do $$ begin
-  assert (select autor_nombre from aportes order by id limit 1) = 'Ana', 'autor_nombre';
+  assert (select autor_nombre from aportes order by id limit 1) = 'Admin', 'autor_nombre';
+  assert (select count(*) from aportes where autor = '11111111-1111-1111-1111-111111111111') = 0, 'quedó un aporte de Ana con error';
   assert (select count(*) from aportes where autor = '22222222-2222-2222-2222-222222222222') = 0, 'Beto aportó';
 end $$;
 
 -- Poder e imágenes grises.
 set role authenticated;
-select pg_temp.como('11111111-1111-1111-1111-111111111111', 'Ana');
+select pg_temp.como('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'Admin');
 do $$
 declare r jsonb; gris_img text;
 begin
@@ -114,6 +123,7 @@ begin
   r := aportar('{"tropas":[{"nombre":"Con Poder","poder":7}],"mezclas":[]}');
   assert (select poder from tropas where nombre = 'Con Poder') = 7, 'tropa nueva con poder';
 end $$;
+select pg_temp.como('11111111-1111-1111-1111-111111111111', 'Ana');
 select pg_temp.falla($$select aportar('{"tropas":[{"nombre":"P1","poder":-1}],"mezclas":[]}')$$, 'El poder de "P1" no es válido');
 select pg_temp.falla($$select aportar('{"tropas":[{"nombre":"P2","poder":10000001}],"mezclas":[]}')$$, 'El poder de "P2" no es válido');
 select pg_temp.falla($$select aportar('{"tropas":[{"nombre":"P3","poder":"abc"}],"mezclas":[]}')$$, 'El poder de "P3" no es válido');
