@@ -1,0 +1,559 @@
+# pagina	grupo	nombre	poder	duda (1 = nombre tapado en la captura, deducido)
+1	Espadas	Lancero	32
+1	Espadas	Espadachín	54
+1	Espadas	Espadachín largo	99
+1	Espadas	Espadachín poderoso	385
+1	Espadas	Espadachín real	563
+1	Arqueros	Arquero ligero	15
+1	Arqueros	Arquero medio	25
+1	Arqueros	Arquero pesado	36
+1	Arqueros	Arquero poderoso	150
+1	Arqueros	Arquero real	240
+1	Arqueros II	Caballero arquero ligero	60
+1	Arqueros II	Caballero arquero medio	98
+1	Arqueros II	Caballero arquero pesado	144
+1	Arqueros II	Caballero arquero poderoso	180
+1	Caballeros	Caballero ligero	60
+1	Caballeros	Caballero medio	140
+1	Caballeros	Caballero pesado	280
+1	Caballeros	Caballero poderoso	540
+1	Caballeros	Caballero real	810
+2	Unidades de apoyo	Monje	50
+2	Unidades de apoyo	Ingeniero	375
+2	Unidades de apoyo	Sanador	63
+2	Unidades de apoyo	Caballero de la alianza	220
+2	Unidades especiales I	Jinete de elefante	1500
+2	Unidades especiales I	Elefante negro	1840
+2	Unidades especiales I	Jinete de rinoceronte	875
+2	Unidades especiales I	Kamikaze	10000
+2	Unidades especiales II	Ent	2160
+2	Unidades especiales II	Aplastador demoníaco	3240
+2	Unidades especiales II	Momia	1250
+2	Unidades especiales II	Neptuno	1250
+2	Unidades especiales III	Ninja negro	480
+2	Unidades especiales III	Guerrera amazona	1440
+3	Unidades especiales IV	Cazadragones	6300
+3	Unidades especiales IV	Cazamonstruos	8640
+3	Unidades especiales IV	Ángel megasanador	16000
+3	Unidades especiales IV	Camaleón	9600
+3	Unidades especiales IV	Mago límite	6750
+3	Magos	Mago	700
+3	Magos	Mago rojo	938
+3	Magos	Mago de tierra	600
+3	Magos	Mago blanco	850
+3	Magos II	Mago negro	945
+3	Magos II	Mago de agua	1045
+3	Magos II	Mago de antimateria	1150
+3	Magos II	Mago solar	1320
+3	Unidades de castillo	Espadachín de élite	198
+3	Unidades de castillo	Caballero de élite	360
+3	Unidades de castillo	Caballero maestro de élite	780
+3	Unidades de castillo	Esqueleto	240
+4	Armas de asedio	Ariete	1120
+4	Armas de asedio	Escorpión	112
+4	Armas de asedio	Catapulta	300
+4	Armas de asedio	Cañón	400
+4	Armas de asedio	Cañón de fuego	540
+4	Armas de asedio II	Torre móvil	1260
+4	Armas de asedio II	Catapulta avanzada	1200
+4	Armas de asedio II	Kamikaze infernal	17250
+4	Bestias originales	Yeti	300
+4	Bestias originales	Yeti invocado	2500
+4	Bestias originales	Yeti negro	3125
+4	Bestias originales	Gólem de piedra	300
+4	Bestias originales	Gólem dorado	3125
+4	Bestias salvajes	Escarabajo	160
+4	Bestias salvajes	Insecto del bosque	500
+4	Bestias salvajes	Araña espinosa	6600
+5	Héroes	Princesa guerrera	540
+5	Héroes	Príncipe Arturo	720
+5	Héroes	Explorador	135
+5	Héroes	Valquiria	1040
+5	Héroes II	Willy Wallace	1260
+5	Héroes II	Thor	1500
+5	Héroes II	Alto elfo	825
+5	Héroes III	Campeón espartano	2550
+5	Héroes III	Bárbaro	2713
+5	Héroes III	Samurái rojo	2100
+5	Héroes IV	Rey Arthur	813
+5	Héroes IV	Espadachín espartano	1380
+6	Troles I	Trol pequeño	42
+6	Troles I	Trol taimado	80
+6	Troles I	Trol grande	150
+6	Troles I	Trol de batalla	360
+6	Troles II	Trol de guerra	640
+6	Troles II	Trol devastador	1200
+6	Troles II	Lanzahachas	138
+6	Troles II	Jinete de jabalí	160
+6	Troles II	Arquero trol	60
+6	Troles III	Sanador vudú	150
+6	Troles III	Espadachín bruto	1540
+6	Troles III	Caballero bruto	1440
+6	Troles III	Tamborilero	1080
+6	Troles III	Lanzarrocas	525
+6	Troles IV	Trol amable	750
+7	Armas de asedio trol	Ariete trol	1120
+7	Armas de asedio trol	Escorpión trol	112
+7	Armas de asedio trol	Catapulta trol	300
+7	Armas de asedio trol	Cañón trol	400
+7	Orcos oscuros I	Orco triturador	1395
+7	Orcos oscuros I	Jinete de jabalí con hacha	5805
+7	Orcos oscuros I	Orco lancero	4560
+7	Orcos oscuros I	Orco jinete de araña	8880
+7	Orcos oscuros II	Orco TNT	3360
+7	Orcos oscuros II	Orco machacador	10000
+7	Orcos oscuros II	Orco sacerdote	5850
+7	Orcos oscuros II	Jinete de lagarto negro	10920
+7	Orcos oscuros III	Orco con doble hacha	6900
+7	Orcos oscuros III	Jinete de guiverno	9600
+7	Orcos oscuros III	Orco bumerán	7520
+8	Orcos oscuros IV	Orco de 2 cabezas	12980
+8	Orcos oscuros IV	Destripador brutal	10920
+8	Draggies	Draggy	500
+8	Draggies	Draggy relámpago	875
+8	Draggies	Draggy verde	960
+8	Draggies	Draggy dorado	1000
+8	Draggies	Draggy negro	1035
+8	Draggies II	Draggy pesado	960
+8	Draggies II	Draggy punk oscuro	938
+8	Draggies II	Draggy cornudo	960
+8	Draggies II	Draggy de cristal	1063
+8	Draggies II	Draggy de rubíes	1063
+8	Draggies III	Draggy celestial	1063
+8	Draggies III	Draggy de la muerte	1170
+8	Draggies III	Draggy Vulcano	1283
+8	Draggies III	Draggy Bahamut	1400
+8	Draggies III	Draggy Bahamut eléctrico	1400
+9	Draggies IV	Draggy Bahamut rojo	1400
+9	Draggies IV	Draggy Bahamut dorado	1523
+9	Draggies IV	Draggy Bahamut supremo	4000
+9	Draggies IV	Draggy faraón	1650
+9	Draggies IV	Draggy Bahamut negro	1783
+9	Draggies V	Draggy dinastía	2145
+9	Draggies V	Draggy dinastía eléctrico	2210
+9	Draggies V	Draggy dinastía dorado	2660
+9	Draggies V	Draggy escarcha y fuego	2210
+9	Draggies V	Draggy sacromuerte de 2 cabezas	2275
+9	Draggies VI	Draggy solar	2210
+9	Draggies VI	Draggy galaxia	2520
+9	Draggies VI	Draggy estelar	2590
+9	Draggies VI	Draggy abismo infernal	2990
+9	Draggies VI	Draggy primigenio de 3 cabezas	3290
+9	Draggies VII	Draggy Bahamut paladín	1920
+10	Dragones	Dragón furioso	7360
+10	Dragones	Dragón tormentoso	7755
+10	Dragones	Dragón Saiyan	8160
+10	Dragones	Dragón dorado	9000
+10	Dragones	Dragón negro	8575
+10	Dragones II	Dragón bicéfalo	8160
+10	Dragones II	Dragón bicéfalo épico	8820
+10	Dragones II	Dragón infernal	9000
+10	Dragones II	Dragón pesado	9250
+10	Dragones II	Dragón toro furioso	9750
+10	Dragones III	Dragón de cristal	9500
+10	Dragones III	Dragón angelical	9555
+10	Dragones III	Dragón de rubíes	9500
+10	Dragones III	Dragón de la muerte	10400
+10	Dragones III	Dragón espectro	10400
+10	Dragones IV	Dragón Vulcano	11550
+10	Dragones IV	Dragón Bahamut verde	12760
+10	Dragones IV	Dragón Bahamut eléctrico	14260
+10	Dragones IV	Dragón Bahamut faraón	16750
+10	Dragones IV	Dragón Bahamut paladín	19440
+11	Dragones V	Dragón Bahamut negro	18200
+11	Dragones V	Dragón dinastía	20720
+11	Dragones V	Dragón dinastía eléctrico	21000
+11	Dragones V	Dragón escarcha y fuego	22040
+11	Dragones V	Dragón sacromuerte de 2 cabezas	23100	1
+11	Dragones VI	Dragón Bahamut rojo	13500
+11	Dragones VI	Jinete de Bahamut rojo	16200
+11	Dragones VI	Dragón Bahamut dorado	15600
+11	Dragones VI	Jinete de Bahamut dorado	18720
+11	Dragones VI	Dragón Bahamut supremo	500000
+11	Dragones VII	Jefe Dragón mortal	8160
+11	Dragones VII	Dragón solar	23100
+11	Dragones VII	Dragón estelar	25600
+11	Dragones VII	Dragón galaxia	24180
+11	Dragones VII	Dragón abismo infernal	51520
+11	Dragones VIII	Dragón arcoíris	22040
+11	Dragones VIII	Dragón dinastía dorado	26325
+11	Dragones VIII	Dragón orco	8160
+11	Dragones VIII	Dragón de 3 cabezas	24885
+11	Dragones VIII	Dragón primigenio de 3 cabezas	53580
+12	Jinetes	Cazadragones II	9500
+12	Jinetes	Jinete de dragón I	2100
+12	Jinetes	Jinete de dragón II	2470
+12	Jinetes	Jinete de dragón III	2940
+12	Jinetes de dragón I	Jinete de Dragón furioso	8832
+12	Jinetes de dragón I	Jinete de Dragón tormentoso	9306
+12	Jinetes de dragón I	Jinete de Dragón Saiyan	9792
+12	Jinetes de dragón I	Jinete de Dragón dorado	10800
+12	Jinetes de dragón I	Jinete de Dragón negro	10290
+12	Jinetes de dragón II	Jinete de Dragón bicéfalo	9792
+12	Jinetes de dragón II	Jinete de Dragón bicéfalo épico	10584
+12	Jinetes de dragón II	Jinete de dragón escarcha y fuego	26448	1
+12	Jinetes de dragón II	Jinete de dragón de 3 cabezas	29862	1
+12	Jinetes de dragón II	Jinete de dragón primigenio de 3 cabezas	64296
+12	Jinetes de dragón III	Jinete de Dragón infernal	10800
+12	Jinetes de dragón III	Jinete de Dragón pesado	11100
+12	Jinetes de dragón III	Jinete de Dragón toro furioso	11700
+12	Jinetes de dragón III	Jinete de Dragón angelical	11466
+13	Jinetes de dragón IV	Jinete de Dragón de cristal	11400
+13	Jinetes de dragón IV	Jinete de Dragón de rubíes	11400
+13	Jinetes de dragón IV	Jinete de Dragón Vulcano	13860
+13	Jinetes de dragón IV	Jinete de Dragón de la muerte	12480
+13	Jinetes de dragón V	Jinete de Bahamut verde	15312
+13	Jinetes de dragón V	Jinete de Dragón Bahamut eléctrico	17112	1
+13	Jinetes de dragón V	Jinete de Dragón Bahamut faraón	20100	1
+13	Jinetes de dragón V	Jinete de Bahamut negro	21840	1
+13	Jinetes de dragón V	Jinete de Bahamut paladín	23328
+13	Jinetes de dragón VI	Jinete de dragón dinastía	24864
+13	Jinetes de dragón VI	Jinete de dragón dinastía eléctrico	25200	1
+13	Jinetes de dragón VI	Jinete de dragón arcoíris	26448
+13	Jinetes de dragón VI	Jinete de dragón dinastía dorado	31590
+13	Jinetes de dragón VII	Jinete de dragón solar	27720
+13	Jinetes de dragón VII	Jinete de dragón sacromuerte de 2 cabezas	27720	1
+13	Jinetes de dragón VII	Jinete de dragón galaxia	29016	1
+13	Jinetes de dragón VII	Jinete de dragón estelar	30720
+13	Jinetes de dragón VII	Jinete de dragón abismo infernal	61824
+14	Chinos y aztecas	Arquero chino	63
+14	Chinos y aztecas	Guerrero azteca	500
+14	Egipcios	Avatar de Anubis	650
+14	Egipcios	Guerrero egipcio	550
+14	Egipcios	Jinete de camello	858
+14	Guardias del templo	Espadachín guardián	1120
+14	Guardias del templo	Arquero guardián	440
+14	Guardias del templo	Hacha guardián	575
+14	Guardianes del desierto	Esfinge	7360
+14	Guardianes del desierto	Jinete de cobra	7520
+14	Guardianes del desierto	Mini Anubis	600
+14	Guardianes del desierto	Esbirro escarabajo	400
+15	Faraones	Heraldo de Horus	3600
+15	Faraones	Sanadora de Isis	4000
+15	Faraones	Grifo de Horus	7200
+15	Faraones	Jinete de escarabajo	8160
+15	Faraones	Ramsés II	9120
+15	Faraones II	Dios Anubis	8330
+15	Faraones II	Tutankamón	9500
+15	Turcos	Espadachín turco	7990
+15	Turcos	Hachero turco	8640
+15	Turcos	Arquero turco	1200
+15	Turcos	Jinete turco	6750
+15	Atlántida	Guerrero atlante	440
+15	Atlántida	Arquero atlante	135
+15	Atlántida	Caballero cangrejo	650
+15	Atlántida	Caballito de mar	293
+16	Elfos	Guerrero elfo	484
+16	Elfos	Arquero elfo	192
+16	Elfos	Druida elfo	342
+16	Elfos	Tigre élfico	980
+16	Elfos II	Elfo real	743
+16	Elfos II	Arquero real elfo	252
+16	Elfos II	Balista élfica	700
+16	Elfos imperiales I	Espadachín elfo imperial	1275
+16	Elfos imperiales I	Arquero elfo imperial	540
+16	Elfos imperiales I	Sacerdote elfo	5460
+16	Elfos imperiales I	Caballero reptil	6160
+16	Elfos imperiales I	Caballero elfo imperial	4680
+16	Elfos imperiales II	Elfo imperial con hacha	5880
+16	Elfos imperiales II	Grifo elfo imperial	8460
+16	Elfos imperiales II	Catapulta élfica imperial	3900
+16	Elfos imperiales II	Jinete de toro rojo	9310
+16	Elfos imperiales II	Paladín plateado	7820
+17	Elfos imperiales III	Ballestero élfico	3000
+17	Elfos imperiales III	Jinete de águila élfico	9600
+17	Elfos imperiales III	Paladín dorado	10000
+17	Infierno	Guerrero infernal	1140
+17	Infierno	Demonio infernal	1022
+17	Infierno	Arquero infernal	245
+17	Infierno	Caballero infernal	1318
+17	Infierno	Alabardero infernal	1073
+17	Celestiales	Sacerdote celestial	1120
+17	Celestiales	Soldado celestial	875
+17	Celestiales	Mecha celestial	1600
+17	Celestiales	Arquero celestial	266
+17	Celestiales	Caballero grifo	1473
+17	Celestiales II	Segador celestial	1140
+17	Celestiales II	Lancero celestial	988
+17	Celestiales II	Supremo celestial	2960
+17	Celestiales II	Parca	2275
+17	Celestiales II	Paladín vengador	3500
+18	Esbirros elementales	Esbirro de Vulcano	2000
+18	Esbirros elementales	Esbirro elemental del bosque	2000
+18	Esbirros elementales	Esbirro elemental del agua	2000
+18	Esbirros elementales	Esbirro elemental del alma	2000	1
+18	Esbirros elementales	Esbirro elemental de la luz	2000
+18	Esbirros Génesis	Esbirro Génesis del viento	3360
+18	Esbirros Génesis	Esbirro Génesis de la sombra	3360
+18	Esbirros Génesis	Esbirro Génesis del hielo	3360
+18	Alados	Paladín alado	1275
+18	Alados	Caballero alado	1178
+18	Mascotas	Mosca
+18	Mascotas	Mishy
+19	T-Rex	T-Rex	4950
+19	T-Rex	T-Rex de fuego	5440
+19	T-Rex	Caballero T-Rex	5775
+19	Fénix	El Fénix	7990
+19	Fénix	Fénix azul	8400
+19	Fénix	Fénix verde	9000
+19	Monstruos	Perforarrocas	2500
+19	Monstruos	Víbora gigante	2700
+19	Monstruos	Balrog	5775
+19	Monstruos	Cobra colosal	3360
+19	Monstruos II	Topo monstruo	4810
+19	Monstruos II	King Kong	9500
+19	Monstruos II	Kong nevado	6080
+19	Monstruos II	Araña tigre	4320
+19	Monstruos II	Godzilla	7680
+20	Monstruos III	Mamut gigante	7520
+20	Monstruos III	Godzilla atómico	8160
+20	Monstruos III	Titán Lythos	7590
+20	Monstruos III	Titán Hidros	8225
+20	Monstruos III	Titán Stratos	7650
+20	Monstruos IV	Caballero castigador	8160
+20	Monstruos IV	Balrog enloquecido	8400
+20	Monstruos V	Monstruo del pantano	19320
+20	Monstruos V	Esbirro del pantano	1750
+20	Monstruos V	Reina bestia	17160
+20	Monstruos V	Cría de la reina bestia	6000
+20	Bestias oscuras	Lagarto depredador	18360
+20	Bestias oscuras	Devoraalmas	10000
+20	Bestias oscuras	Demonio malvado	13500
+21	Gólems	Gólem Vulcano	11760
+21	Gólems	Devoraalmas de fuego	11000
+21	Gólems	Gólem de antimateria	15120
+21	Gólems	Gólem de hielo	19600
+21	Gólems	Esbirro del asesino	1400
+21	Guerreros pesados	Hombre lobo albino	7360
+21	Guerreros pesados	Tigre ardiente	11000
+21	Guerreros pesados	T-Rex metálico	12180
+21	Guerreros pesados	Asesino invisible	11160
+21	Guerreros pesados	Mago potenciador de ataque	7650
+21	Guerreros brutales	Guerrero león espadachín	12470
+21	Guerreros brutales	Asesino dorado medieval	24000
+21	Guerreros brutales	Mesías etéreo medieval	21000
+21	Guerreros brutales	Samurái medieval	20280
+21	Guerreros brutales	Guerrero de la muerte	14030
+21	Halloween	Sr. Huesos	1066
+21	Halloween	Espantapájaros	280
+21	Halloween	Bruja negra	352
+21	Halloween	Frankenstein	1800
+21	Halloween	Drácula	640
+22	Halloween II	Hombre lobo	4180
+22	Halloween II	Zombi aterrador	5250
+22	Halloween II	Monstruo calabaza	7520
+22	Mitológicos	Cíclope	6600
+22	Mitológicos	Medusa	1705
+22	Mitológicos	Ícaro	975
+22	Mitológicos	Hermes	180
+22	Mitológicos	Minotauro	2550
+22	Mitológicos II	Titán Pyros	7520
+22	Mitológicos II	Escorpión	1980
+22	Mitológicos II	Dios Zeus	8820
+22	Mitológicos II	Zeus furioso	9250
+22	Mitológicos III	Vulcano	7360
+22	Mitológicos III	Poseidón	3420
+22	Mitológicos III	Coloso de Rodas	3600
+22	Mitológicos III	Hades	7680
+22	Mitológicos III	Cíclope gigante	8225
+23	Mitológicos IV	Valkyr	845
+23	Mitológicos IV	Espadachín de Hermes	938
+23	Mitológicos IV	Lancero de Hermes	988
+23	Mitológicos IV	Ulises	300
+23	Mitológicos IV	Aquiles	1550
+23	Mitológicos V	Mantícora	8460
+23	Mitológicos V	Quimera	8640
+23	Mitológicos V	Ares	8225
+23	Mitológicos V	Hércules	3500
+23	Mitológicos V	Arpía	3200
+23	Mitológicos VI	Cerbero	2800
+23	Mitológicos VI	Centauro	3145
+23	Mitológicos VI	Titán Atlas	16250
+23	Necros I	Necroarquero	336
+23	Necros I	Esqueleto con espada	988
+23	Necros I	Esqueleto con hacha	624
+23	Necros I	Necrosoldado de horca	380
+23	Necros I	Arquero esqueleto	374
+24	Necros II	Necroguerrero alado	2475
+24	Necros II	Necrosacerdote	3705
+24	Necros II	Necrojinete	2520
+24	Necros II	Necropaladín	5160
+24	Necros II	Necrosegador	4180
+24	Necros III	Necromultibrazos	3060
+24	Necros III	Necromonstruo tiburón	7650
+24	Necros III	Necroabominación	8225
+24	Necros III	Necrocaballero grifo	8460
+24	Necros III	Necroguerrero	2584
+24	Necros IV	Necroseñor oscuro	7990
+24	Necros IV	Necrogusano	7590
+24	Necros IV	Necrorrinoceronte	6880
+24	Necros IV	Necrorrey	8820
+24	Necros IV	Necrofantasma	3280
+24	Necro V	Escorpión malvado	9120
+24	Necro V	Necrodoble espada	1020
+25	Gladiadores I	Gladiador espadachín	1440
+25	Gladiadores I	Gladiador lancero	780
+25	Gladiadores I	Gladiador caballero	8640
+25	Gladiadores I	Gladiador demoledor	7590
+25	Gladiadores I	Gladiador lagarto	10920
+25	Gladiadores II	Gladiador con maza	2100
+25	Gladiadores II	Gladiador sacerdote	6300
+25	Gladiadores II	Mascota del gladiador sacerdote	1800
+25	Gladiadores II	Gladiador alma de león	10800
+25	Gladiadores II	Gladiador toro	11440
+25	Gladiadores III	Gladiador de 4 armas	10640
+25	Gladiadores III	Gladiador centauro	11000
+25	Gladiadores III	Gladiador de cuchillas	11020
+25	Gladiadores III	Gladiador minotauro	11000
+25	Gladiadores III	Gladiador diablo	10440
+25	Gladiadores IV	Guerrero señuelo	15000
+25	Gladiadores IV	Gladiador en cuadriga	12320
+25	Gladiadores IV	Gladiador César	14880
+25	Gladiadores IV	Esbirro del gladiador César	2100
+26	Bahamut del cielo	Draggy Bahamut celeste	2660
+26	Bahamut del cielo	Dragón Bahamut celeste	43200
+26	Bahamut del cielo	Jinete de dragón Bahamut celeste	51840
+26	Dragones extremos verdes	Dragón extremo verde	55200
+26	Dragones extremos verdes	Draggy extremo verde	3290
+26	Dragones extremos verdes	Jinete de dragón extremo verde	66240
+26	Dragones extremos eléctricos	Dragón extremo eléctrico	60000
+26	Dragones extremos eléctricos	Draggy extremo eléctrico	3360
+26	Dragones extremos eléctricos	Jinete de dragón extremo eléctrico	72000
+26	Dragones extremos dorados	Dragón extremo dorado	63750
+26	Dragones extremos dorados	Draggy extremo dorado	3360
+26	Dragones extremos dorados	Jinete de dragón extremo dorado	76500
+27	Dragones extremos de fuego	Dragón extremo de fuego	67600
+27	Dragones extremos de fuego	Draggy extremo de fuego	3360
+27	Dragones extremos de fuego	Jinete de dragón extremo de fuego	81120
+27	Dragones extremos toro	Dragón extremo toro	69960
+27	Dragones extremos toro	Draggy extremo toro	3360
+27	Dragones extremos toro	Jinete de dragón extremo toro	83952
+27	Dragones extremos de hielo	Dragón extremo de escarcha	72900	1
+27	Dragones extremos de hielo	Draggy extremo de escarcha	3360	1
+27	Dragones extremos de hielo	Jinete de dragón extremo de escarcha	87480
+27	Dragones extremos del bosque	Dragón extremo del bosque	75900
+27	Dragones extremos del bosque	Draggy extremo del bosque	3360
+27	Dragones extremos del bosque	Jinete de dragón extremo del bosque	91080
+28	Dragones extremos de viento	Dragón extremo del viento	78400
+28	Dragones extremos de viento	Draggy extremo del viento	3360
+28	Dragones extremos de viento	Jinete de dragón extremo del viento	94080
+28	Dragones extremos del alma	Dragón extremo del alma	80940
+28	Dragones extremos del alma	Draggy extremo del alma	3360
+28	Dragones extremos del alma	Jinete de dragón extremo del alma	97128
+28	Dragones épicos dorados	Dragón épico dorado	83520
+28	Dragones épicos dorados	Draggy épico dorado	3553
+28	Dragones épicos dorados	Jinete de dragón épico dorado	100224
+28	Dragones épicos negros	Dragón épico negro	86140
+28	Dragones épicos negros	Draggy épico negro	3553
+28	Dragones épicos negros	Jinete de dragón épico negro	103368
+29	Dragones épicos eléctricos	Dragón épico eléctrico	87320
+29	Dragones épicos eléctricos	Draggy épico eléctrico	3553
+29	Dragones épicos eléctricos	Jinete de dragón épico eléctrico	104784
+29	Dragones épicos joya	Dragón épico de joyas	90000
+29	Dragones épicos joya	Draggy épico de joyas	3553
+29	Dragones épicos joya	Jinete de dragón épico de joyas	108000
+29	Dragones épicos al rojo vivo	Dragón épico al rojo vivo	92720
+29	Dragones épicos al rojo vivo	Draggy épico al rojo vivo	3553
+29	Dragones épicos al rojo vivo	Jinete de dragón épico al rojo vivo	111264
+29	Dragones épicos neón	Dragón épico neón	95480
+29	Dragones épicos neón	Draggy épico neón	3750
+29	Dragones épicos neón	Jinete de dragón épico neón	114576
+30	Dragones épicos calavera	Dragón épico calavera	98280
+30	Dragones épicos calavera	Draggy épico calavera	3750
+30	Dragones épicos calavera	Jinete de dragón épico calavera	117936
+30	Dragones épicos shogun	Dragón épico shogun	101120
+30	Dragones épicos shogun	Draggy épico shogun	3750
+30	Dragones épicos shogun	Jinete de dragón épico shogun	121344
+30	Dragones épicos shogun oscuro	Dragón épico shogun oscuro	148520
+30	Dragones épicos shogun oscuro	Draggy épico shogun oscuro	5040
+30	Dragones épicos shogun oscuro	Jinete de dragón épico shogun oscuro	163372
+30	Dragones épicos taiji	Dragón épico taiji	104000
+30	Dragones épicos taiji	Draggy épico taiji	3750
+30	Dragones épicos taiji	Jinete de dragón épico taiji	124800
+31	Dragones épicos Enel	Dragón épico Enel	106920
+31	Dragones épicos Enel	Draggy épico Enel	4160
+31	Dragones épicos Enel	Jinete de dragón épico Enel	128304
+31	Dragones épicos nebulosa	Dragón épico nebulosa	112880
+31	Dragones épicos nebulosa	Draggy épico nebulosa	4590
+31	Dragones épicos nebulosa	Jinete de dragón épico nebulosa	134655
+31	Dragones épicos trueno	Dragón épico del trueno	119000
+31	Dragones épicos trueno	Draggy épico del trueno	4590
+31	Dragones épicos trueno	Jinete de dragón épico del trueno	141375
+31	Dragones épicos láser	Dragón épico láser	135000
+31	Dragones épicos láser	Draggy épico láser	5040
+31	Dragones épicos láser	Jinete de dragón épico láser	148500
+32	Dragones épicos demonio negro	Dragón épico demonio negro	162680
+32	Dragones épicos demonio negro	Draggy épico demonio negro	5510
+32	Dragones épicos demonio negro	Jinete de dragón épico demonio negro	178948	1
+32	Djinns rojos	Dragón genio rojo	109880
+32	Djinns rojos	Draggy genio rojo	4160
+32	Djinns rojos	Jinete de dragón genio rojo	131355
+32	Djinns azules	Dragón genio de fuego azul	115920
+32	Djinns azules	Draggy genio de fuego azul	4160
+32	Djinns azules	Jinete de dragón genio de fuego azul	139104	1
+32	Fuego y oscuridad	Dios elemental del fuego	40000
+32	Fuego y oscuridad	Coloso elemental del fuego	32900
+32	Fuego y oscuridad	Dios del mal oscuro	49500
+32	Fuego y oscuridad	Esbirro del dios del mal oscuro	2700
+33	Bosque y tierra	Dios elemental del bosque	39780
+33	Bosque y tierra	Coloso elemental del bosque	33120
+33	Bosque y tierra	Coloso Génesis de la tierra	47840
+33	Agua y hielo	Dios elemental del agua	40180
+33	Agua y hielo	Coloso elemental del agua	32640
+33	Agua y hielo	Dios Génesis del hielo	62220
+33	Agua y hielo	Coloso Génesis del hielo	50760
+33	Luz y sombra	Dios elemental de la luz	39520
+33	Luz y sombra	Coloso elemental de la luz	32775
+33	Luz y sombra	Coloso Génesis de la sombra	50880
+33	Luz y sombra	Dios Génesis de la sombra	62000
+33	Alma y viento	Dios elemental del alma	45900
+33	Alma y viento	Coloso elemental del alma	37240
+33	Alma y viento	Dios Génesis del viento	62540
+33	Alma y viento	Coloso Génesis del viento	47840
+34	Pequeños dioses	Pequeño dios del fuego	40000
+34	Pequeños dioses	Pequeño dios del agua	40180
+34	Génesis II	Dios Génesis de la tierra	62400
+34	Génesis II	Esbirro del dios Génesis de la tierra	3360	1
+34	Génesis II	Dios Génesis del hierro	61740	1
+34	Génesis II	Esbirro Génesis del hierro	3360
+34	Génesis II	Coloso Génesis del hierro	49500
+34	Dragones salvajes	Dragón salvaje	122120
+34	Dragones salvajes	Draggy salvaje	4590
+34	Dragones salvajes	Jinete de dragón salvaje	134332
+34	Dragones salvajes abrasadores	Dragón salvaje abrasador	125280
+34	Dragones salvajes abrasadores	Draggy salvaje abrasador	4590
+34	Dragones salvajes abrasadores	Jinete de dragón salvaje abrasador	137808
+35	Dragones salvajes de choque	Dragón salvaje de choque	128480
+35	Dragones salvajes de choque	Draggy salvaje de choque	4590
+35	Dragones salvajes de choque	Jinete de dragón salvaje de choque	141328
+35	Dragones salvajes de roca	Dragón salvaje de roca	131720
+35	Dragones salvajes de roca	Draggy salvaje de roca	5040
+35	Dragones salvajes de roca	Jinete de dragón salvaje de roca	144892
+35	Vikingos	Vikingo	598
+35	Vikingos	Vikingo con hacha	350
+35	Dragones salvajes de diamante	Dragón salvaje de diamantes	138320
+35	Dragones salvajes de diamante	Draggy salvaje de diamantes	5040
+35	Dragones salvajes de diamante	Jinete de dragón salvaje de diamantes	152152
+36	Dragones salvajes espaciales	Dragón salvaje espacial	141680
+36	Dragones salvajes espaciales	Draggy salvaje espacial	5040
+36	Dragones salvajes espaciales	Jinete de dragón salvaje espacial	155848
+36	Dragones de la forja infernal	Dragón forja	166320
+36	Dragones de la forja infernal	Jinete de dragón forja	201240
+36	Dragones de la forja infernal	Dragón demonio	155520
+36	Dragones de la forja infernal	Jinete de dragón demonio	171072
+36	Dragones salvajes engendro	Dragón salvaje engendro	145080
+36	Dragones salvajes engendro	Draggy salvaje engendro	90
+36	Dragones salvajes engendro	Jinete de dragón salvaje engendro	159588
+36	Dragones ancestrales	Dragón ancestral	152000
+36	Dragones ancestrales	Draggy ancestral	5040
+36	Dragones ancestrales	Jinete de dragón ancestral	167200
+37	Dragones ancestrales chamán	Dragón ancestral chamán	155520
+37	Dragones ancestrales chamán	Draggy ancestral chamán	5040
+37	Dragones ancestrales chamán	Jinete de dragón ancestral chamán	171072
+37	Dragones de San Jorge	Dragón San Jorge	153600
+37	Dragones de San Jorge	Draggy San Jorge	5040
+37	Dragones ancestrales rúnicos	Dragón ancestral rúnico	159080
+37	Dragones ancestrales rúnicos	Draggy ancestral rúnico	5040
+37	Dragones ancestrales rúnicos	Jinete de dragón ancestral rúnico	174988
+37	Dragones de Pascua	Dragón de Pascua	152000
+37	Dragones de Pascua	Jinete de dragón de Pascua	167200
