@@ -122,3 +122,23 @@ un dato inválido rechaza el archivo entero.
   - una tropa aportada que se unió con la enciclopedia conserva la escritura del usuario.
 - **Siguiente paso pedido por el dueño:** "Pegar captura" para cargar mezclas sin ir resultado por resultado.
   En el juego, la pantalla "Posibles resultados" muestra las cartas sin nombre: hay que reconocerlas por imagen, como hacía `cartas.py`.
+
+## Revisión de aportes (2026-12-20)
+- El dueño pidió decidir qué se publica. Desde ahora, lo que sube otra persona queda **pendiente entero**: mezclas, tropas, imágenes y poder.
+  No toca la wiki hasta que el admin lo aprueba. Lo que sube el admin se publica directo, y si trae otros % reemplaza a la mezcla que había.
+- Base de datos (`schema.sql`):
+  - `aportes` tiene las columnas nuevas `estado`, `datos` y `revisado`.
+  - `_aplicar()` es lo que publica. `aportar()` lo prueba y lo deshace cuando lo sube alguien que no es el admin.
+    Así rechaza al instante los datos inválidos. Si no hay nada nuevo, no guarda el aporte.
+  - Hay un tope de 20 aportes pendientes por persona.
+  - Funciones del admin: `admin_revisar`, `aprobar_aporte(id, mezclas[], tropas[])` y `rechazar_aporte`.
+    Los números de mezclas y tropas son posiciones en `datos`, contando desde 0.
+  - Deshacer también devuelve los % anteriores de una mezcla reemplazada.
+- Web:
+  - Admin tiene la sección "Para revisar": un paquete por aporte, con casillas, "Aprobar lo marcado" y "Rechazar todo". El menú dice "Admin (N)".
+  - Subir avisa que el admin lo revisa, y al terminar dice "Tu aporte quedó pendiente de revisión".
+  - `W.revisar()` arma la lista que se muestra.
+- La tabla vieja `pendientes` (mezclas con % distintos de antes) ya no recibe nada nuevo. Su sección en Admin se muestra solo si queda alguna.
+- Diseño: `docs/2026-12-20-revision-design.md`; plan: `docs/plans/2026-12-20-revision.md`.
+- Para ponerlo en vivo hay que pegar primero `schema.sql` en Supabase (no hace falta la semilla) y después unir a `main`.
+  La web nueva llama a funciones nuevas.
