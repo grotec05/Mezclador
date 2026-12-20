@@ -99,3 +99,26 @@ un dato inválido rechaza el archivo entero.
 - No tocar el cartel "Hay una versión nueva del juego".
 - No usar JavaScript en la pestaña del juego. Si aparece "Juego en pausa: cierra las herramientas de desarrollador", parar.
 - No ingresar contraseñas: el usuario inicia sesión él mismo.
+
+## Enciclopedia cargada (2026-12-20)
+- El dueño mandó 37 capturas de la enciclopedia del juego ("Colección de unidades"). Están en `.capturas/enciclopedia/pNN.png`, solo en la PC donde se trabajó; no se suben.
+  Transcriptas en `app/catalogo/enciclopedia.tsv` (página, grupo, nombre, poder, marca de nombre deducido): 558 unidades.
+  Controles: cartas por página, 89 en color (= "89 / 558" del juego) y el poder de las tropas ya conocidas.
+- Ocultas (no están en la enciclopedia): "Gólem invocado" y "Esbirro de Lythos".
+  Nombre repetido en el juego: el mitológico se llama "Escorpión (mitológico)"; el de asedio queda "Escorpión".
+  Mosca y Mishy (Mascotas) no muestran poder.
+- 16 nombres deducidos porque en la captura se tapaban (marca 1 en el TSV). Se le pasó la lista al dueño para confirmar.
+- Tropas con `poder`, `grupo`, `orden` y `gris` (imagen gris de una unidad que el dueño no tiene).
+  Un aporte con imagen en color reemplaza la gris; la web revisa los colores antes de subirla. Un aporte con poder lo llena si falta.
+  Deshacer devuelve todo, y nunca borra una unidad de la enciclopedia.
+- Web: poder en la ficha y página "Unidades" (`#/unidades`). App: campo Poder; "Bajar de la web" trae el poder.
+- `generar_semilla.py` necesita las capturas para recortar imágenes nuevas. Diseño: `docs/2026-12-20-enciclopedia-design.md`; plan: `docs/plans/2026-12-20-enciclopedia.md`.
+  Pruebas SQL: también `test/migracion` (pega lo nuevo sobre la base anterior con un aporte).
+- En vivo desde el 2026-12-20 (el dueño pegó schema.sql y semilla.sql): 560 tropas, 558 de la enciclopedia, 271 mezclas.
+- Pendientes menores de la revisión:
+  - la app no cambia una imagen gris local por la de color cuando aparece en la web;
+  - Subir no avisa si salteó una imagen por verla gris;
+  - el cliente no limita el poder a 10.000.000;
+  - una tropa aportada que se unió con la enciclopedia conserva la escritura del usuario.
+- **Siguiente paso pedido por el dueño:** "Pegar captura" para cargar mezclas sin ir resultado por resultado.
+  En el juego, la pantalla "Posibles resultados" muestra las cartas sin nombre: hay que reconocerlas por imagen, como hacía `cartas.py`.
