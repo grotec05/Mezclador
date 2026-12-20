@@ -3,9 +3,9 @@
 Uso: python3 -I supabase/generar_semilla.py app/catalogo/catalogo-completo.mezclador \
         app/catalogo/enciclopedia.tsv .capturas/enciclopedia
 Escribe supabase/semilla.sql, web/img/<archivo> y web/datos/base.json.
-Las capturas de la enciclopedia (pNN.png) solo hacen falta para recortar las imágenes nuevas.
+Las capturas de la enciclopedia (pNN.png) hacen falta para recortar las cartas (unidades nuevas e imágenes sin el poder).
 """
-import base64, hashlib, json, os, re, sys, unicodedata
+import base64, hashlib, io, json, os, re, sys, unicodedata
 
 import numpy as np
 from PIL import Image
@@ -15,6 +15,11 @@ IMG_NAME = re.compile(r'^[a-z0-9-]+\.(png|jpe?g|webp|gif)$')
 ID = re.compile(r'^r[0-9a-f]{10}$')
 OCULTAS = {'golem invocado', 'esbirro de lythos'}  # están en el catálogo pero no en la enciclopedia
 TOTAL, EN_COLOR = 558, 89  # lo que dice el juego: "Unidades obtenidas 89 / 558"
+# Imágenes aportadas en la web real que tampoco muestran el poder (revisadas a ojo el 2026-12-20).
+SUBIDAS_SIN_CARTEL = {
+    'caballero elfo imperial': 'subidas/f1262696-3527-41b3-b066-441aec919326.png',
+    'draggy bahamut supremo': 'subidas/e93aab9b-370a-48c8-86de-af5f4d86c309.png',
+}
 
 
 def q(s):
@@ -74,6 +79,13 @@ def es_gris(img):
     return color.mean() <= 0.05
 
 
+def tiene_cartel(img):
+    """¿Muestra arriba al centro el cartel oscuro del poder? Las imágenes de la pantalla de resultados no lo tienen
+    (tienen estrellas abajo). Revisado a ojo: sin cartel dan hasta 0,30; con cartel, desde 0,34."""
+    a = np.asarray(img.convert('RGB').resize((87, 87)))[2:12, 28:59]
+    return (a.max(axis=2) < 90).mean() >= 0.32
+
+
 def leer_enciclopedia(ruta_tsv):
     filas = []
     for linea in open(ruta_tsv, encoding='utf-8'):
@@ -126,6 +138,12 @@ def main(ruta_cat, ruta_tsv, capturas):
         filas_t.append(f"({q(tid)}, {q(nombre)}, {sql(img)}, {sql(poder)}, {sql(grupo)}, {sql(orden)}, {'true' if gris else 'false'})")
 
     del_catalogo = set()
+    sin_cartel = []  # (nombre_norm, imagen de antes, carta, gris)
+
+    def carta(u):
+        archivo = 'e' + hashlib.sha1(norm(u['nombre']).encode('utf-8')).hexdigest()[:10] + '.png'
+        u['carta'].save(os.path.join(RAIZ, 'web', 'img', archivo), optimize=True)
+        return 'img/' + archivo
     for tid, t in tropas.items():
         assert ID.match(tid), tid
         img = t.get('img') or ''
@@ -135,8 +153,16 @@ def main(ruta_cat, ruta_tsv, capturas):
                 f.write(base64.b64decode(imgs[img]))
             img = 'img/' + img
         orden, u = enc_por_nombre.get(norm(t['nombre']), (None, None))
-        agregar(tid, t['nombre'], img, u and u['poder'], u and u['grupo'], orden, False)
+        gris = False
+        # Sin el cartel del poder: mejor la carta de la enciclopedia, aunque sea gris (lo pidió el dueño).
+        if img and u and u['poder'] is not None and not tiene_cartel(Image.open(io.BytesIO(base64.b64decode(imgs[t['img']])))):
+            antes, img, gris = img, carta(u), u['gris']
+            sin_cartel.append((norm(t['nombre']), antes, img, gris))
+        agregar(tid, t['nombre'], img, u and u['poder'], u and u['grupo'], orden, gris)
         del_catalogo.add(norm(t['nombre']))
+    for n, antes in SUBIDAS_SIN_CARTEL.items():
+        u = enc_por_nombre[n][1]
+        sin_cartel.append((n, antes, carta(u), u['gris']))
 
     nuevas = grises = 0
     for orden, u in enumerate(enc, 1):
@@ -167,10 +193,15 @@ def main(ruta_cat, ruta_tsv, capturas):
                 '\non conflict (nombre_norm) do update set poder = coalesce(excluded.poder, tropas.poder),'
                 ' grupo = excluded.grupo, orden = excluded.orden, img = coalesce(tropas.img, excluded.img),'
                 ' gris = case when tropas.img is null then excluded.gris else tropas.gris end;\n')
+        f.write('-- Imágenes sin el cartel del poder: pasan a la carta de la enciclopedia, solo si la tropa todavía tiene esa imagen.\n'
+                'update public.tropas t set img = v.img, gris = v.gris from (values\n'
+                + ',\n'.join(f"({q(n)}, {q(a)}, {q(c)}, {'true' if g else 'false'})" for n, a, c, g in sin_cartel)
+                + '\n) v(nombre_norm, antes, img, gris) where t.nombre_norm = v.nombre_norm and t.img = v.antes;\n')
         f.write('insert into public.mezclas(clave, a, b, res) values\n' + ',\n'.join(filas_m) + '\non conflict (clave) do nothing;\n')
     with open(os.path.join(RAIZ, 'web', 'datos', 'base.json'), 'w', encoding='utf-8') as f:
         json.dump(base, f, ensure_ascii=False, separators=(',', ':'))
-    print(f'{len(filas_t)} tropas ({nuevas} nuevas, {grises} grises), {len(filas_m)} mezclas')
+    print(f'{len(filas_t)} tropas ({nuevas} nuevas, {grises} grises), {len(filas_m)} mezclas;'
+          f' {len(sin_cartel)} imágenes sin cartel pasan a la carta ({sum(g for *_, g in sin_cartel)} grises)')
 
 
 if __name__ == '__main__':

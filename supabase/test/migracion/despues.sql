@@ -6,6 +6,8 @@ do $$ begin
     'Mishy aportada se une con la de la enciclopedia y conserva su imagen';
   assert (select poder from tropas where nombre = 'Lancero') = 32, 'Lancero';
   assert (select estado from aportes where id = 1) = 'publicado', 'el aporte viejo quedó como publicado';
+  assert (select img ~ '^img/e[0-9a-f]{10}\.png$' and gris from tropas where nombre = 'Poseidón'), 'la semilla cambió la imagen sin poder de Poseidón';
+  assert (select count(*) from tropas where gris) = 468, 'grises después de pegar la semilla (Mishy ya tiene imagen aportada)';
 end $$;
 -- El admin deshace el aporte viejo: se va la mezcla, pero Mishy es de la enciclopedia y se queda.
 insert into admins(uid) values ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa');
