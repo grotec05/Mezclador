@@ -273,3 +273,12 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   `potion` 4; los invocados `potion` 1 y raza 'a'. Sin comprobar si tiene que ver.
 - Mezclas con estrellas distintas: en las mezclas viejas no se ve una regla clara (hasta dos de 4 estrellas dan 5).
 - Ataque × vida ÷ 10 = poder (comprobado con la configuración de Social Empires, github.com/AcidCaos/socialemperors).
+- Pruebas 9 a 18 (2026-12-21, `supabase/capturas-2026-12-21c.sql`, 10 mezclas, sin pegar todavía): ver la nota de abajo.
+- Estrellas: el dueño completó `estrellas-tropas.xlsx` (fuera de git; 220 tropas con estrellas, todas las que aparecen en
+  mezclas salvo Espadachín de élite). Hay 1★ y 2★ (Espadachín real, Caballero real, Arquero poderoso, Esqueleto…).
+- Regla de estrellas probada contra 246 mezclas sin dos 5★: las principales son de 4★ si en la franja de poder
+  (más que la más fuerte, hasta 0,775 × suma) entran 2 o más tropas de 4★ que salen en alguna mezcla; si entra 1 o
+  ninguna, son de 5★. Dos 5★ dan siempre 5★ (35 de 35). Acierta 226 de 246. Fallan: 17 mezclas de poco poder (con
+  Arquero infernal o Guerrero atlante), donde los resultados llegan a 0,8-0,88 × suma (el tope no es fijo a poco poder),
+  y 3 con suma 3660-3720 (Ent + Thor, Aquiles + Ent, Jinete de dragón II + Momia) que dan 5★ aunque entran Minotauro
+  y Cerbero; con Necroguerrero alado (2475) + Guerrero infernal o Neptuno sí dan 4★.
