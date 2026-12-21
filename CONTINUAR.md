@@ -282,3 +282,9 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   Arquero infernal o Guerrero atlante), donde los resultados llegan a 0,8-0,88 × suma (el tope no es fijo a poco poder),
   y 3 con suma 3660-3720 (Ent + Thor, Aquiles + Ent, Jinete de dragón II + Momia) que dan 5★ aunque entran Minotauro
   y Cerbero; con Necroguerrero alado (2475) + Guerrero infernal o Neptuno sí dan 4★.
+- Pruebas 19 a 21: Espadachín de Hermes + Guerrero infernal (2078) da exactamente lo mismo que Tigre élfico +
+  Espadachín guardián (2100), con los mismos %; Mago rojo + Guerrero infernal (2078) suma Medusa, Mascota del gladiador
+  sacerdote y la "familia de magos". Hermes + Momia (2188) no trae Gladiador espadachín, Orco triturador ni Mago solar,
+  que salen solo si una de las mezcladas es Mago, Mago rojo o Alto elfo (15 de 15 y 0 de 31). El salto de techo
+  0,90 / 0,775 entre suma 2080 y 2100 queda en duda: puede ser parte de esas familias. Cada tropa tiene un peso fijo
+  (sus % mantienen la proporción entre mezclas).
