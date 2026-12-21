@@ -1,8 +1,8 @@
 -- Cualquiera (anon) lee tropas y mezclas, pero no puede escribir ni ver lo interno.
 set role anon;
 do $$ begin
-  assert (select count(*) from tropas) = 562, 'anon debería ver 562 tropas (560 + 2 nuevas del Excel)';
-  assert (select count(*) from tropas where poder is not null) = 560, 'tropas con poder (todas menos Mosca y Mishy)';
+  assert (select count(*) from tropas) = 561, 'anon debería ver 561 tropas (560 + Espíritu ent del Excel)';
+  assert (select count(*) from tropas where poder is not null) = 559, 'tropas con poder (todas menos Mosca y Mishy)';
   assert (select count(*) from tropas where grupo is not null and orden is not null) = 558, 'tropas de la enciclopedia';
   assert (select count(*) from tropas where gris) = 133, 'tropas con imagen gris (469 menos 336 con foto en color del Excel)';
   -- Las cartas grises que están en el Excel pasan a su foto en color con el cartel del poder.
@@ -11,7 +11,7 @@ do $$ begin
   assert (select img from tropas where nombre = 'Mago de tierra') = 'img/7f7d8d32f59429d6.png', 'Mago de tierra ya tenía el poder';
   assert (select img from tropas where nombre = 'Mosca') = 'img/5bbd35b2a4431c8c.png', 'Mosca no tiene poder: queda igual';
   assert (select count(*) from tropas where img like 'img/e%' and length(img) = 19) = 366 + 120 - 336, 'cartas de la enciclopedia que quedan';
-  assert (select count(*) from tropas where img like 'img/x%') = 340, 'fotos del Excel (336 grises + 2 sin cartel + 2 nuevas)';
+  assert (select count(*) from tropas where img like 'img/x%') = 339, 'fotos del Excel (336 grises + 2 sin cartel + Espíritu ent)';
   assert (select poder from tropas where nombre = 'Lancero') = 32, 'poder de Lancero';
   assert (select grupo || ' ' || orden from tropas where nombre = 'Lancero') = 'Espadas 1', 'grupo y orden de Lancero';
   assert (select poder from tropas where nombre = 'Escorpión (mitológico)') = 1980, 'Escorpión mitológico';

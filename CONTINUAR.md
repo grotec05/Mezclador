@@ -183,10 +183,10 @@ un dato inválido rechaza el archivo entero.
 
 ## Excel de unidades del dueño (2026-12-21)
 - En vivo desde 2026-12-21: el dueño pegó excel.sql y quedó comprobado (563 tropas, 561 con poder, 133 grises, 341 fotos del Excel).
-- "Arañita espinosa" (315) era una fila repetida (misma foto que Araña espinosa, lo confirmó el dueño): va en `REPETIDAS`
-  de generar_excel.py y excel.sql la borra si ninguna mezcla la usa. Después de pegarlo quedan 562 tropas, 560 con poder,
-  340 fotos del Excel. Su foto `web/img/x1e2dd24dbe.png` se puede borrar una vez pegado.
-- Mismo caso a confirmar con el dueño: "Esbirro infernal" (300) tiene la misma foto que Demonio infernal.
+- "Arañita espinosa" (315) y "Esbirro infernal" (300) eran filas repetidas (misma foto que Araña espinosa y Demonio
+  infernal; lo confirmó el dueño): van en `REPETIDAS` de generar_excel.py y excel.sql las borra si ninguna mezcla las usa.
+  Después de pegarlo quedan 561 tropas, 559 con poder, 339 fotos del Excel. Sus fotos `web/img/x1e2dd24dbe.png` y
+  `web/img/xed1a204276.png` se pueden borrar una vez pegado.
 - El dueño pasó un Excel con 418 unidades: nombre, poder y una foto en color (sin cartel). Está en `.capturas/unidades.xlsx`
   (no se sube); lo que se usa queda en `app/catalogo/excel.tsv`.
 - `python3 -I supabase/generar_excel.py .capturas/unidades.xlsx` (después de generar_semilla.py) escribe `web/img/x*.png`,

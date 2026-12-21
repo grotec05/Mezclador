@@ -27,10 +27,10 @@ OTRO_NOMBRE = {
     'Escorpión': 'Escorpión (mitológico)',                               # la fila de 1980; el Escorpión de asedio es otro
 }
 # Unidades nuevas: usan el dibujo de su versión grande, que es la foto de su fila.
-NUEVAS = ['Esbirro infernal', 'Espíritu ent']
+NUEVAS = ['Espíritu ent']
 # Filas repetidas en el Excel: no se usan, y si ya se cargaron se borran de la web (si ninguna mezcla las usa).
-# Arañita espinosa: misma foto que Araña espinosa; el dueño confirmó que está repetida.
-REPETIDAS = ['Arañita espinosa']
+# Misma foto que otra unidad (Araña espinosa, Demonio infernal); el dueño confirmó que están repetidas.
+REPETIDAS = ['Arañita espinosa', 'Esbirro infernal']
 # Tropas de la wiki sin carta de la enciclopedia: su foto es la de su fila del Excel.
 POR_FILA = ['Esbirro de Lythos', 'Gólem invocado'] + NUEVAS
 

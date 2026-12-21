@@ -1,7 +1,8 @@
 -- Después de pegar el esquema y la semilla nuevos sobre la base vieja con aportes.
 do $$ begin
-  assert (select count(*) from tropas) = 562, 'tropas: ' || (select count(*) from tropas);
+  assert (select count(*) from tropas) = 561, 'tropas: ' || (select count(*) from tropas);
   assert not exists (select 1 from tropas where nombre = 'Arañita espinosa'), 'la Arañita espinosa repetida se borra';
+  assert not exists (select 1 from tropas where nombre = 'Esbirro infernal'), 'el Esbirro infernal repetido se borra';
   assert (select count(*) from tropas where orden is not null) = 558, 'unidades de la enciclopedia';
   assert (select id like 'w%' and img = 'subidas/mi-1.png' and orden is not null from tropas where nombre_norm = 'mishy'),
     'Mishy aportada se une con la de la enciclopedia y conserva su imagen';
