@@ -242,6 +242,11 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   0,43 % con pastilla roja (Jinete de dragón III, Bárbaro, Víbora gigante, Esbirro del dios del mal oscuro, Campeón
   espartano, Gólem invocado, Yeti invocado). Los Draggies de 5★ en la franja no aparecen como raros. Las pastillas
   rojas tampoco se leen todavía en Pegar captura.
+- Sexta predicción: Parca (5★, 2275) + Guerrero infernal (4★, 1140), suma 3415 (`prediccion-6.json`). Se predijo 5★
+  (una sola 4★ posible en la franja, Minotauro): bien. Pero salieron solo Campeón espartano y Jinete de dragón II,
+  50 % cada una (sin escalones); ni invocados ni Draggies. Parece haber "familias" de 5★ que se prenden o apagan según
+  el par (héroes: Campeón, Jinetes de dragón, Bárbaro, Parca; Draggies; invocados; Víbora gigante y Esbirro del dios del
+  mal oscuro). Falta descubrir qué las decide.
 - Pista: en la configuración de Social Empires los Draggies tienen `potion` 2 y Campeón espartano / Jinetes de dragón
   `potion` 4; los invocados `potion` 1 y raza 'a'. Sin comprobar si tiene que ver.
 - Mezclas con estrellas distintas: en las mezclas viejas no se ve una regla clara (hasta dos de 4 estrellas dan 5).
