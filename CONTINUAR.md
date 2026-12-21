@@ -157,7 +157,7 @@ un dato inválido rechaza el archivo entero.
 - Pendiente si el dueño lo pide: la app de escritorio sigue con las imágenes viejas ("Bajar de la web" solo completa las que faltan).
   Las imágenes viejas siguen en `web/img/` sin usarse; se pueden borrar.
 
-## Pegar captura (2026-12-21, rama `pegar-captura`)
+## Pegar captura (2026-12-21, en vivo)
 - En "Subir mezclas" se escriben las dos tropas y se pega (Ctrl+V) o se elige la captura de "Posibles resultados".
   La página encuentra las cartas, reconoce la tropa y lee el %. Todo se puede corregir. Pide que la suma dé 100 (±0,1).
 - `web/captura.js` reconoce; `web/pegar.js` es la pantalla; `W.deCaptura` (logic.js) arma el aporte.
@@ -168,4 +168,4 @@ un dato inválido rechaza el archivo entero.
   Con más capturas del dueño: copiarlas a `.capturas/resultados/`, anotarlas en `capturas.json` y volver a correr el script.
 - Dato nuevo `o` en cada resultado: la otra tropa posible (Jefe Dragón mortal y Dragón negro tienen la misma carta).
   Sin la clave `o` se mantiene la publicada; `"o": null` la borra. La app de escritorio no la ve todavía.
-- Hay que pegar `schema.sql` antes de unir la web a `main` (cambiaron `_canon` y `_aplicar`).
+- En vivo desde el 2026-12-21: el dueño pegó `schema.sql` (cambiaron `_canon` y `_aplicar`) y la web se publicó. En la web real reconoce bien las 9 cartas de la captura de prueba.
