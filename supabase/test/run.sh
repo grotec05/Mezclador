@@ -26,6 +26,7 @@ run test/migracion/semilla-anterior.sql
 run test/migracion/aporte-anterior.sql
 run schema.sql
 run semilla.sql
+run test/migracion/aranita.sql
 run excel.sql
 run semilla.sql
 run excel.sql

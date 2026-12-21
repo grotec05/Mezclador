@@ -27,7 +27,10 @@ OTRO_NOMBRE = {
     'Escorpión': 'Escorpión (mitológico)',                               # la fila de 1980; el Escorpión de asedio es otro
 }
 # Unidades nuevas: usan el dibujo de su versión grande, que es la foto de su fila.
-NUEVAS = ['Esbirro infernal', 'Arañita espinosa', 'Espíritu ent']
+NUEVAS = ['Esbirro infernal', 'Espíritu ent']
+# Filas repetidas en el Excel: no se usan, y si ya se cargaron se borran de la web (si ninguna mezcla las usa).
+# Arañita espinosa: misma foto que Araña espinosa; el dueño confirmó que está repetida.
+REPETIDAS = ['Arañita espinosa']
 # Tropas de la wiki sin carta de la enciclopedia: su foto es la de su fila del Excel.
 POR_FILA = ['Esbirro de Lythos', 'Gólem invocado'] + NUEVAS
 
@@ -86,7 +89,7 @@ def main(xlsx):
     filas = {}   # fila (1 = primera) → (nombre, poder)
     for r in range(2, hoja.max_row + 1):
         n, p = hoja.cell(r, 2).value, hoja.cell(r, 3).value
-        if n and isinstance(p, int):
+        if n and isinstance(p, int) and str(n).strip() not in REPETIDAS:
             filas[r] = (str(n).strip(), p)
     fotos = [(im.anchor._from.row + 1, Image.open(io.BytesIO(im._data())).convert('RGB')) for im in hoja._images]
 
@@ -180,7 +183,14 @@ def main(xlsx):
             '-- Cartas grises (y fotos sin cartel) → foto en color del Excel con el cartel del poder.',
             'update public.tropas t set img = v.img, gris = false from (values']
     sql.append(',\n'.join(f'({q(n)}, {q(a)}, {q(b)})' for n, a, b in cambios_img))
-    sql += [') v(nombre, antes, img) where t.nombre_norm = public.norm(v.nombre) and t.img = v.antes;', '']
+    sql += [') v(nombre, antes, img) where t.nombre_norm = public.norm(v.nombre) and t.img = v.antes;', '',
+            '-- Filas repetidas del Excel que se habían cargado como unidades nuevas: se borran si nada las usa.',
+            'delete from public.tropas t where t.id in (' + ', '.join(q('r' + h10(n)) for n in REPETIDAS) + ')',
+            "  and not exists (select 1 from public.mezclas m where t.id in (m.a, m.b)",
+            "    or m.res @> jsonb_build_array(jsonb_build_object('t', t.id))",
+            "    or m.res @> jsonb_build_array(jsonb_build_object('o', t.id)))",
+            "  and not exists (select 1 from public.pendientes p where t.id in (p.a, p.b) or p.res::text like '%' || t.id || '%');",
+            '']
     (RAIZ / 'supabase' / 'excel.sql').write_text('\n'.join(sql), encoding='utf-8')
 
     # La demo (base.json) queda igual que la web después de pegar excel.sql.

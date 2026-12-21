@@ -92,7 +92,7 @@ async function main() {
   let p = await abrir('#/');
   ok(await p.isVisible('#aviso-demo'), 'muestra el aviso de modo demo');
   ok(!(await p.isVisible('#entrar')), 'en modo demo no muestra "Entrar con Discord"');
-  ok((await p.locator('#vista .card').count()) === 563, 'muestra las 563 tropas');
+  ok((await p.locator('#vista .card').count()) === 562, 'muestra las 562 tropas');
   await p.fill('#q', 'medusa');
   ok((await p.locator('#vista .card').count()) === 1, 'buscar "medusa" deja una sola tropa');
   await captura(p, 'inicio');
@@ -115,7 +115,7 @@ async function main() {
   ok((await p.locator('.grupo h3').first().textContent()).trim() === 'Espadas', 'el primer grupo es Espadas');
   ok((await p.locator('.grupo .card').first().textContent()).includes('Lancero'), 'la primera unidad es Lancero');
   ok((await p.locator('.grupo .card .pw').first().textContent()).trim() === '⚔ 32', 'Lancero muestra ⚔ 32');
-  ok((await p.locator('.grupo .card').count()) === 563, 'Unidades muestra las 563');
+  ok((await p.locator('.grupo .card').count()) === 562, 'Unidades muestra las 562');
   ok((await p.locator('.grupo h3').last().textContent()).trim() === 'Otras', 'las ocultas van en "Otras"');
   ok(await sinScrollLateral(await p.setViewportSize({ width: 390, height: 900 }).then(() => p)), 'Unidades sin scroll lateral a 390 px');
   await captura(p, 'unidades');

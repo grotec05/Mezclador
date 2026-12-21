@@ -4,7 +4,6 @@
 -- Unidades nuevas (no están en la enciclopedia del juego).
 insert into public.tropas(id, nombre, img, poder, gris) values
 ('red1a204276', 'Esbirro infernal', 'img/xed1a204276.png', 300, false),
-('r1e2dd24dbe', 'Arañita espinosa', 'img/x1e2dd24dbe.png', 315, false),
 ('r56b24a7cb2', 'Espíritu ent', 'img/x56b24a7cb2.png', 400, false)
 on conflict (nombre_norm) do nothing;
 
@@ -355,3 +354,10 @@ update public.tropas t set img = v.img, gris = false from (values
 ('Ángel megasanador', 'img/e6c9b66c9e5.png', 'img/x6c9b66c9e5.png'),
 ('Ícaro', 'img/e44bbb7be10.png', 'img/x44bbb7be10.png')
 ) v(nombre, antes, img) where t.nombre_norm = public.norm(v.nombre) and t.img = v.antes;
+
+-- Filas repetidas del Excel que se habían cargado como unidades nuevas: se borran si nada las usa.
+delete from public.tropas t where t.id in ('r1e2dd24dbe')
+  and not exists (select 1 from public.mezclas m where t.id in (m.a, m.b)
+    or m.res @> jsonb_build_array(jsonb_build_object('t', t.id))
+    or m.res @> jsonb_build_array(jsonb_build_object('o', t.id)))
+  and not exists (select 1 from public.pendientes p where t.id in (p.a, p.b) or p.res::text like '%' || t.id || '%');
