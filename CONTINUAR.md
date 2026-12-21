@@ -294,3 +294,8 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   Alto elfo + Espadachín de Hermes (1763) = 18 principales de 4★ y 10 raras de 5★ (Mago rojo + Alto elfo, dos 5★,
   da solo 4 magos de 5★): las estrellas de las mezcladas sí importan (dos 5★ = 5★). Aquiles 1550 = 0,879 × suma:
   confirma el techo ~0,90 a poco poder.
+- Ent + Caballero elfo imperial (6840) = Zombi aterrador y Topo monstruo 50/50 (5★); Necroguerrero alado + Caballero
+  elfo imperial (7155) = Sacerdote elfo 53,68 y T-Rex 43,32 (4★), raras 1: T-Rex de fuego, Zombi aterrador, Topo
+  monstruo. Cumplen franja (techo 0,77) y regla de estrellas. Ent + Espadachín guardián y Necro + Ent salieron
+  idénticas a la web. La pantalla del mezclador muestra una silueta de una tropa posible (Parca; un bulto; un
+  dinosaurio; ninguna con Necro + Ent) y dice "Puede salir 1 de N tropas". Falta ver si la silueta es el resultado.
