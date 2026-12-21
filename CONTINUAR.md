@@ -237,6 +237,11 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   estrellas: con un 4★ en la mezcla entran 5★ que con dos 5★ no salen (invocados, Víbora gigante, Esbirro del dios del
   mal oscuro, Yeti negro; todas 5★ en sus imágenes). Sin cerrar: según datos viejos, con Necroguerrero alado y
   compañeras de 1250 o más (Neptuno, Thor, Aquiles) salen solo 4★, y con compañeras de 1120 o menos salen 5★.
+- Quinta predicción acertada: Thor (5★, 1500) + Necroguerrero alado (4★, 2475) da igual que el dato viejo:
+  Minotauro 27,41, Cerbero 24,59, Ballestero élfico 22,93, Supremo celestial 22,07 (4★, pastilla verde) y 7 de 5★ a
+  0,43 % con pastilla roja (Jinete de dragón III, Bárbaro, Víbora gigante, Esbirro del dios del mal oscuro, Campeón
+  espartano, Gólem invocado, Yeti invocado). Los Draggies de 5★ en la franja no aparecen como raros. Las pastillas
+  rojas tampoco se leen todavía en Pegar captura.
 - Pista: en la configuración de Social Empires los Draggies tienen `potion` 2 y Campeón espartano / Jinetes de dragón
   `potion` 4; los invocados `potion` 1 y raza 'a'. Sin comprobar si tiene que ver.
 - Mezclas con estrellas distintas: en las mezclas viejas no se ve una regla clara (hasta dos de 4 estrellas dan 5).
