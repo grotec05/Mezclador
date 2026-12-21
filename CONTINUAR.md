@@ -212,4 +212,7 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
 - Falta: qué estrellas salen si se mezclan tropas de distintas estrellas. En las mezclas viejas la franja de poder encaja
   en ~la mitad (pueden tener errores o faltar las estrellas para filtrar).
 - Las pastillas naranjas de % (p. ej. 8,82 %) no se leen todavía en Pegar captura.
+- Estrellas dichas por el dueño (2026-12-21): Balrog, Kong nevado, Mago potenciador de ataque, Draggy épico del trueno y
+  Draggy Bahamut supremo = 5; Hades, Esfinge, Vulcano, Titán Pyros y Paladín plateado = 4. Pedido del dueño: si una
+  imagen del juego muestra otras estrellas para alguna de estas, corregir el dato y avisarle (la imagen manda).
 - Ataque × vida ÷ 10 = poder (comprobado con la configuración de Social Empires, github.com/AcidCaos/socialemperors).
