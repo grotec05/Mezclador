@@ -123,6 +123,44 @@ begin
   r := aportar('{"tropas":[{"nombre":"Con Poder","poder":7}],"mezclas":[]}');
   assert (select poder from tropas where nombre = 'Con Poder') = 7, 'tropa nueva con poder';
 end $$;
+-- Un resultado con dos tropas posibles (misma carta): se guarda la otra en "o".
+select pg_temp.como('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'Admin');
+do $$
+declare r jsonb; res jsonb; jefe text; negro text;
+begin
+  r := aportar('{"tropas":[],"mezclas":[{"a":"Lancero","b":"Arquero","res":[
+                 {"t":"Lancero","p":89.74},{"t":"Jefe Dragón mortal","p":10.26,"o":"Dragón negro"}]}]}');
+  assert (r->>'nuevas')::int = 1, 'mezcla con o: ' || r::text;
+  select id into jefe from tropas where nombre = 'Jefe Dragón mortal';
+  select id into negro from tropas where nombre = 'Dragón negro';
+  select m.res into res from mezclas m join tropas a on a.id = m.a join tropas b on b.id = m.b
+    where (a.nombre, b.nombre) in (('Lancero', 'Arquero'), ('Arquero', 'Lancero'));
+  assert res -> 1 = jsonb_build_object('t', jefe, 'p', 10.26, 'o', negro), 'res con o: ' || res::text;
+  assert not (res -> 0 ? 'o'), 'o donde no había';
+  -- Lo mismo otra vez es igual; sin la "o" es distinto.
+  r := aportar('{"tropas":[],"mezclas":[{"a":"Arquero","b":"Lancero","res":[
+                 {"t":"Jefe Dragón mortal","p":10.26,"o":"dragon negro"},{"t":"Lancero","p":89.74}]}]}');
+  assert (r->>'iguales')::int = 1, 'repetida con o: ' || r::text;
+  -- Sin decir nada de "o" (como manda la app): se mantiene la que está, aunque cambie el %.
+  r := aportar('{"tropas":[],"mezclas":[{"a":"Arquero","b":"Lancero","res":[
+                 {"t":"Jefe Dragón mortal","p":10.26},{"t":"Lancero","p":89.74}]}]}');
+  assert (r->>'iguales')::int = 1, 'sin o, igual: ' || r::text;
+  r := aportar('{"tropas":[],"mezclas":[{"a":"Arquero","b":"Lancero","res":[
+                 {"t":"Jefe Dragón mortal","p":10.25},{"t":"Lancero","p":89.75}]}]}');
+  assert (r->>'reemplazadas')::int = 1, 'sin o, otro %: ' || r::text;
+  select m.res into res from mezclas m where m.res @> jsonb_build_array(jsonb_build_object('t', jefe));
+  assert res -> 1 = jsonb_build_object('t', jefe, 'p', 10.25, 'o', negro), 'se perdió la o: ' || res::text;
+  -- "o": null la borra.
+  r := aportar('{"tropas":[],"mezclas":[{"a":"Arquero","b":"Lancero","res":[
+                 {"t":"Jefe Dragón mortal","p":10.25,"o":null},{"t":"Lancero","p":89.75}]}]}');
+  assert (r->>'reemplazadas')::int = 1, 'o null: ' || r::text;
+  select m.res into res from mezclas m where m.res @> jsonb_build_array(jsonb_build_object('t', jefe));
+  assert not (res -> 1 ? 'o'), 'o null no la borró: ' || res::text;
+end $$;
+select pg_temp.falla($$select aportar('{"tropas":[],"mezclas":[{"a":"Lancero","b":"Arquero","res":[{"t":"Lancero","p":100,"o":"lancero"}]}]}')$$,
+  'En la mezcla Lancero + Arquero, "Lancero" no puede ser "o" de sí misma');
+select pg_temp.falla($$select aportar('{"tropas":[],"mezclas":[{"a":"Lancero","b":"Arquero","res":[{"t":"Lancero","p":100,"o":5}]}]}')$$,
+  'Hay un resultado con una segunda tropa que no es un nombre');
 select pg_temp.como('11111111-1111-1111-1111-111111111111', 'Ana');
 select pg_temp.falla($$select aportar('{"tropas":[{"nombre":"P1","poder":-1}],"mezclas":[]}')$$, 'El poder de "P1" no es válido');
 select pg_temp.falla($$select aportar('{"tropas":[{"nombre":"P2","poder":10000001}],"mezclas":[]}')$$, 'El poder de "P2" no es válido');

@@ -25,7 +25,10 @@
   const indice = (datos) => {
     const sale = {}, mezclaCon = {};
     for (const [clave, m] of Object.entries(datos.mezclas)) {
-      for (const r of m.res) (sale[r.t] ||= []).push({ a: m.a, b: m.b, p: r.p });
+      for (const r of m.res) {
+        (sale[r.t] ||= []).push({ a: m.a, b: m.b, p: r.p, ...(r.o && { o: r.o }) });
+        if (r.o) (sale[r.o] ||= []).push({ a: m.a, b: m.b, p: r.p, o: r.t });
+      }
       (mezclaCon[m.a] ||= []).push({ con: m.b, clave });
       if (m.a !== m.b) (mezclaCon[m.b] ||= []).push({ con: m.a, clave });
     }
@@ -94,6 +97,8 @@
   };
 
   // Misma regla que aportar() en el servidor, para mostrar el resumen antes de confirmar.
+  const oPublicada = (web, clave, t) => web.mezclas[clave]?.res.find((r) => r.t === t)?.o || null;
+
   const resumen = (web, aporte) => {
     const ids = new Map(Object.entries(web.tropas).map(([id, t]) => [norm(t.nombre), id]));
     const nuevas = new Set();
@@ -104,17 +109,23 @@
       return 'nuevo:' + n;
     };
     aporte.tropas.forEach((t) => id(t.nombre));
+    // Lo que se compara de cada resultado: el % y la otra tropa posible ("o"), si hay.
+    // Sin "o" (la app no la conoce) se mantiene la que ya está publicada; "o": null la borra. Igual que _aplicar().
+    const valor = (t, p, o) => r2(p) + (o && o !== t ? '|' + o : '');
     const vistas = new Map();
     for (const m of aporte.mezclas) {
-      const res = new Map();
-      for (const r of m.res) res.set(id(r.t), r2(r.p));
-      vistas.set(pairKey(id(m.a), id(m.b)), res);
+      const res = new Map(), clave = pairKey(id(m.a), id(m.b));
+      for (const r of m.res) {
+        const t = id(r.t), o = 'o' in r ? (r.o ? id(r.o) : null) : oPublicada(web, clave, t);
+        res.set(t, valor(t, r.p, o));
+      }
+      vistas.set(clave, res);
     }
     const out = { tropasNuevas: nuevas.size, nuevas: 0, iguales: 0, distintas: 0 };
     for (const [clave, res] of vistas) {
       const actual = clave.includes('nuevo:') ? null : web.mezclas[clave];
       if (!actual) { out.nuevas++; continue; }
-      const a = new Map(actual.res.map((r) => [r.t, r2(r.p)]));
+      const a = new Map(actual.res.map((r) => [r.t, valor(r.t, r.p, r.o)]));
       const igual = a.size === res.size && [...res].every(([t, p]) => a.get(t) === p);
       out[igual ? 'iguales' : 'distintas']++;
     }
@@ -135,7 +146,12 @@
     (datos.mezclas || []).forEach((m, i) => {
       const a = quien(m.a), b = quien(m.b);
       const res = new Map();
-      for (const r of m.res || []) { const t = quien(r.t); res.set(clave(t), { ...t, p: r2(Number(r.p)) }); }
+      for (const r of m.res || []) {
+        const t = quien(r.t);
+        const ya = 'o' in r ? null : a.id && b.id && t.id && oPublicada(web, pairKey(a.id, b.id), t.id);
+        const o = typeof r.o === 'string' ? quien(r.o) : ya ? { nombre: web.tropas[ya]?.nombre || ya, id: ya } : null;
+        res.set(clave(t), { ...t, p: r2(Number(r.p)), ...(o && clave(o) !== clave(t) && { o }) });
+      }
       const k = pairKey(clave(a), clave(b));
       vistas.delete(k);
       vistas.set(k, { i, a, b, res: [...res.values()] });
@@ -145,8 +161,8 @@
       const actual = v.a.id && v.b.id ? web.mezclas[k] : null;
       const res = v.res.sort((x, y) => y.p - x.p || x.nombre.localeCompare(y.nombre, 'es'));
       if (actual) {
-        const ya = new Map(actual.res.map((r) => [r.t, r2(r.p)]));
-        if (ya.size === res.length && res.every((r) => ya.get(r.id) === r.p)) { out.iguales++; continue; }
+        const ya = new Map(actual.res.map((r) => [r.t, r2(r.p) + '|' + (r.o || '')]));
+        if (ya.size === res.length && res.every((r) => ya.get(r.id) === r.p + '|' + (r.o ? r.o.id || 'nuevo' : ''))) { out.iguales++; continue; }
       }
       out.mezclas.push({ i: v.i, estado: actual ? 'distinta' : 'nueva', a: v.a.nombre, b: v.b.nombre, res, actual: actual ? actual.res : null });
     }
@@ -165,6 +181,34 @@
     return out;
   };
 
+  // De las filas que el usuario revisó en "Pegar captura" ({t, o?, p, quitar?}) a un aporte. Los % pueden sumar 100 con
+  // una diferencia chica, porque el juego los redondea. Devuelve {error} o {aporte, suma, nuevas}.
+  const deCaptura = (web, { a, b, filas }) => {
+    const ids = new Map(Object.entries(web.tropas).map(([id, t]) => [norm(t.nombre), id]));
+    const deLaWeb = (x) => web.tropas[ids.get(norm(x))]?.nombre;
+    const A = deLaWeb(a || ''), B = deLaWeb(b || '');
+    if (!A || !B) return { error: 'Elige de la lista las dos tropas que mezclaste.' };
+    const usar = filas.filter((f) => !f.quitar);
+    if (!usar.length) return { error: 'No hay ninguna carta.' };
+    const res = [], vistas = new Map(), nuevas = [];
+    for (const [i, f] of usar.entries()) {
+      const t = String(f.t ?? '').trim(), o = String(f.o ?? '').trim();
+      if (!t) return { error: `Falta la tropa de la carta ${i + 1}.` };
+      const nombre = deLaWeb(t) || t;
+      if (typeof f.p !== 'number' || !(f.p > 0 && f.p <= 100)) return { error: `Falta el % de la carta ${i + 1} (${nombre}).` };
+      if (vistas.has(norm(t))) return { error: `${nombre} está dos veces (cartas ${vistas.get(norm(t)) + 1} y ${i + 1}). Si pegaste dos páginas, fíjate que no se repita ninguna carta.` };
+      vistas.set(norm(t), i);
+      if (!deLaWeb(t) && !nuevas.includes(t)) nuevas.push(t);
+      const otra = o && norm(o) !== norm(t) ? deLaWeb(o) || o : null;
+      if (otra && !deLaWeb(o) && !nuevas.includes(o)) nuevas.push(o);
+      res.push({ t: nombre, p: r2(f.p), o: otra });
+    }
+    const suma = r2(res.reduce((s, r) => s + r.p, 0));
+    if (suma < 99.9) return { error: `Faltan ${fmtPct(r2(100 - suma))} para llegar a 100 %. Si hay otra página de resultados, pégala también, o revisa los números marcados.` };
+    if (suma > 100.1) return { error: `Los % suman ${fmtPct(suma)}, más de 100 %. Revisa los números marcados.` };
+    return { suma, nuevas, aporte: { tropas: [], mezclas: [{ a: A, b: B, res }] } };
+  };
+
   const ARCHIVO = /^(img|subidas)\/([a-z0-9-]+\.(png|jpe?g|webp|gif))$/;
   const imgSrc = (img, storageBase) => {
     const m = ARCHIVO.exec(img || '');
@@ -173,7 +217,7 @@
     return storageBase ? storageBase + m[2] : null;
   };
 
-  const W = { norm, pairKey, fmtPct, fmtPoder, ruta, indice, unidades, buscar, esGris, leerBundle, aAporte, resumen, revisar, imgSrc };
+  const W = { norm, pairKey, fmtPct, fmtPoder, ruta, indice, unidades, buscar, esGris, leerBundle, aAporte, resumen, revisar, deCaptura, imgSrc };
   if (typeof module !== 'undefined') module.exports = W;
   else root.W = W;
 })(this);

@@ -34,6 +34,9 @@ Va en la web (lo puede usar cualquiera), en la página Subir mezclas.
 - La wiki lo muestra como "Jefe Dragón mortal o Dragón negro". En la ficha de cada una de las dos aparece en "Sale de" con "(o la otra)".
 - El servidor lo valida y lo guarda: `o` es una tropa, distinta de `t`.
 - La app de escritorio por ahora no lo ve: muestra solo `t`.
+- Por eso, un resultado que llega sin la clave `o` (la app, o versiones viejas de la app en otras computadoras) mantiene la `o` que
+  ya está publicada para esa tropa en esa mezcla. Para sacarla hay que mandar `"o": null`. "Pegar captura" siempre manda `o`
+  (el nombre o `null`), porque el usuario revisó carta por carta. La misma regla está en `_aplicar()` y en `W.resumen`/`W.revisar`.
 
 ## Fuera de esto
 - Leer A y B de la captura del mezclador.

@@ -10,6 +10,24 @@ vista.addEventListener('click', (e) => {
 });
 const sinConexion = () => { vista.innerHTML = '<div class="sum"><h2>Todavía no se puede</h2><p>La web todavía no está conectada a la base de datos.</p></div>'; };
 
+// Lo que contestó el servidor al subir (archivo o captura).
+async function hecho(donde, res) {
+  if (res.nada) {
+    donde.innerHTML = '<div class="caja" id="hecho"><h3>Ya está todo en la wiki</h3><p>No había nada nuevo para subir. ¡Gracias igual!</p></div>';
+  } else if (res.pendiente) {
+    donde.innerHTML = `<div class="caja" id="hecho"><h3>¡Gracias!</h3>
+      <p>Tu aporte quedó pendiente de revisión. Cuando el admin lo apruebe, aparece en la wiki.</p></div>`;
+  } else {
+    donde.innerHTML = `<div class="caja" id="hecho"><h3>¡Listo, publicado!</h3><ul>
+        <li>${n(res.nuevas, 'mezcla nueva', 'mezclas nuevas')}</li>
+        <li>${n(res.reemplazadas || 0, 'mezcla con % nuevos', 'mezclas con % nuevos')}</li>
+        <li>${n(res.tropas_nuevas, 'tropa nueva', 'tropas nuevas')}</li>
+        <li>${n(res.tropas_cambiadas || 0, 'tropa con imagen o poder nuevo', 'tropas con imagen o poder nuevo')}</li>
+      </ul></div>`;
+    await M.recargarDatos().catch(() => {});
+  }
+}
+
 // ───── Subir mezclas ─────
 function subir() {
   document.title = 'Subir mezclas — Mezclador de tropas';
@@ -19,6 +37,8 @@ function subir() {
     return;
   }
   vista.innerHTML = `<h2>Subir mezclas</h2>
+    <div id="zonaPegar"></div>
+    <h3>O desde la app del Mezclador</h3>
     <div class="caja">
       <p>1. En la app del Mezclador toca <b>Exportar catálogo</b>.<br>2. Elige acá ese archivo <b>.mezclador</b>. Antes de subir nada te muestro qué va a cambiar.</p>
       <label for="archivo">Archivo .mezclador</label>
@@ -26,6 +46,7 @@ function subir() {
     </div>
     <div id="paso"></div>`;
   const paso = document.getElementById('paso');
+  window.MEZCLADOR_PEGAR(document.getElementById('zonaPegar'), hecho);
   const error = (msg) => { paso.innerHTML = `<p class="error" id="error" role="alert">${esc(msg)}</p>`; };
 
   document.getElementById('archivo').addEventListener('change', async (e) => {
@@ -57,20 +78,7 @@ function subir() {
       btn.disabled = true; btn.textContent = 'Subiendo…';
       try {
         const res = await D.aportar(aporte, bundle.imagenes || {});
-        if (res.nada) {
-          paso.innerHTML = '<div class="caja" id="hecho"><h3>Ya está todo en la wiki</h3><p>No había nada nuevo para subir. ¡Gracias igual!</p></div>';
-        } else if (res.pendiente) {
-          paso.innerHTML = `<div class="caja" id="hecho"><h3>¡Gracias!</h3>
-            <p>Tu aporte quedó pendiente de revisión. Cuando el admin lo apruebe, aparece en la wiki.</p></div>`;
-        } else {
-          paso.innerHTML = `<div class="caja" id="hecho"><h3>¡Listo, publicado!</h3><ul>
-              <li>${n(res.nuevas, 'mezcla nueva', 'mezclas nuevas')}</li>
-              <li>${n(res.reemplazadas || 0, 'mezcla con % nuevos', 'mezclas con % nuevos')}</li>
-              <li>${n(res.tropas_nuevas, 'tropa nueva', 'tropas nuevas')}</li>
-              <li>${n(res.tropas_cambiadas || 0, 'tropa con imagen o poder nuevo', 'tropas con imagen o poder nuevo')}</li>
-            </ul></div>`;
-          await M.recargarDatos().catch(() => {});
-        }
+        await hecho(paso, res);
         document.getElementById('archivo').value = '';
       } catch (err) {
         btn.disabled = false; btn.textContent = texto;
@@ -81,7 +89,7 @@ function subir() {
 }
 
 // ───── Admin ─────
-const resLista = (res) => (res || []).map((r) => `<li>${esc(M.nombre(r.t))} — ${W.fmtPct(Number(r.p))}</li>`).join('') || '<li>(no existe)</li>';
+const resLista = (res) => (res || []).map((r) => `<li>${esc(M.nombre(r.t))}${r.o ? ' o ' + esc(M.nombre(r.o)) : ''} — ${W.fmtPct(Number(r.p))}</li>`).join('') || '<li>(no existe)</li>';
 const fecha = (s) => new Date(s).toLocaleString('es');
 const ESTADO = { pendiente: 'esperando revisión', aprobado: 'aprobado', rechazado: 'rechazado' };
 
@@ -92,7 +100,7 @@ const foto = (id, img) => {
   return id ? M.pic(id) : '<div class="pic" aria-hidden="true">?</div>';
 };
 const resRevision = (res, imgs) => `<ul class="mini">${res.map((r) => `<li>${foto(r.id, r.id ? null : imgs.get(W.norm(r.nombre)))}
-  <span>${esc(r.nombre)}${r.id ? '' : ' <b class="etq">nueva</b>'}</span><b class="pct">${W.fmtPct(r.p)}</b></li>`).join('')}</ul>`;
+  <span>${esc(r.nombre)}${r.id ? '' : ' <b class="etq">nueva</b>'}${r.o ? ` o ${esc(r.o.nombre)}${r.o.id ? '' : ' <b class="etq">nueva</b>'}` : ''}</span><b class="pct">${W.fmtPct(r.p)}</b></li>`).join('')}</ul>`;
 
 function paquete(a) {
   const rv = W.revisar(M.datos, a.datos || {});

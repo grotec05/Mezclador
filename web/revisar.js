@@ -29,10 +29,10 @@ function falso(o) {
   const anota = (...a) => { llamadas.push(a); return Promise.resolve(); };
   window.D_PRUEBA = {
     modo: 'supabase', storageBase: '',
-    cargar: async () => ({
+    cargar: async () => (o.base ? (await fetch('datos/base.json')).json() : {
       tropas: { r1aaaaaaaaaa: { nombre: 'Espadachín', img: '' }, r2aaaaaaaaaa: { nombre: 'Lancero', img: '' } },
       mezclas: {
-        'r1aaaaaaaaaa+r2aaaaaaaaaa': { a: 'r1aaaaaaaaaa', b: 'r2aaaaaaaaaa', res: [{ t: 'r1aaaaaaaaaa', p: 60 }, { t: 'r2aaaaaaaaaa', p: 40 }] },
+        'r1aaaaaaaaaa+r2aaaaaaaaaa': { a: 'r1aaaaaaaaaa', b: 'r2aaaaaaaaaa', res: [{ t: 'r1aaaaaaaaaa', p: 60, ...(o.conO && { o: 'r2aaaaaaaaaa' }) }, { t: 'r2aaaaaaaaaa', p: 40 }] },
         'r2aaaaaaaaaa+r2aaaaaaaaaa': { a: 'r2aaaaaaaaaa', b: 'r2aaaaaaaaaa', res: [{ t: 'r1aaaaaaaaaa', p: 100 }] },
       },
     }),
@@ -214,6 +214,77 @@ async function main() {
   const hecho = await p.textContent('#hecho');
   ok(hecho.includes('¡Listo, publicado!') && hecho.includes('2 mezclas nuevas') && hecho.includes('1 mezcla con % nuevos'),
     'al admin le muestra lo publicado: ' + hecho.replace(/\s+/g, ' '));
+  await p.close();
+
+  console.log('Pegar captura');
+  p = await abrir('#/subir', { prueba: [falso, { sesion: true, base: true }] });
+  ok(await p.isVisible('#pegar >> text=Ctrl + V'), 'Subir explica cómo pegar la captura');
+  const fotos = path.join(RAIZ, '..', '.capturas', 'resultados');
+  const etiquetas = JSON.parse(fs.readFileSync(path.join(RAIZ, '..', 'supabase', 'capturas.json'), 'utf8'));
+  const leidas = async () => p.$$eval('li.fcap', (lis) => lis.map((li) => ({
+    t: li.querySelector('[data-c=t]').value, o: li.querySelector('[data-c=o]')?.value || '', p: li.querySelector('[data-c=p]').value,
+    duda: !!li.querySelector('.dudosa') })));
+  const comparar = (filas, et) => filas.length === et.length && filas.every((f, i) => {
+    const [t, pct] = et[i], nombres = t.split('|');
+    return (nombres.length === 1 ? f.t === t && !f.o : nombres.includes(f.t) && nombres.includes(f.o) && f.t !== f.o) && f.p === pct;
+  });
+  const archivo1 = 'dragon-orco+yeti-negro.webp', archivo2 = 'dragon-furioso+draggy-epico-nebulosa.webp';
+  if (!fs.existsSync(path.join(fotos, archivo1)) || !fs.existsSync(path.join(fotos, archivo2))) {
+    console.log('  (sin las capturas del juego en .capturas/resultados: no se revisa el reconocimiento)');
+  } else {
+    await p.setInputFiles('#pArchivo', path.join(fotos, archivo1));
+    await p.waitForSelector('li.fcap', { timeout: 20000 });
+    let filas = await leidas();
+    ok(comparar(filas, etiquetas[archivo1]), 'reconoce las 8 cartas y sus %: ' + JSON.stringify(filas));
+    ok(filas.at(-1).duda && (await p.textContent('#pFilas')).includes('Tienen la misma imagen'), 'la carta que no se distingue queda marcada con las dos tropas');
+    ok((await p.textContent('#pError')).includes('Elige de la lista las dos tropas'), 'sin las dos tropas no deja subir');
+    await p.fill('#pA', 'Dragón orco');
+    await p.fill('#pB', 'yeti negro');
+    await p.waitForSelector('#pSubir');
+    ok((await p.textContent('#pFin')).includes('Suma: 100 %'), 'la suma da 100 %');
+    await captura(p, 'pegar');
+    await p.setViewportSize({ width: 390, height: 900 });
+    ok(await sinScrollLateral(p), 'Pegar captura sin scroll lateral a 390 px');
+    await captura(p, 'pegar-celular');
+    await p.setViewportSize({ width: 1280, height: 900 });
+    // Corregir un % a mano rompe la suma; volver a ponerlo la arregla.
+    await p.fill('li.fcap >> nth=0 >> [data-c=p]', '2,82');
+    ok((await p.textContent('#pError')).includes('Faltan 10 %'), 'un % mal escrito avisa cuánto falta');
+    await p.fill('li.fcap >> nth=0 >> [data-c=p]', '12,82');
+    await p.click('#pSubir');
+    await p.waitForSelector('#hecho');
+    const subida = (await p.evaluate(() => window.__llamadas)).find((l) => l[0] === 'aportar');
+    const m = subida?.[1].mezclas[0];
+    ok(m && m.a === 'Dragón orco' && m.b === 'Yeti negro' && m.res.length === 8 && m.res.filter((r) => r.o).length === 1
+       && m.res[0].p === 12.82 && subida[1].tropas.length === 0, 'sube la mezcla con 8 resultados, uno con "o": ' + JSON.stringify(m));
+    ok((await p.textContent('#hecho')).includes('pendiente de revisión'), 'al terminar dice que quedó pendiente');
+    // Pegar con Ctrl+V (evento paste con la imagen).
+    const b64 = fs.readFileSync(path.join(fotos, archivo2)).toString('base64');
+    await p.evaluate((b) => {
+      const bytes = Uint8Array.from(atob(b), (c) => c.charCodeAt(0));
+      const dt = new DataTransfer();
+      dt.items.add(new File([bytes], 'captura.webp', { type: 'image/webp' }));
+      document.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true }));
+    }, b64);
+    await p.waitForSelector('li.fcap', { timeout: 20000 });
+    filas = await leidas();
+    ok(comparar(filas, etiquetas[archivo2]), 'pegar con Ctrl+V reconoce las 9 cartas: ' + JSON.stringify(filas));
+    ok((await p.inputValue('#pA')) === '' && (await p.inputValue('#pB')) === '', 'después de subir, las tropas quedan vacías para la próxima mezcla');
+    await p.fill('#pA', 'Dragón furioso');
+    await p.fill('#pB', 'Draggy épico nebulosa');
+    ok((await p.textContent('#pFin')).includes('Suma: 99,97 %'), 'el juego redondea: 99,97 % también vale');
+    await p.click('li.fcap >> nth=0 >> [data-quitar]');
+    ok((await p.textContent('#pError')).includes('Faltan 14,14 %'), 'quitar una carta descuenta su %');
+  }
+  await p.close();
+
+  console.log('Resultado con dos tropas posibles');
+  p = await abrir('#/mezcla/r1aaaaaaaaaa+r2aaaaaaaaaa', { prueba: [falso, { sesion: false, conO: true }] });
+  ok((await p.textContent('#vista .grid')).includes('o Lancero'), 'la mezcla muestra "Espadachín o Lancero"');
+  await p.goto(base + '#/tropa/r2aaaaaaaaaa');
+  await p.waitForSelector('#sale');
+  ok((await p.textContent('#sale')).includes('Puede ser esta o Espadachín'), 'Lancero dice que sale de esa mezcla: "Puede ser esta o Espadachín"');
+  await captura(p, 'tropa-con-o');
   await p.close();
 
   console.log('Admin');

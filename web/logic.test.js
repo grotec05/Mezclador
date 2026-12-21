@@ -180,3 +180,51 @@ test('revisar arma lo que el admin ve de un aporte pendiente, con el índice ori
     { i: 3, nombre: 'Espadachín', id: 'r1', nueva: false, poder: 4 },
   ]);
 });
+
+test('un resultado con dos tropas posibles ("o") aparece en las dos y cuenta para saber si es igual', () => {
+  const web = datos();
+  web.mezclas['r1+r2'].res = [{ t: 'r3', p: 60, o: 'r2' }, { t: 'r1', p: 40 }];
+  const i = W.indice(web);
+  assert.deepEqual(i.sale.r3, [{ a: 'r2', b: 'r2', p: 100 }, { a: 'r1', b: 'r2', p: 60, o: 'r2' }]);
+  assert.deepEqual(i.sale.r2, [{ a: 'r1', b: 'r2', p: 60, o: 'r3' }]);
+  const aporte = (res) => ({ tropas: [], mezclas: [{ a: 'Lancero', b: 'Espadachín', res }] });
+  assert.equal(W.resumen(web, aporte([{ t: 'medusa', p: 60, o: 'lancero' }, { t: 'Espadachín', p: 40 }])).iguales, 1);
+  // Sin "o" (la app no la conoce) se mantiene la que hay; "o": null la borra.
+  assert.equal(W.resumen(web, aporte([{ t: 'Medusa', p: 60 }, { t: 'Espadachín', p: 40 }])).iguales, 1);
+  assert.equal(W.resumen(web, aporte([{ t: 'Medusa', p: 60, o: null }, { t: 'Espadachín', p: 40 }])).distintas, 1);
+  assert.equal(W.revisar(web, aporte([{ t: 'Medusa', p: 60 }, { t: 'Espadachín', p: 40 }])).iguales, 1);
+  assert.deepEqual(W.revisar(web, aporte([{ t: 'Medusa', p: 59 }, { t: 'Espadachín', p: 41 }])).mezclas[0].res[0],
+    { nombre: 'Medusa', id: 'r3', p: 59, o: { nombre: 'Lancero', id: 'r2' } });
+  assert.equal(W.revisar(web, aporte([{ t: 'Medusa', p: 60, o: null }, { t: 'Espadachín', p: 40 }])).mezclas.length, 1);
+  assert.equal(W.resumen(web, aporte([{ t: 'Medusa', p: 60, o: 'Otra' }, { t: 'Espadachín', p: 40 }])).tropasNuevas, 1);
+  assert.equal(W.revisar(web, aporte([{ t: 'Medusa', p: 60, o: 'Lancero' }, { t: 'Espadachín', p: 40 }])).iguales, 1);
+  const r = W.revisar(web, aporte([{ t: 'Medusa', p: 60, o: 'Nueva' }, { t: 'Espadachín', p: 40 }]));
+  assert.deepEqual(r.mezclas[0].res[0], { nombre: 'Medusa', id: 'r3', p: 60, o: { nombre: 'Nueva' } });
+  // "o" igual a la misma tropa no cuenta.
+  assert.equal(W.resumen(web, aporte([{ t: 'Medusa', p: 60, o: 'medusa' }, { t: 'Espadachín', p: 40 }])).distintas, 1);
+  assert.equal(W.revisar(web, aporte([{ t: 'Medusa', p: 60, o: 'medusa' }, { t: 'Espadachín', p: 40 }])).mezclas.length, 1);
+});
+
+test('deCaptura arma la mezcla de lo que se leyó de la captura y avisa lo que falta', () => {
+  const web = datos();
+  const ok = W.deCaptura(web, { a: 'lancero', b: 'Espadachin', filas: [
+    { t: 'medusa', p: 59.99, o: 'Lancero' }, { t: 'Espadachín', p: 40 }, { t: '', p: null, quitar: true }] });
+  assert.deepEqual(ok, { suma: 99.99, nuevas: [], aporte: { tropas: [], mezclas: [{ a: 'Lancero', b: 'Espadachín',
+    res: [{ t: 'Medusa', p: 59.99, o: 'Lancero' }, { t: 'Espadachín', p: 40, o: null }] }] } });
+  const error = (x) => W.deCaptura(web, x).error;
+  assert.equal(error({ a: 'Lancero', b: 'Nadie', filas: [{ t: 'Medusa', p: 100 }] }), 'Elige de la lista las dos tropas que mezclaste.');
+  assert.equal(error({ a: 'Lancero', b: 'Lancero', filas: [] }), 'No hay ninguna carta.');
+  assert.equal(error({ a: 'Lancero', b: 'Lancero', filas: [{ t: 'Medusa', p: 60 }, { t: ' ', p: 40 }] }), 'Falta la tropa de la carta 2.');
+  assert.equal(error({ a: 'Lancero', b: 'Lancero', filas: [{ t: 'Medusa', p: null }] }), 'Falta el % de la carta 1 (Medusa).');
+  assert.equal(error({ a: 'Lancero', b: 'Lancero', filas: [{ t: 'Medusa', p: 50 }, { t: 'medusa', p: 50 }] }),
+    'Medusa está dos veces (cartas 1 y 2). Si pegaste dos páginas, fíjate que no se repita ninguna carta.');
+  assert.equal(error({ a: 'Lancero', b: 'Lancero', filas: [{ t: 'Medusa', p: 60 }] }),
+    'Faltan 40 % para llegar a 100 %. Si hay otra página de resultados, pégala también, o revisa los números marcados.');
+  assert.equal(error({ a: 'Lancero', b: 'Lancero', filas: [{ t: 'Medusa', p: 60 }, { t: 'Lancero', p: 60 }] }),
+    'Los % suman 120 %, más de 100 %. Revisa los números marcados.');
+  // Tropa que no está en la wiki: se puede, pero se avisa. La "o" igual a la tropa no cuenta. Sin "o" se manda
+  // "o": null, para que la captura (que el usuario revisó carta por carta) pueda sacar una "o" que ya no va.
+  const nueva = W.deCaptura(web, { a: 'Lancero', b: 'Lancero', filas: [{ t: 'Otra Nueva', p: 100, o: 'otra nueva' }] });
+  assert.deepEqual(nueva.nuevas, ['Otra Nueva']);
+  assert.deepEqual(nueva.aporte.mezclas[0].res, [{ t: 'Otra Nueva', p: 100, o: null }]);
+});

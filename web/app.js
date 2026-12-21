@@ -59,7 +59,7 @@ function tropa(id) {
       ${datos.tropas[id].poder != null || datos.tropas[id].grupo ? `<p class="poder">${[window.W.fmtPoder(datos.tropas[id].poder), esc(datos.tropas[id].grupo || '')].filter(Boolean).join(' · ')}</p>` : ''}
       <p class="sub">Sale de ${sale.length} ${sale.length === 1 ? 'mezcla' : 'mezclas'} · se mezcla con ${con.length} ${con.length === 1 ? 'tropa' : 'tropas'}</p></div></div>
     <h3>Sale de</h3>
-    ${sale.length ? `<ul class="lista" id="sale">${sale.map((s) => `<li><a href="${linkMezcla(s.a, s.b)}">${pic(s.a)}${pic(s.b)}<span class="n">${esc(nombre(s.a))} + ${esc(nombre(s.b))}</span><b class="pct">${window.W.fmtPct(s.p)}</b></a></li>`).join('')}</ul>`
+    ${sale.length ? `<ul class="lista" id="sale">${sale.map((s) => `<li><a href="${linkMezcla(s.a, s.b)}">${pic(s.a)}${pic(s.b)}<span class="n">${esc(nombre(s.a))} + ${esc(nombre(s.b))}${s.o ? `<small class="o">Puede ser esta o ${esc(nombre(s.o))}</small>` : ''}</span><b class="pct">${window.W.fmtPct(s.p)}</b></a></li>`).join('')}</ul>`
       : '<p class="vacio" id="sale">Ninguna mezcla cargada da esta tropa.</p>'}
     <h3>Se mezcla con</h3>
     ${con.length ? `<div class="grid" id="con">${con.map((c) => `<a class="card" href="#/mezcla/${encodeURIComponent(c.clave)}">${pic(c.con)}<span>${esc(nombre(c.con))}</span></a>`).join('')}</div>`
@@ -80,7 +80,7 @@ function mezcla(a, b) {
   vista.innerHTML = par + `
     <div class="sum"><h2>Pueden salir ${m.res.length} ${m.res.length === 1 ? 'tropa' : 'tropas'}</h2>
       <p>Suma de probabilidades: <span class="${diff ? 'off' : ''}">${window.W.fmtPct(total)}${diff > 0 ? ` · faltan ${window.W.fmtPct(diff)}` : diff < 0 ? ` · sobran ${window.W.fmtPct(-diff)}` : ''}</span></p></div>
-    <div class="grid">${m.res.map((r) => linkTropa(r.t, `<b class="pct">${window.W.fmtPct(r.p)}</b>`)).join('')}</div>`;
+    <div class="grid">${m.res.map((r) => linkTropa(r.t, (r.o ? `<small class="o">o ${esc(nombre(r.o))}</small>` : '') + `<b class="pct">${window.W.fmtPct(r.p)}</b>`)).join('')}</div>`;
 }
 
 // ───── Unidades (como la enciclopedia del juego) ─────

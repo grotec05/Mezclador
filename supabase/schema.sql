@@ -102,11 +102,15 @@ create or replace function public.estoy_bloqueado() returns boolean
   as $$ select exists (select 1 from public.bloqueados where uid = auth.uid()) $$;
 
 -- Resultados sin repetir (gana el último de cada tropa), redondeados a 2 decimales, ordenados por % desc.
+-- Un resultado puede traer "o": la otra tropa que podría ser (cuando dos tropas tienen la misma carta).
 create or replace function public._canon(res jsonb) returns jsonb
   language sql immutable set search_path = ''
   as $$
-  select coalesce(jsonb_agg(jsonb_build_object('t', t, 'p', p) order by p desc, t collate "C"), '[]'::jsonb)
-  from (select distinct on (x.e ->> 't') x.e ->> 't' as t, round((x.e ->> 'p')::numeric, 2) as p
+  select coalesce(jsonb_agg(case when o is null then jsonb_build_object('t', t, 'p', p)
+                                 else jsonb_build_object('t', t, 'p', p, 'o', o) end
+                            order by p desc, t collate "C"), '[]'::jsonb)
+  from (select distinct on (x.e ->> 't') x.e ->> 't' as t, round((x.e ->> 'p')::numeric, 2) as p,
+               nullif(x.e ->> 'o', x.e ->> 't') as o
         from jsonb_array_elements(res) with ordinality as x(e, i)
         order by x.e ->> 't', x.i desc) s
   $$;
@@ -154,14 +158,14 @@ begin
   return v_id;
 end $$;
 
--- Aplica un aporte ya revisado (o del admin). Entrada: {tropas:[{nombre, img?, poder?}], mezclas:[{a:nombre, b:nombre, res:[{t:nombre, p}]}]}.
+-- Aplica un aporte ya revisado (o del admin). Entrada: {tropas:[{nombre, img?, poder?}], mezclas:[{a:nombre, b:nombre, res:[{t:nombre, p, o?:nombre|null}]}]}.
 -- Mezcla nueva → se publica. Igual a la que hay → no cambia. Distinta → reemplaza a la que hay (y se anota la anterior).
 create or replace function public._aplicar(p_aporte bigint, datos jsonb) returns jsonb
   language plpgsql security definer set search_path = ''
   as $$
 declare
   v_t jsonb; v_m jsonb; v_r jsonb; v_fila record; v_actual record;
-  v_a text; v_b text; v_x text; v_res jsonb;
+  v_a text; v_b text; v_x text; v_o text; v_res jsonb;
   v_vistas jsonb := '{}'::jsonb;
   v_nuevas int := 0; v_iguales int := 0; v_reemp int := 0;
 begin
@@ -185,7 +189,24 @@ begin
       if jsonb_typeof(v_r -> 'p') is distinct from 'number' or (v_r ->> 'p')::numeric not between 0 and 100 then
         raise exception 'Hay un porcentaje que no está entre 0 y 100 (mezcla % + %).', v_m ->> 'a', v_m ->> 'b';
       end if;
-      v_res := v_res || jsonb_build_array(jsonb_build_object('t', public._tropa(p_aporte, v_r ->> 't', null), 'p', v_r -> 'p'));
+      v_x := public._tropa(p_aporte, v_r ->> 't', null);
+      if jsonb_typeof(v_r -> 'o') = 'string' then
+        v_o := public._tropa(p_aporte, v_r ->> 'o', null);
+        if v_o = v_x then
+          raise exception 'En la mezcla % + %, "%" no puede ser "o" de sí misma.', v_m ->> 'a', v_m ->> 'b', v_r ->> 't';
+        end if;
+        v_res := v_res || jsonb_build_array(jsonb_build_object('t', v_x, 'p', v_r -> 'p', 'o', v_o));
+      elsif v_r ? 'o' and jsonb_typeof(v_r -> 'o') <> 'null' then
+        raise exception 'Hay un resultado con una segunda tropa que no es un nombre (mezcla % + %).', v_m ->> 'a', v_m ->> 'b';
+      elsif not (v_r ? 'o') then
+        -- Sin "o" (por ejemplo, desde la app, que no la conoce): se mantiene la que ya está publicada. "o": null la borra.
+        v_o := (select e ->> 'o' from public.mezclas m, jsonb_array_elements(m.res) e
+                where m.clave = v_a || '+' || v_b and e ->> 't' = v_x and e ? 'o' limit 1);
+        v_res := v_res || jsonb_build_array(jsonb_build_object('t', v_x, 'p', v_r -> 'p')
+                                       || case when v_o is null then '{}'::jsonb else jsonb_build_object('o', v_o) end);
+      else
+        v_res := v_res || jsonb_build_array(jsonb_build_object('t', v_x, 'p', v_r -> 'p'));
+      end if;
     end loop;
     v_vistas := v_vistas || jsonb_build_object(v_a || '+' || v_b, jsonb_build_object('a', v_a, 'b', v_b, 'res', public._canon(v_res)));
   end loop;
@@ -408,7 +429,8 @@ begin
                    where a.deshecho and c.tabla = 'tropas' and c.antes is null)
       and t.orden is null
       and not exists (select 1 from public.mezclas m
-                      where m.a = t.id or m.b = t.id or m.res @> jsonb_build_array(jsonb_build_object('t', t.id)))
+                      where m.a = t.id or m.b = t.id or m.res @> jsonb_build_array(jsonb_build_object('t', t.id))
+                         or m.res @> jsonb_build_array(jsonb_build_object('o', t.id)))
       and not exists (select 1 from public.pendientes p where p.estado = 'pendiente'
                       and (p.a = t.id or p.b = t.id or p.res @> jsonb_build_array(jsonb_build_object('t', t.id))));
 end $$;
