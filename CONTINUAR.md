@@ -180,3 +180,18 @@ un dato inválido rechaza el archivo entero.
 - Dato nuevo `o` en cada resultado: la otra tropa posible (Jefe Dragón mortal y Dragón negro tienen la misma carta).
   Sin la clave `o` se mantiene la publicada; `"o": null` la borra. La app de escritorio no la ve todavía.
 - En vivo desde el 2026-12-21: el dueño pegó `schema.sql` (cambiaron `_canon` y `_aplicar`) y la web se publicó. En la web real reconoce bien las 9 cartas de la captura de prueba.
+
+## Excel de unidades del dueño (2026-12-21)
+- El dueño pasó un Excel con 418 unidades: nombre, poder y una foto en color (sin cartel). Está en `.capturas/unidades.xlsx`
+  (no se sube); lo que se usa queda en `app/catalogo/excel.tsv`.
+- `python3 -I supabase/generar_excel.py .capturas/unidades.xlsx` (después de generar_semilla.py) escribe `web/img/x*.png`,
+  `supabase/excel.sql` y actualiza `web/datos/base.json`. Las pruebas SQL pegan excel.sql después de semilla.sql.
+- Qué foto es de qué tropa se decide comparando el dibujo con las cartas de la enciclopedia (las primeras filas del Excel
+  tienen fotos de más). Gana la foto de la propia fila si se parece a la carta.
+- 336 cartas grises pasan a la foto en color con el cartel del poder dibujado (`con_cartel`). Quedan 133 grises: no están en el Excel.
+- Poder nuevo: Esbirro de Lythos 490 y Gólem invocado 2500 (también con foto y cartel). Tropas nuevas (sin grupo):
+  Esbirro infernal 300, Arañita espinosa 315, Espíritu ent 400 (usan el dibujo de su versión grande).
+- Nombres distintos: Trol rehabilitado = Trol pequeño; Dragón escarcha y fuego de 2 cabezas = Dragón escarcha y fuego;
+  el Escorpión de 1980 = Escorpión (mitológico).
+- Si el poder no coincide, gana la enciclopedia: Sanador vudú (Excel 90, enc. 150), Drácula (432/640), Trol de guerra (520/640);
+  Esqueleto y Jinete de rinoceronte están dos veces en el Excel con dos poderes.

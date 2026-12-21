@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Corre las pruebas SQL en un Postgres local: base nueva, stubs de Supabase, esquema, semilla y cada test/*.sql.
+# Corre las pruebas SQL en un Postgres local: base nueva, stubs de Supabase, esquema, semilla, excel y cada test/*.sql.
 # Uso: PGHOST=/ruta/socket PGPORT=5499 bash supabase/test/run.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -13,6 +13,7 @@ for f in test/[!s]*.sql; do
   run test/stubs.sql
   run schema.sql
   run semilla.sql
+  run excel.sql
   run schema.sql  # volver a pegarlo no rompe nada
   run "$f" && echo "ok $(basename "$f")"
 done
@@ -25,6 +26,8 @@ run test/migracion/semilla-anterior.sql
 run test/migracion/aporte-anterior.sql
 run schema.sql
 run semilla.sql
+run excel.sql
 run semilla.sql
+run excel.sql
 run schema.sql
 run test/migracion/despues.sql && echo "ok migracion"
