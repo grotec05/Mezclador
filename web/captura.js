@@ -1,0 +1,256 @@
+// Reconoce la pantalla "Posibles resultados" del juego: dónde están las cartas, qué tropa es cada una y qué % dice.
+// Global C en la página; módulo en las pruebas de Node. Una imagen es {w, h, d} con d = RGBA (como getImageData).
+(function (root) {
+  const N = 32;                 // lado de la huella de cada dibujo
+  const ZONA = [4, 18, 77, 66]; // parte de la carta de la enciclopedia (81 px) que se compara: debajo del cartel del poder
+  // Qué parte de la carta de resultados equivale a ZONA. Calibrado con capturas reales (ver supabase/generar_huellas.js).
+  const ENCUADRE = { k: 0.8, dx: -0.02, dy: 0 };
+  const SEGURO = 0.6, EMPATE = 0.04;
+  let LETRA = 150;
+
+  const px = (img, x, y) => (y * img.w + x) * 4;
+
+  // Las cartas son rectángulos blancos casi cuadrados sobre el fondo beige. Devuelve [{x, y, w, h}] en orden de lectura.
+  function cartas(img) {
+    const { w, h, d } = img;
+    const blanco = new Uint8Array(w * h);
+    for (let i = 0, j = 0; j < w * h; i += 4, j++) blanco[j] = d[i] > 235 && d[i + 1] > 235 && d[i + 2] > 235 ? 1 : 0;
+    const visto = new Uint8Array(w * h), pila = new Int32Array(w * h), out = [];
+    for (let s = 0; s < w * h; s++) {
+      if (!blanco[s] || visto[s]) continue;
+      let n = 0, top = 0, x0 = w, x1 = 0, y0 = h, y1 = 0;
+      pila[top++] = s; visto[s] = 1;
+      while (top) {
+        const p = pila[--top], x = p % w, y = (p - x) / w;
+        n++;
+        if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+        if (x > 0 && blanco[p - 1] && !visto[p - 1]) { visto[p - 1] = 1; pila[top++] = p - 1; }
+        if (x < w - 1 && blanco[p + 1] && !visto[p + 1]) { visto[p + 1] = 1; pila[top++] = p + 1; }
+        if (y > 0 && blanco[p - w] && !visto[p - w]) { visto[p - w] = 1; pila[top++] = p - w; }
+        if (y < h - 1 && blanco[p + w] && !visto[p + w]) { visto[p + w] = 1; pila[top++] = p + w; }
+      }
+      const cw = x1 - x0 + 1, ch = y1 - y0 + 1;
+      if (cw >= w * 0.05 && cw <= w * 0.4 && ch / cw > 0.8 && ch / cw < 1.2 && n > cw * ch * 0.12) out.push({ x: x0, y: y0, w: cw, h: ch });
+    }
+    // Orden de lectura: filas (cartas con el centro a menos de media carta de altura), y en cada fila de izquierda a derecha.
+    out.sort((a, b) => a.y - b.y);
+    const filas = [];
+    for (const c of out) {
+      const f = filas.find((l) => Math.abs(l[0].y - c.y) < c.h / 2);
+      if (f) f.push(c); else filas.push([c]);
+    }
+    return filas.flatMap((f) => f.sort((a, b) => a.x - b.x));
+  }
+
+  // Promedio de luminancia en una grilla n×n sobre la caja [x0, y0, x1, y1] (con partes de píxel).
+  function gris(img, caja, n) {
+    const [x0, y0, x1, y1] = caja, sx = (x1 - x0) / n, sy = (y1 - y0) / n;
+    const out = new Float64Array(n * n);
+    for (let j = 0; j < n; j++) {
+      const ya = y0 + j * sy, yb = ya + sy;
+      for (let i = 0; i < n; i++) {
+        const xa = x0 + i * sx, xb = xa + sx;
+        let suma = 0, peso = 0;
+        for (let y = Math.max(0, Math.floor(ya)); y < Math.min(img.h, Math.ceil(yb)); y++) {
+          const wy = Math.min(yb, y + 1) - Math.max(ya, y);
+          for (let x = Math.max(0, Math.floor(xa)); x < Math.min(img.w, Math.ceil(xb)); x++) {
+            const wx = Math.min(xb, x + 1) - Math.max(xa, x), p = px(img, x, y), k = wx * wy;
+            suma += k * (0.299 * img.d[p] + 0.587 * img.d[p + 1] + 0.114 * img.d[p + 2]);
+            peso += k;
+          }
+        }
+        out[j * n + i] = peso ? suma / peso : 0;
+      }
+    }
+    return out;
+  }
+
+  // Huella de un dibujo: gris con el contraste igualado (así una carta en color se parece a su versión gris) más sus bordes.
+  function huella(img, caja) {
+    const g = gris(img, caja, N), m = N * N;
+    const orden = Array.from(g.keys()).sort((a, b) => g[a] - g[b]);
+    const eq = new Float64Array(m);
+    for (let r = 0; r < m;) {
+      let s = r;
+      while (s + 1 < m && g[orden[s + 1]] === g[orden[r]]) s++;
+      for (let k = r; k <= s; k++) eq[orden[k]] = (r + s) / 2 / (m - 1);
+      r = s + 1;
+    }
+    const v = new Float64Array(2 * m), en = (x, y) => eq[Math.min(N - 1, Math.max(0, y)) * N + Math.min(N - 1, Math.max(0, x))];
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      v[y * N + x] = eq[y * N + x];
+      v[m + y * N + x] = 2 * (Math.abs(en(x + 1, y) - en(x - 1, y)) + Math.abs(en(x, y + 1) - en(x, y - 1)));
+    }
+    return normal(v);
+  }
+  function normal(v) {
+    let media = 0;
+    for (const x of v) media += x;
+    media /= v.length;
+    let n = 0;
+    for (let i = 0; i < v.length; i++) { v[i] -= media; n += v[i] * v[i]; }
+    n = Math.sqrt(n) || 1;
+    for (let i = 0; i < v.length; i++) v[i] /= n;
+    return v;
+  }
+
+  // La caja del dibujo de una carta de resultados que equivale a ZONA en la carta de la enciclopedia.
+  function cajaDibujo(c, e = ENCUADRE) {
+    const k = (c.w * e.k) / 81, cx = c.x + c.w / 2 + e.dx * c.w, cy = c.y + c.h / 2 + e.dy * c.w;
+    return [cx - (40.5 - ZONA[0]) * k, cy - (40.5 - ZONA[1]) * k, cx + (ZONA[2] - 40.5) * k, cy + (ZONA[3] - 40.5) * k];
+  }
+
+  // Las huellas de referencia vienen en un Int8Array (una fila por carta de la enciclopedia).
+  function referencias(bytes, nombres) {
+    const largo = 2 * N * N, filas = nombres.length;
+    if (bytes.length !== largo * filas) throw new Error('Las huellas de las cartas no coinciden con la lista de nombres.');
+    return { nombres, filas, largo, datos: bytes };
+  }
+  function parecidas(refs, v, cuantas = 3) {
+    const s = new Float64Array(refs.filas);
+    for (let f = 0; f < refs.filas; f++) {
+      let suma = 0, n = 0;
+      const o = f * refs.largo;
+      for (let i = 0; i < refs.largo; i++) { const q = refs.datos[o + i]; suma += q * v[i]; n += q * q; }
+      s[f] = suma / (Math.sqrt(n) || 1);
+    }
+    return Array.from(s.keys()).sort((a, b) => s[b] - s[a]).slice(0, cuantas).map((f) => ({ nombre: refs.nombres[f], s: s[f] }));
+  }
+  // Pasa una huella a bytes (para guardar las referencias).
+  const aBytes = (v) => {
+    let mx = 0;
+    for (const x of v) mx = Math.max(mx, Math.abs(x));
+    return Int8Array.from(v, (x) => Math.round((x / (mx || 1)) * 127));
+  };
+
+  // ───── El % del cartel verde (arriba a la derecha de la carta) ─────
+  // Devuelve los "glifos" del número (sin el %): cada letra clara dentro del cartel, como huella chica (8×12) para comparar.
+  function glifos(img, c) {
+    const X0 = Math.round(c.x + c.w * 0.4), X1 = Math.min(img.w - 1, Math.round(c.x + c.w * 1.02));
+    const Y0 = Math.max(0, Math.round(c.y - c.h * 0.03)), Y1 = Math.min(img.h - 1, Math.round(c.y + c.h * 0.25));
+    const W = X1 - X0 + 1, H = Y1 - Y0 + 1, en = (x, y) => (y - Y0) * W + (x - X0);
+    const d = img.d, p = (x, y) => px(img, x, y);
+    const verde = new Uint8Array(W * H), letra = new Uint8Array(W * H);
+    for (let y = Y0; y <= Y1; y++) for (let x = X0; x <= X1; x++) {
+      const q = p(x, y), r = d[q], g = d[q + 1], b = d[q + 2];
+      verde[en(x, y)] = g > r + 10 && g > b + 50 && r > 0.6 * g ? 1 : 0; // verde oliva: no el verde puro de un dragón
+      letra[en(x, y)] = b > LETRA && g > LETRA + 20 ? 1 : 0; // el texto es claro; el verde casi no tiene azul
+    }
+    // El cartel: la mancha verde más grande de la zona.
+    const comps = (mask, ocho) => {
+      const visto = new Uint8Array(W * H), out = [];
+      for (let s = 0; s < W * H; s++) {
+        if (!mask[s] || visto[s]) continue;
+        const pila = [s], ps = []; visto[s] = 1;
+        while (pila.length) {
+          const q = pila.pop(), x = q % W, y = (q - x) / W;
+          ps.push(q);
+          for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+            if ((!dx && !dy) || (!ocho && dx && dy)) continue;
+            const nx = x + dx, ny = y + dy, n = ny * W + nx;
+            if (nx >= 0 && nx < W && ny >= 0 && ny < H && mask[n] && !visto[n]) { visto[n] = 1; pila.push(n); }
+          }
+        }
+        out.push(ps);
+      }
+      return out;
+    };
+    const cartel = comps(verde, false).sort((a, b) => b.length - a.length)[0];
+    if (!cartel || cartel.length < 40) return null;
+    // Por fila, de dónde a dónde va el verde del cartel: las letras están adentro.
+    const izq = new Int32Array(H).fill(W), der = new Int32Array(H).fill(-1);
+    for (const q of cartel) { const x = q % W, y = (q - x) / W; if (x < izq[y]) izq[y] = x; if (x > der[y]) der[y] = x; }
+    const adentro = new Uint8Array(W * H);
+    for (let y = 0; y < H; y++) for (let x = izq[y] + 2; x < der[y] - 1; x++) if (letra[y * W + x]) adentro[y * W + x] = 1;
+    // Letras: manchas claras; las que se superponen a lo ancho son la misma (el % tiene tres partes).
+    const caja = (ps) => {
+      let x0 = W, x1 = 0, y0 = H, y1 = 0;
+      for (const q of ps) { const x = q % W, y = (q - x) / W; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      return { x0, x1, y0, y1, ps };
+    };
+    const gs = comps(adentro, true).filter((ps) => ps.length >= 2).map(caja).sort((a, b) => a.x0 - b.x0);
+    let juntas = [];
+    for (const g of gs) {
+      const u = juntas[juntas.length - 1];
+      if (u && g.x0 <= u.x1) juntas[juntas.length - 1] = caja(u.ps.concat(g.ps));
+      else juntas.push(g);
+    }
+    if (juntas.length < 2) return null;
+    // El % es la última mancha (más ancha que un número). Si quedó pegado a un número, se le saca solo el ancho del %.
+    const fy0 = Math.min(...juntas.map((g) => g.y0)), fy1 = Math.max(...juntas.map((g) => g.y1)), alto = fy1 - fy0 + 1;
+    const ult = juntas.pop();
+    if ((ult.x1 - ult.x0 + 1) / alto > 1.6) {
+      const resto = ult.ps.filter((q) => (q % W) < ult.x1 - Math.round(1.2 * alto));
+      if (resto.length) juntas.push(caja(resto));
+    }
+    // Dos números que se tocan por un píxel: más anchos que un número. Se cortan por la columna con menos letra.
+    const partir = (g) => {
+      if ((g.x1 - g.x0 + 1) / alto <= 0.8) return [g];
+      const n = new Int32Array(g.x1 - g.x0 + 1);
+      for (const q of g.ps) n[(q % W) - g.x0]++;
+      let m = 2;
+      for (let i = 3; i < n.length - 3; i++) if (n[i] < n[m]) m = i;
+      const a = g.ps.filter((q) => (q % W) - g.x0 < m), b = g.ps.filter((q) => (q % W) - g.x0 > m);
+      return a.length && b.length ? [...partir(caja(a)), ...partir(caja(b))] : [g];
+    };
+    juntas = juntas.flatMap(partir);
+    if (!juntas.length) return null;
+    return juntas.map((g) => ({
+      x0: g.x0 + X0, x1: g.x1 + X0, ancho: (g.x1 - g.x0 + 1) / alto, arriba: (g.y0 - fy0) / alto,
+      // Ventana del mismo tamaño para todas (proporcional al alto del texto), centrada en la letra.
+      v: normal(azul(img, [X0 + (g.x0 + g.x1 + 1) / 2 - 0.45 * alto, fy0 + Y0, X0 + (g.x0 + g.x1 + 1) / 2 + 0.45 * alto, fy1 + Y0 + 1], 9, 12)),
+    }));
+  }
+  // Promedio del canal azul (las letras son claras y el verde casi no tiene azul) en una grilla nw×nh, con partes de píxel.
+  function azul(img, [x0, y0, x1, y1], nw, nh) {
+    const out = new Float64Array(nw * nh), sx = (x1 - x0) / nw, sy = (y1 - y0) / nh;
+    for (let j = 0; j < nh; j++) for (let i = 0; i < nw; i++) {
+      const xa = x0 + i * sx, xb = xa + sx, ya = y0 + j * sy, yb = ya + sy;
+      let suma = 0, peso = 0;
+      for (let y = Math.max(0, Math.floor(ya)); y < Math.min(img.h, Math.ceil(yb)); y++)
+        for (let x = Math.max(0, Math.floor(xa)); x < Math.min(img.w, Math.ceil(xb)); x++) {
+          const k = (Math.min(xb, x + 1) - Math.max(xa, x)) * (Math.min(yb, y + 1) - Math.max(ya, y));
+          suma += k * img.d[px(img, x, y) + 2]; peso += k;
+        }
+      out[j * nw + i] = peso ? suma / peso : 0;
+    }
+    return out;
+  }
+  // Compara cada glifo con los ejemplos ({letra: [{v, ancho, arriba}]}) y arma el número: {p, seguro}.
+  // null si alguna letra no se parece a nada. seguro = todas las letras se parecen mucho a un ejemplo.
+  function leerPct(gs, ejemplos) {
+    if (!gs || !gs.length) return null;
+    let texto = '', minimo = 1;
+    for (const g of gs) {
+      let mejor = { s: -1, l: '?' };
+      for (const [l, lista] of Object.entries(ejemplos)) for (const e of lista) {
+        let s = 0;
+        for (let i = 0; i < g.v.length; i++) s += g.v[i] * e.v[i];
+        s -= 0.5 * Math.abs(g.ancho - e.ancho) + Math.abs(g.arriba - e.arriba);
+        if (s > mejor.s) mejor = { s, l };
+      }
+      texto += mejor.s > 0.55 ? mejor.l : '?';
+      minimo = Math.min(minimo, mejor.s);
+    }
+    // El juego muestra siempre dos decimales; a veces la coma sale muy tenue y no se ve.
+    const m = /^(\d{1,3}),(\d{2})$/.exec(texto) || /^(\d{1,3})(\d{2})$/.exec(texto);
+    if (!m) return null;
+    const p = Number(m[1] + '.' + m[2]);
+    return p >= 0 && p <= 100 ? { p, seguro: minimo >= 0.8 } : null;
+  }
+
+  // Todo junto: por cada carta, su recorte, las tropas más parecidas y el %.
+  function leer(img, refs, ejemplos) {
+    return cartas(img).map((c) => {
+      const top = refs ? parecidas(refs, huella(img, cajaDibujo(c))) : [];
+      const [a, b] = top;
+      const estado = !a || a.s < SEGURO ? 'desconocida' : b && a.s - b.s < EMPATE ? 'duda' : 'ok';
+      const pct = ejemplos ? leerPct(glifos(img, c), ejemplos) : null;
+      return { caja: c, top, estado, p: pct ? pct.p : null, pSeguro: !!pct?.seguro };
+    });
+  }
+
+  const C = { set letra(v) { LETRA = v; }, N, ZONA, ENCUADRE, SEGURO, EMPATE, cartas, gris, huella, cajaDibujo, referencias, parecidas, aBytes, glifos, leerPct, leer };
+  if (typeof module !== 'undefined') module.exports = C;
+  else root.C = C;
+})(this);

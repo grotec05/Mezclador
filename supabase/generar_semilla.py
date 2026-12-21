@@ -144,6 +144,9 @@ def main(ruta_cat, ruta_tsv, capturas):
         archivo = 'e' + hashlib.sha1(norm(u['nombre']).encode('utf-8')).hexdigest()[:10] + '.png'
         u['carta'].save(os.path.join(RAIZ, 'web', 'img', archivo), optimize=True)
         return 'img/' + archivo
+
+    for u in enc:  # todas las cartas quedan en web/img: Pegar captura las usa para reconocer tropas
+        carta(u)
     for tid, t in tropas.items():
         assert ID.match(tid), tid
         img = t.get('img') or ''
