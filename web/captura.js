@@ -6,7 +6,7 @@
   // Qué parte de la carta de resultados equivale a ZONA. Calibrado con capturas reales (ver supabase/generar_huellas.js).
   const ENCUADRE = { k: 0.8, dx: -0.02, dy: 0 };
   const SEGURO = 0.6, EMPATE = 0.04;
-  let LETRA = 150;
+  const CORTES = [150, 130, 115]; // qué tan claro (azul) tiene que ser un píxel para ser letra; se prueban en orden
 
   const px = (img, x, y) => (y * img.w + x) * 4;
 
@@ -39,7 +39,34 @@
       const f = filas.find((l) => Math.abs(l[0].y - c.y) < c.h / 2);
       if (f) f.push(c); else filas.push([c]);
     }
-    return filas.flatMap((f) => f.sort((a, b) => a.x - b.x));
+    filas.forEach((f) => f.sort((a, b) => a.x - b.x));
+    // Una carta elegida tiene borde dorado y no se ve blanca. Las cartas van en una grilla pareja: un lugar vacío de la
+    // grilla donde hay un cartel verde de % también es una carta.
+    const pasos = filas.flatMap((f) => f.slice(1).map((c, i) => c.x - f[i].x)).sort((a, b) => a - b);
+    if (out.length && pasos.length) {
+      const paso = pasos[pasos.length >> 1], w0 = out[0].w;
+      const lugar = (x, y, ref) => ({ x: Math.round(x), y: ref.y, w: ref.w, h: ref.h });
+      for (const f of filas) {
+        const nuevas = [];
+        // Huecos en el medio, y lugares a la izquierda de la primera y a la derecha de la última.
+        for (let i = 1; i < f.length; i++) for (let x = f[i - 1].x + paso; x < f[i].x - paso / 2; x += paso) nuevas.push(lugar(x, 0, f[i]));
+        for (let x = f[0].x - paso, k = 0; x >= 0 && k < 8; x -= paso, k++) nuevas.push(lugar(x, 0, f[0]));
+        for (let x = f[f.length - 1].x + paso, k = 0; x + w0 <= w && k < 8; x += paso, k++) nuevas.push(lugar(x, 0, f[f.length - 1]));
+        for (const c of nuevas) if (c.x >= 0 && c.x + c.w <= w && tieneCartel(img, c)) f.push(c);
+        f.sort((a, b) => a.x - b.x);
+      }
+    }
+    return filas.flat();
+  }
+  // ¿Hay un cartel verde de % arriba a la derecha de esta caja?
+  function tieneCartel(img, c) {
+    let n = 0, t = 0;
+    for (let y = Math.round(c.y); y < Math.round(c.y + c.h * 0.14); y++) for (let x = Math.round(c.x + c.w * 0.5); x < Math.round(c.x + c.w * 0.98); x++) {
+      const q = px(img, x, y), r = img.d[q], g = img.d[q + 1], b = img.d[q + 2];
+      t++;
+      if ((g > r + 10 && g > b + 50 && r > 0.6 * g) || (g > 1.8 * r && g > 1.8 * b && g > 110)) n++;
+    }
+    return n > t * 0.35;
   }
 
   // Promedio de luminancia en una grilla n×n sobre la caja [x0, y0, x1, y1] (con partes de píxel).
@@ -133,20 +160,19 @@
 
   // ───── El % del cartel verde (arriba a la derecha de la carta) ─────
   // Devuelve los "glifos" del número (sin el %): cada letra clara dentro del cartel, como huella chica (8×12) para comparar.
-  function glifos(img, c) {
+  function glifos(img, c, corte = CORTES[0]) {
     const X0 = Math.round(c.x + c.w * 0.4), X1 = Math.min(img.w - 1, Math.round(c.x + c.w * 1.02));
     const Y0 = Math.max(0, Math.round(c.y - c.h * 0.03)), Y1 = Math.min(img.h - 1, Math.round(c.y + c.h * 0.25));
     const W = X1 - X0 + 1, H = Y1 - Y0 + 1, en = (x, y) => (y - Y0) * W + (x - X0);
     const d = img.d, p = (x, y) => px(img, x, y);
     // El cartel es verde oliva o (con % más altos) verde vivo. El verde vivo se busca solo arriba de todo, donde está el
     // cartel, para no confundirlo con un dragón verde.
-    const verde = new Uint8Array(W * H), vivo = new Uint8Array(W * H), letra = new Uint8Array(W * H);
+    const verde = new Uint8Array(W * H), vivo = new Uint8Array(W * H);
     const arriba = c.y + c.h * 0.17;
     for (let y = Y0; y <= Y1; y++) for (let x = X0; x <= X1; x++) {
       const q = p(x, y), r = d[q], g = d[q + 1], b = d[q + 2];
       verde[en(x, y)] = g > r + 10 && g > b + 50 && r > 0.6 * g ? 1 : 0;
       vivo[en(x, y)] = y <= arriba && g > 1.8 * r && g > 1.8 * b && g > 110 ? 1 : 0;
-      letra[en(x, y)] = b > LETRA && g > LETRA + 20 ? 1 : 0; // el texto es claro; el verde casi no tiene azul
     }
     // El cartel: la mancha verde más grande de la zona.
     const comps = (mask, ocho) => {
@@ -178,8 +204,13 @@
     // Por fila, de dónde a dónde va el verde del cartel: las letras están adentro.
     const izq = new Int32Array(H).fill(W), der = new Int32Array(H).fill(-1);
     for (const q of cartel) { const x = q % W, y = (q - x) / W; if (x < izq[y]) izq[y] = x; if (x > der[y]) der[y] = x; }
+    // Letras: más claras que el verde (que casi no tiene azul). En capturas borrosas (del celular) las letras son menos
+    // claras: leer() prueba con cortes más bajos si con el normal no sale un número.
     const adentro = new Uint8Array(W * H);
-    for (let y = 0; y < H; y++) for (let x = izq[y] + 2; x < der[y] - 1; x++) if (letra[y * W + x]) adentro[y * W + x] = 1;
+    for (let y = 0; y < H; y++) for (let x = izq[y] + 2; x < der[y] - 1; x++) {
+      const q = p(x + X0, y + Y0);
+      if (d[q + 2] > corte && d[q + 1] > corte + 20) adentro[y * W + x] = 1;
+    }
     // Letras: manchas claras; las que se superponen a lo ancho son la misma (el % tiene tres partes).
     const caja = (ps) => {
       let x0 = W, x1 = 0, y0 = H, y1 = 0;
@@ -269,11 +300,13 @@
       const top = refs ? parecidas(refs, huella(img, cajaDibujo(c))) : [];
       const [a, b] = top;
       const estado = !a || a.s < SEGURO ? 'desconocida' : b && a.s - b.s < EMPATE ? 'duda' : 'ok';
-      return { caja: c, top, estado, p: ejemplos ? leerPct(glifos(img, c), ejemplos) : null };
+      let p = null;
+      if (ejemplos) for (const corte of CORTES) if ((p = leerPct(glifos(img, c, corte), ejemplos)) != null) break;
+      return { caja: c, top, estado, p };
     });
   }
 
-  const C = { set letra(v) { LETRA = v; }, N, ZONA, ENCUADRE, SEGURO, EMPATE, cartas, gris, huella, cajaDibujo, referencias, parecidas, aBytes, glifos, leerPct, leer };
+  const C = { CORTES, N, ZONA, ENCUADRE, SEGURO, EMPATE, cartas, gris, huella, cajaDibujo, referencias, parecidas, aBytes, glifos, leerPct, leer };
   if (typeof module !== 'undefined') module.exports = C;
   else root.C = C;
 })(this);

@@ -68,12 +68,14 @@ const srv = http.createServer((req, res) => {
     if (SINTETICOS) {
       const textos = ['10,23', '45,67', '89,01', '23,45', '67,89', '98,76', '54,32', '31,59', '76,04'];
       for (const fuente of ['Liberation Sans', 'DejaVu Sans']) for (const tam of [12, 12.5, 13]) for (const dx of [0, 0.33, 0.66])
-        for (const fondo of ['rgb(122,154,42)', 'rgb(48,152,44)']) for (const texto of textos) {
+        for (const fondo of ['rgb(122,154,42)', 'rgb(48,152,44)']) for (const borroso of [0, 0.7]) for (const texto of textos) {
           const cv = new OffscreenCanvas(200, 160), g = cv.getContext('2d');
           g.fillStyle = 'rgb(240,230,200)'; g.fillRect(0, 0, 200, 160);
           g.fillStyle = '#fff'; g.fillRect(40, 30, 107, 104);
           g.fillStyle = fondo;
           g.beginPath(); g.roundRect(93, 32, 52, 15, 7); g.fill();
+          // Las capturas del celular salen achicadas y borrosas.
+          g.filter = borroso ? `blur(${borroso}px)` : 'none';
           g.fillStyle = '#fff'; g.font = `bold ${tam}px "${fuente}"`; g.textBaseline = 'alphabetic';
           g.fillText(texto + ' %', 97 + dx, 44);
           const img = { w: 200, h: 160, d: g.getImageData(0, 0, 200, 160).data };
@@ -112,7 +114,7 @@ const srv = http.createServer((req, res) => {
     for (const { img, cs, et } of datos) cs.forEach((c, i) => {
       const otros = {};
       for (const [l, lista] of Object.entries(ejemplos)) otros[l] = lista.filter((e) => e.cap !== caps[datos.findIndex((d) => d.img === img)]);
-      pcts.push({ cap: datos.indexOf(datos.find((d) => d.img === img)), esperado: et[i][1], leido: C.leerPct(C.glifos(img, c), otros) });
+      pcts.push({ cap: datos.indexOf(datos.find((d) => d.img === img)), esperado: et[i][1], leido: C.CORTES.reduce((r, k) => r ?? C.leerPct(C.glifos(img, c, k), otros), null) });
     });
     for (const l of Object.values(ejemplos)) for (const e of l) { delete e.carta; delete e.cap; }
     // Aciertos con el encuadre de la página, solo con la enciclopedia (las extras se reconocerían a sí mismas).

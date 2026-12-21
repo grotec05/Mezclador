@@ -1,5 +1,5 @@
 {
-  "nota": "Capturas reales de \"Posibles resultados\" (en .capturas/resultados/, no se suben). Lo que dice cada carta, en orden de lectura. \"a|b\" = dibujo compartido. Las cartas cuyo dibujo no se parece al de la enciclopedia se agregan como referencia extra (generar_huellas.js).",
+  "nota": "Capturas reales de \"Posibles resultados\" (en .capturas/resultados/, no se suben). Lo que dice cada carta, en orden de lectura. \"a|b\" = dibujo compartido. Las cartas cuyo dibujo no se parece al de la enciclopedia se agregan como referencia extra (generar_huellas.js). En inglés el juego usa punto (\"14.29\"): se anota con coma.",
   "dragon-orco+yeti-negro.webp": [
     [
       "Quimera",
@@ -162,6 +162,62 @@
     [
       "Draggy Bahamut dorado",
       "50"
+    ]
+  ],
+  "ingles-celular.webp": [
+    [
+      "Dios elemental del agua",
+      "14,29"
+    ],
+    [
+      "Pequeño dios del agua",
+      "14,29"
+    ],
+    [
+      "Dios elemental del fuego",
+      "14,29"
+    ],
+    [
+      "Pequeño dios del fuego",
+      "14,29"
+    ],
+    [
+      "Dios elemental del bosque",
+      "14,29"
+    ],
+    [
+      "Dios elemental de la luz",
+      "14,29"
+    ],
+    [
+      "Coloso elemental del alma",
+      "14,29"
+    ]
+  ],
+  "celular-draggy.webp": [
+    [
+      "Draggy épico nebulosa",
+      "16,67"
+    ],
+    [
+      "Draggy épico del trueno",
+      "16,67"
+    ],
+    [
+      "Draggy épico Enel",
+      "16,67"
+    ],
+    [
+      "Draggy genio rojo",
+      "16,67"
+    ],
+    [
+      "Draggy genio de fuego azul",
+      "16,67"
+    ],
+    [
+      "Draggy Bahamut supremo",
+      "16,67"
     ]
   ]
 }

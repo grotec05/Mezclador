@@ -173,6 +173,9 @@ un dato inválido rechaza el archivo entero.
 - Si una tropa tiene en los resultados otro dibujo que en la enciclopedia (Dragón Bahamut negro), su carta de la captura
   se agrega como referencia extra al final de `cartas.bin`.
 - Con más capturas del dueño: copiarlas a `.capturas/resultados/`, anotarlas en `capturas.json` y volver a correr el script.
+- Capturas del celular (2000 px, borrosas, a veces en inglés con punto): las tropas se reconocen bien; los % casi nunca
+  (las letras se pegan). Hay ejemplos dibujados borrosos y `CORTES` (umbrales de letra que se prueban en orden), pero falta.
+- Una carta "ELEGIDA" (borde dorado) se encuentra por su lugar en la grilla y su cartel verde (`tieneCartel`).
 - Mejoras de lectura en vivo desde el 2026-12-21 (en la web real: Dragón Bahamut negro reconocido, 33,33 y 50 bien leídos).
 - Dato nuevo `o` en cada resultado: la otra tropa posible (Jefe Dragón mortal y Dragón negro tienen la misma carta).
   Sin la clave `o` se mantiene la publicada; `"o": null` la borra. La app de escritorio no la ve todavía.
