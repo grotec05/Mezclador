@@ -247,6 +247,13 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   50 % cada una (sin escalones); ni invocados ni Draggies. Parece haber "familias" de 5★ que se prenden o apagan según
   el par (héroes: Campeón, Jinetes de dragón, Bárbaro, Parca; Draggies; invocados; Víbora gigante y Esbirro del dios del
   mal oscuro). Falta descubrir qué las decide.
+- Séptima: Parca + Tigre élfico (4★, 980), suma 3255 → Jinete de dragón II 55,56 % y Draggy galaxia 44,44 %
+  (Campeón espartano quedó afuera por arriba, como se predijo). Octava, prueba doble: Jinete de dragón I + Tigre élfico
+  y + Espadachín de Hermes dieron lo mismo: Parca 20 % y 5 Draggies 16 % (sacromuerte de 2 cabezas, dinastía
+  eléctrico, escarcha y fuego, solar, Draggy dinastía 2145 → 5★). La idea "los elfos traen Draggies" queda descartada.
+  Sin explicar: Draggy galaxia (2520) sale con Parca + Tigre élfico pero no con Parca + Guerrero infernal (franja más
+  ancha). Ninguna franja de poder única lo explica: puede que el mezclador use otro valor que no es el poder.
+  Capturas de estas 3 mezclas en `.capturas/resultados/`, todavía sin cargar.
 - Pista: en la configuración de Social Empires los Draggies tienen `potion` 2 y Campeón espartano / Jinetes de dragón
   `potion` 4; los invocados `potion` 1 y raza 'a'. Sin comprobar si tiene que ver.
 - Mezclas con estrellas distintas: en las mezclas viejas no se ve una regla clara (hasta dos de 4 estrellas dan 5).
