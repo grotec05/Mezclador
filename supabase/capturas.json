@@ -1,12 +1,167 @@
 {
-  "nota": "Capturas reales de \"Posibles resultados\" (en .capturas/resultados/, no se suben). Lo que dice cada carta, en orden de lectura. \"a|b\" = dibujo compartido.",
+  "nota": "Capturas reales de \"Posibles resultados\" (en .capturas/resultados/, no se suben). Lo que dice cada carta, en orden de lectura. \"a|b\" = dibujo compartido. Las cartas cuyo dibujo no se parece al de la enciclopedia se agregan como referencia extra (generar_huellas.js).",
   "dragon-orco+yeti-negro.webp": [
-    ["Quimera", "12,82"], ["Hachero turco", "12,82"], ["Cazamonstruos", "12,82"], ["Mantícora", "12,82"],
-    ["Ares", "12,82"], ["Cíclope gigante", "12,82"], ["Necroabominación", "12,82"], ["Jefe Dragón mortal|Dragón negro", "10,26"]
+    [
+      "Quimera",
+      "12,82"
+    ],
+    [
+      "Hachero turco",
+      "12,82"
+    ],
+    [
+      "Cazamonstruos",
+      "12,82"
+    ],
+    [
+      "Mantícora",
+      "12,82"
+    ],
+    [
+      "Ares",
+      "12,82"
+    ],
+    [
+      "Cíclope gigante",
+      "12,82"
+    ],
+    [
+      "Necroabominación",
+      "12,82"
+    ],
+    [
+      "Jefe Dragón mortal|Dragón negro",
+      "10,26"
+    ]
   ],
   "dragon-furioso+draggy-epico-nebulosa.webp": [
-    ["Dragón Saiyan", "14,11"], ["Dragón tormentoso", "14,11"], ["Dragón pesado", "10,25"], ["Dragón dorado", "10,25"],
-    ["Dragón infernal", "10,25"], ["Dragón bicéfalo épico", "10,25"], ["Jefe Dragón mortal|Dragón negro", "10,25"],
-    ["Dragón bicéfalo", "10,25"], ["Dragón orco", "10,25"]
+    [
+      "Dragón Saiyan",
+      "14,11"
+    ],
+    [
+      "Dragón tormentoso",
+      "14,11"
+    ],
+    [
+      "Dragón pesado",
+      "10,25"
+    ],
+    [
+      "Dragón dorado",
+      "10,25"
+    ],
+    [
+      "Dragón infernal",
+      "10,25"
+    ],
+    [
+      "Dragón bicéfalo épico",
+      "10,25"
+    ],
+    [
+      "Jefe Dragón mortal|Dragón negro",
+      "10,25"
+    ],
+    [
+      "Dragón bicéfalo",
+      "10,25"
+    ],
+    [
+      "Dragón orco",
+      "10,25"
+    ]
+  ],
+  "draggy-genio-de-fuego-azul+dragon-furioso.webp": [
+    [
+      "Dragón Saiyan",
+      "19,67"
+    ],
+    [
+      "Dragón tormentoso",
+      "19,67"
+    ],
+    [
+      "Dragón bicéfalo épico",
+      "15,17"
+    ],
+    [
+      "Jefe Dragón mortal|Dragón negro",
+      "15,17"
+    ],
+    [
+      "Dragón bicéfalo",
+      "15,17"
+    ],
+    [
+      "Dragón orco",
+      "15,17"
+    ]
+  ],
+  "dragon-bahamut-rojo+jinete-de-dragon-toro-furioso.webp": [
+    [
+      "Dragón Bahamut negro",
+      "33,33"
+    ],
+    [
+      "Dragón Bahamut faraón",
+      "33,33"
+    ],
+    [
+      "Dragón Bahamut dorado",
+      "33,33"
+    ]
+  ],
+  "dragon-furioso+dragon-furioso.webp": [
+    [
+      "Dragón de la muerte",
+      "10"
+    ],
+    [
+      "Dragón espectro",
+      "10"
+    ],
+    [
+      "Dragón toro furioso",
+      "10"
+    ],
+    [
+      "Dragón angelical",
+      "10"
+    ],
+    [
+      "Dragón de cristal",
+      "10"
+    ],
+    [
+      "Dragón de rubíes",
+      "10"
+    ],
+    [
+      "Dragón pesado",
+      "10"
+    ],
+    [
+      "Dragón dorado",
+      "10"
+    ],
+    [
+      "Dragón infernal",
+      "10"
+    ],
+    [
+      "Dragón bicéfalo épico",
+      "10"
+    ]
+  ],
+  "thor+principe-arturo.png": [
+    [
+      "Draggy faraón",
+      "50"
+    ],
+    [
+      "Draggy Bahamut dorado",
+      "50"
+    ]
   ]
 }

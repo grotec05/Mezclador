@@ -237,6 +237,7 @@ async function main() {
     let filas = await leidas();
     ok(comparar(filas, etiquetas[archivo1]), 'reconoce las 8 cartas y sus %: ' + JSON.stringify(filas));
     ok(filas.at(-1).duda && (await p.textContent('#pFilas')).includes('Tienen la misma imagen'), 'la carta que no se distingue queda marcada con las dos tropas');
+    ok((await p.locator('.pct-in.dudosa').count()) === 0, 'los % leídos suman 100: no marca ninguno');
     ok((await p.textContent('#pError')).includes('Elige de la lista las dos tropas'), 'sin las dos tropas no deja subir');
     await p.fill('#pA', 'Dragón orco');
     await p.fill('#pB', 'yeti negro');

@@ -118,10 +118,16 @@ window.MEZCLADOR_PEGAR = function (contenedor, hecho) {
           const [a, b] = l.top;
           const duda = l.estado === 'duda', nada = l.estado === 'desconocida';
           filas.push({ lienzo, caja: l.caja, t: nada ? '' : a.nombre, o: duda ? b.nombre : '', conO: duda,
-            p: l.p, quitar: false, dudas: { t: l.estado !== 'ok', p: l.p == null || !l.pSeguro } });
+            p: l.p, quitar: false, dudas: { t: l.estado !== 'ok', p: l.p == null } });
           encontradas++;
         }
       }
+      // Leer una letra mal casi nunca deja la suma en 100 %. Si lo leído no suma 100 (±0,1), se marcan todos los %
+      // que no se corrigieron a mano; si suma, solo pudo fallar algún centésimo.
+      const leidas = filas.filter((f) => !f.quitar && !f.pTocado);
+      const suma = leidas.reduce((t, f) => t + (typeof f.p === 'number' ? f.p : NaN), 0);
+      const cuadra = Math.abs(suma - 100) <= 0.1;
+      for (const f of leidas) f.dudas.p = f.p == null || !cuadra;
       $('pEstado').textContent = encontradas ? '' : 'No encontré cartas en esa imagen. Tiene que ser la pantalla "Posibles resultados" entera.';
       pintar();
     } catch (err) {
@@ -147,6 +153,7 @@ window.MEZCLADOR_PEGAR = function (contenedor, hecho) {
     const f = filas[li.dataset.i];
     f[c] = e.target.value;
     if (c !== 'o') { f.dudas[c] = false; e.target.classList.remove('dudosa'); }
+    if (c === 'p') f.pTocado = true;
     revisar();
   });
   contenedor.addEventListener('click', (e) => {

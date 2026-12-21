@@ -114,7 +114,15 @@
       for (let i = 0; i < refs.largo; i++) { const q = refs.datos[o + i]; suma += q * v[i]; n += q * q; }
       s[f] = suma / (Math.sqrt(n) || 1);
     }
-    return Array.from(s.keys()).sort((a, b) => s[b] - s[a]).slice(0, cuantas).map((f) => ({ nombre: refs.nombres[f], s: s[f] }));
+    // Una tropa puede tener más de una referencia (la de la enciclopedia y alguna sacada de capturas): cuenta la mejor.
+    const out = [], vistos = new Set();
+    for (const f of Array.from(s.keys()).sort((a, b) => s[b] - s[a])) {
+      if (vistos.has(refs.nombres[f])) continue;
+      vistos.add(refs.nombres[f]);
+      out.push({ nombre: refs.nombres[f], s: s[f] });
+      if (out.length === cuantas) break;
+    }
+    return out;
   }
   // Pasa una huella a bytes (para guardar las referencias).
   const aBytes = (v) => {
@@ -130,10 +138,14 @@
     const Y0 = Math.max(0, Math.round(c.y - c.h * 0.03)), Y1 = Math.min(img.h - 1, Math.round(c.y + c.h * 0.25));
     const W = X1 - X0 + 1, H = Y1 - Y0 + 1, en = (x, y) => (y - Y0) * W + (x - X0);
     const d = img.d, p = (x, y) => px(img, x, y);
-    const verde = new Uint8Array(W * H), letra = new Uint8Array(W * H);
+    // El cartel es verde oliva o (con % más altos) verde vivo. El verde vivo se busca solo arriba de todo, donde está el
+    // cartel, para no confundirlo con un dragón verde.
+    const verde = new Uint8Array(W * H), vivo = new Uint8Array(W * H), letra = new Uint8Array(W * H);
+    const arriba = c.y + c.h * 0.17;
     for (let y = Y0; y <= Y1; y++) for (let x = X0; x <= X1; x++) {
       const q = p(x, y), r = d[q], g = d[q + 1], b = d[q + 2];
-      verde[en(x, y)] = g > r + 10 && g > b + 50 && r > 0.6 * g ? 1 : 0; // verde oliva: no el verde puro de un dragón
+      verde[en(x, y)] = g > r + 10 && g > b + 50 && r > 0.6 * g ? 1 : 0;
+      vivo[en(x, y)] = y <= arriba && g > 1.8 * r && g > 1.8 * b && g > 110 ? 1 : 0;
       letra[en(x, y)] = b > LETRA && g > LETRA + 20 ? 1 : 0; // el texto es claro; el verde casi no tiene azul
     }
     // El cartel: la mancha verde más grande de la zona.
@@ -155,8 +167,14 @@
       }
       return out;
     };
-    const cartel = comps(verde, false).sort((a, b) => b.length - a.length)[0];
-    if (!cartel || cartel.length < 40) return null;
+    // De las manchas de los dos verdes, la más grande que tenga forma de cartel: ancho, bajito y arriba de la carta.
+    const forma = (ps) => {
+      let x0 = W, x1 = 0, y0 = H, y1 = 0;
+      for (const q of ps) { const x = q % W, y = (q - x) / W; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      return ps.length >= 40 && x1 - x0 + 1 >= c.w * 0.25 && y1 - y0 + 1 <= c.h * 0.24 && y0 + Y0 <= c.y + c.h * 0.1;
+    };
+    const cartel = [...comps(verde, false), ...comps(vivo, false)].filter(forma).sort((a, b) => b.length - a.length)[0];
+    if (!cartel) return null;
     // Por fila, de dónde a dónde va el verde del cartel: las letras están adentro.
     const izq = new Int32Array(H).fill(W), der = new Int32Array(H).fill(-1);
     for (const q of cartel) { const x = q % W, y = (q - x) / W; if (x < izq[y]) izq[y] = x; if (x > der[y]) der[y] = x; }
@@ -176,6 +194,11 @@
       else juntas.push(g);
     }
     if (juntas.length < 2) return null;
+    // Una manchita al principio (el borde del cartel) no es una letra.
+    {
+      const alto0 = Math.max(...juntas.map((g) => g.y1 - g.y0 + 1));
+      while (juntas.length > 2 && juntas[0].y1 - juntas[0].y0 + 1 < alto0 * 0.5) juntas.shift();
+    }
     // El % es la última mancha (más ancha que un número). Si quedó pegado a un número, se le saca solo el ancho del %.
     const fy0 = Math.min(...juntas.map((g) => g.y0)), fy1 = Math.max(...juntas.map((g) => g.y1)), alto = fy1 - fy0 + 1;
     const ult = juntas.pop();
@@ -216,27 +239,28 @@
     }
     return out;
   }
-  // Compara cada glifo con los ejemplos ({letra: [{v, ancho, arriba}]}) y arma el número: {p, seguro}.
-  // null si alguna letra no se parece a nada. seguro = todas las letras se parecen mucho a un ejemplo.
+  // Compara cada glifo con los ejemplos ({letra: [{v, ancho, arriba}]}) y arma el número. null si alguna letra no se parece
+  // a nada. No hay forma confiable de saber si una letra se leyó bien: lo que avisa es que los % de la pantalla no sumen 100.
   function leerPct(gs, ejemplos) {
     if (!gs || !gs.length) return null;
-    let texto = '', minimo = 1;
+    let texto = '';
     for (const g of gs) {
-      let mejor = { s: -1, l: '?' };
+      const porLetra = {};   // mejor parecido con cada letra
       for (const [l, lista] of Object.entries(ejemplos)) for (const e of lista) {
         let s = 0;
         for (let i = 0; i < g.v.length; i++) s += g.v[i] * e.v[i];
         s -= 0.5 * Math.abs(g.ancho - e.ancho) + Math.abs(g.arriba - e.arriba);
-        if (s > mejor.s) mejor = { s, l };
+        if (!(s <= porLetra[l])) porLetra[l] = s;
       }
-      texto += mejor.s > 0.55 ? mejor.l : '?';
-      minimo = Math.min(minimo, mejor.s);
+      const [a] = Object.entries(porLetra).sort((x, y) => y[1] - x[1]);
+      texto += a && a[1] > 0.55 ? a[0] : '?';
     }
-    // El juego muestra siempre dos decimales; a veces la coma sale muy tenue y no se ve.
-    const m = /^(\d{1,3}),(\d{2})$/.exec(texto) || /^(\d{1,3})(\d{2})$/.exec(texto);
+    // El juego muestra dos decimales ("12,82 %") o ninguno si es redondo ("10 %"). A veces la coma sale tan tenue que no
+    // se ve: cuatro o cinco números seguidos son con decimales.
+    const m = /^(\d{1,3}),(\d{2})$/.exec(texto) || /^(\d{2,3})(\d{2})$/.exec(texto) || /^(\d{1,3})()$/.exec(texto);
     if (!m) return null;
-    const p = Number(m[1] + '.' + m[2]);
-    return p >= 0 && p <= 100 ? { p, seguro: minimo >= 0.8 } : null;
+    const p = Number(m[1] + '.' + (m[2] || '0'));
+    return p >= 0 && p <= 100 ? p : null;
   }
 
   // Todo junto: por cada carta, su recorte, las tropas más parecidas y el %.
@@ -245,8 +269,7 @@
       const top = refs ? parecidas(refs, huella(img, cajaDibujo(c))) : [];
       const [a, b] = top;
       const estado = !a || a.s < SEGURO ? 'desconocida' : b && a.s - b.s < EMPATE ? 'duda' : 'ok';
-      const pct = ejemplos ? leerPct(glifos(img, c), ejemplos) : null;
-      return { caja: c, top, estado, p: pct ? pct.p : null, pSeguro: !!pct?.seguro };
+      return { caja: c, top, estado, p: ejemplos ? leerPct(glifos(img, c), ejemplos) : null };
     });
   }
 

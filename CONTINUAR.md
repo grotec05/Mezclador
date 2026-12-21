@@ -164,8 +164,15 @@ un dato inválido rechaza el archivo entero.
 - Las huellas de las 558 cartas (`web/datos/cartas.bin`, `cartas.json`) y los ejemplos de dígitos (`digitos.json`) se arman con
   `node supabase/generar_huellas.js` a partir de las capturas en `.capturas/resultados/` (no se suben a git) y de
   `supabase/capturas.json` (qué dice cada carta). Ese script también mide cuántos % lee bien.
-- Faltan ejemplos de los dígitos 3, 7 y 9: si aparecen, la página deja el % marcado en amarillo para escribirlo a mano.
-  Con más capturas del dueño: copiarlas a `.capturas/resultados/`, anotarlas en `capturas.json` y volver a correr el script.
+- Números: además de los de las capturas, `generar_huellas.js` dibuja ejemplos de los 10 dígitos con letras parecidas a la
+  del juego (Liberation Sans y DejaVu Sans Bold, sobre los dos verdes del cartel). Medido con cada captura leída con los
+  ejemplos de las otras: 28 de 38 bien.
+- No hay forma confiable de saber si un número se leyó bien. Lo que avisa es la suma: si lo leído no suma 100 (±0,1),
+  la página marca en amarillo todos los %. Si suma 100, solo pudo fallar algún centésimo (al dueño no le importan).
+- El juego muestra "10 %" sin decimales cuando es redondo. El cartel es verde oliva o verde vivo (en % altos).
+- Si una tropa tiene en los resultados otro dibujo que en la enciclopedia (Dragón Bahamut negro), su carta de la captura
+  se agrega como referencia extra al final de `cartas.bin`.
+- Con más capturas del dueño: copiarlas a `.capturas/resultados/`, anotarlas en `capturas.json` y volver a correr el script.
 - Dato nuevo `o` en cada resultado: la otra tropa posible (Jefe Dragón mortal y Dragón negro tienen la misma carta).
   Sin la clave `o` se mantiene la publicada; `"o": null` la borra. La app de escritorio no la ve todavía.
 - En vivo desde el 2026-12-21: el dueño pegó `schema.sql` (cambiaron `_canon` y `_aplicar`) y la web se publicó. En la web real reconoce bien las 9 cartas de la captura de prueba.
