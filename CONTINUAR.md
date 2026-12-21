@@ -215,4 +215,12 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
 - Estrellas dichas por el dueño (2026-12-21): Balrog, Kong nevado, Mago potenciador de ataque, Draggy épico del trueno y
   Draggy Bahamut supremo = 5; Hades, Esfinge, Vulcano, Titán Pyros y Paladín plateado = 4. Pedido del dueño: si una
   imagen del juego muestra otras estrellas para alguna de estas, corregir el dato y avisarle (la imagen manda).
+- Primera predicción (2026-12-21): Jinete de dragón I (2100) + Draggy Bahamut negro (1783), suma 3883
+  (`.capturas/prediccion-1.json`; captura `.capturas/resultados/jinete-de-dragon-i+draggy-bahamut-negro.webp`).
+  Salieron 14, todas de 5 estrellas, 5 × 8,2 % (Jinete de dragón III, Bárbaro, Campeón espartano, Jinete de dragón II,
+  Parca) y 9 × 6,56 % (Draggies). Acertadas 11 de 14. Fallos: el mínimo de 0,58 × suma está mal (salieron 3 Draggies de
+  2210 = 0,569); el mínimo que se cumple es "más fuerte que la tropa más fuerte" (2100 no sale), salvo Cría de la reina
+  bestia en Balrog + Draggy épico del trueno. No salieron Gólem invocado, Yeti invocado, Esbirro del dios del mal oscuro
+  ni Víbora gigante (5 estrellas, en la franja): falta saber por qué. Escalones de %: suelen ir de a × 1,25.
+- Mezclas con estrellas distintas: en las mezclas viejas no se ve una regla clara (hasta dos de 4 estrellas dan 5).
 - Ataque × vida ÷ 10 = poder (comprobado con la configuración de Social Empires, github.com/AcidCaos/socialemperors).
