@@ -232,6 +232,11 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   Yeti invocado y Draggy galaxia. Salieron solo Campeón espartano 55,56 % y Draggy galaxia 44,44 % (proporción 1,25 otra
   vez, Draggy abajo). Los invocados no salieron. Cuarta predicción (`prediccion-4.json`): repetir hoy Necroguerrero
   alado + Alto elfo para ver si las mezclas viejas de la web están desactualizadas.
+- Cuarta predicción falló: Necroguerrero alado (4★, 2475) + Alto elfo (5★, 825) hoy da igual que el dato viejo
+  (Campeón espartano, Gólem invocado, Yeti invocado 26,32 %; Draggy galaxia 21,05 %). El dueño dice que es por las
+  estrellas: con un 4★ en la mezcla entran 5★ que con dos 5★ no salen (invocados, Víbora gigante, Esbirro del dios del
+  mal oscuro, Yeti negro; todas 5★ en sus imágenes). Sin cerrar: según datos viejos, con Necroguerrero alado y
+  compañeras de 1250 o más (Neptuno, Thor, Aquiles) salen solo 4★, y con compañeras de 1120 o menos salen 5★.
 - Pista: en la configuración de Social Empires los Draggies tienen `potion` 2 y Campeón espartano / Jinetes de dragón
   `potion` 4; los invocados `potion` 1 y raza 'a'. Sin comprobar si tiene que ver.
 - Mezclas con estrellas distintas: en las mezclas viejas no se ve una regla clara (hasta dos de 4 estrellas dan 5).
