@@ -222,5 +222,10 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   2210 = 0,569); el mínimo que se cumple es "más fuerte que la tropa más fuerte" (2100 no sale), salvo Cría de la reina
   bestia en Balrog + Draggy épico del trueno. No salieron Gólem invocado, Yeti invocado, Esbirro del dios del mal oscuro
   ni Víbora gigante (5 estrellas, en la franja): falta saber por qué. Escalones de %: suelen ir de a × 1,25.
+- Segunda predicción: Parca (2275) + Draggy Bahamut negro (1783), suma 4058 (`.capturas/prediccion-2.json`).
+  Salieron 9, las 9 predichas: Jinete de dragón II y III, Campeón espartano, Bárbaro (12,5 % cada una) y 5 Draggies
+  (10 % cada uno); proporción 1,25 como se predijo. Todo lo que se predijo que no salía no salió (Draggy sacromuerte de
+  2275, igual a Parca: confirma "estrictamente más fuerte"). Falló Yeti negro (3125 = 0,770 × suma, 5 estrellas): no
+  salió, aunque en otra mezcla salió una de 0,7725 × suma; se suma a las que faltan explicar (invocados, Víbora gigante…).
 - Mezclas con estrellas distintas: en las mezclas viejas no se ve una regla clara (hasta dos de 4 estrellas dan 5).
 - Ataque × vida ÷ 10 = poder (comprobado con la configuración de Social Empires, github.com/AcidCaos/socialemperors).
