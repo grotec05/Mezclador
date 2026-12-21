@@ -254,6 +254,13 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   Sin explicar: Draggy galaxia (2520) sale con Parca + Tigre élfico pero no con Parca + Guerrero infernal (franja más
   ancha). Ninguna franja de poder única lo explica: puede que el mezclador use otro valor que no es el poder.
   Capturas de estas 3 mezclas en `.capturas/resultados/`, todavía sin cargar.
+- Barrido con Parca (5★, 2275): + Tigre élfico (980) → Jinete de dragón II, Draggy galaxia; + Espadachín guardián
+  (4★, 1120) y + Guerrero infernal (4★, 1140) → Campeón espartano, Jinete de dragón II 50/50; + Momia (4★, 1250) y +
+  Thor (5★, 1500) → Bárbaro, Campeón espartano, Jinete de dragón II 33,33 cada una (sin Draggies aunque Thor es 5★).
+  + Espadachín de Hermes (938): el dueño dice que "no se puede" (falta saber qué mensaje da).
+  Idea que encaja con todo lo visto: salen las tropas de la "familia" de las mezcladas (héroes con Parca / Jinete de
+  dragón; Draggies si una es Draggy) dentro de la franja; si de esa familia entra una sola, se suman otras (Draggies,
+  invocados…).
 - Pista: en la configuración de Social Empires los Draggies tienen `potion` 2 y Campeón espartano / Jinetes de dragón
   `potion` 4; los invocados `potion` 1 y raza 'a'. Sin comprobar si tiene que ver.
 - Mezclas con estrellas distintas: en las mezclas viejas no se ve una regla clara (hasta dos de 4 estrellas dan 5).
