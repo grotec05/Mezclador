@@ -257,7 +257,9 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
 - Barrido con Parca (5★, 2275): + Tigre élfico (980) → Jinete de dragón II, Draggy galaxia; + Espadachín guardián
   (4★, 1120) y + Guerrero infernal (4★, 1140) → Campeón espartano, Jinete de dragón II 50/50; + Momia (4★, 1250) y +
   Thor (5★, 1500) → Bárbaro, Campeón espartano, Jinete de dragón II 33,33 cada una (sin Draggies aunque Thor es 5★).
-  + Espadachín de Hermes (938): el dueño dice que "no se puede" (falta saber qué mensaje da).
+  + Espadachín de Hermes (938): el juego no deja elegirlo (no hay resultados posibles). Raro: con Tigre élfico (980,
+  suma 3255) sale Draggy galaxia (2520 = 0,774 × suma), pero con Hermes (suma 3213) ni Jinete de dragón II (2470 =
+  0,769 × suma) entra. El tope de arriba no es una fracción fija de la suma; puede depender de algo más.
   Idea que encaja con todo lo visto: salen las tropas de la "familia" de las mezcladas (héroes con Parca / Jinete de
   dragón; Draggies si una es Draggy) dentro de la franja; si de esa familia entra una sola, se suman otras (Draggies,
   invocados…).
