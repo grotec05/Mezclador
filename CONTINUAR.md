@@ -308,3 +308,5 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   15,6, Gladiador sacerdote 14,88 (4★); raras 0,5: Mago límite, Jinete turco, Kong nevado, Cría de la reina bestia,
   Balrog, Zombi aterrador. Sin T-Rex (0,56 × suma) ni Topo: el piso acá es más alto (entre 0,56 y 0,59). Ningún
   Draggy de 5040 ni Necropaladín: en poder alto los Draggies no salen como resultado.
+- Dato del dueño: MEZCLAR gasta solo 1 de las 2 tropas y no cobra cristales; los cristales (3 o 5 según la mezcla)
+  son opcionales para no perder ninguna.
