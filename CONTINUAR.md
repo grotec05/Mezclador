@@ -298,4 +298,4 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   elfo imperial (7155) = Sacerdote elfo 53,68 y T-Rex 43,32 (4★), raras 1: T-Rex de fuego, Zombi aterrador, Topo
   monstruo. Cumplen franja (techo 0,77) y regla de estrellas. Ent + Espadachín guardián y Necro + Ent salieron
   idénticas a la web. La pantalla del mezclador muestra una silueta de una tropa posible (Parca; un bulto; un
-  dinosaurio; ninguna con Necro + Ent) y dice "Puede salir 1 de N tropas". Falta ver si la silueta es el resultado.
+  dinosaurio; ninguna con Necro + Ent) y dice "Puede salir 1 de N tropas". Según el dueño, la silueta no agrega nada: es la misma info de Probabilidades. Descartada.
