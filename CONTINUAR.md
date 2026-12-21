@@ -173,6 +173,7 @@ un dato inválido rechaza el archivo entero.
 - Si una tropa tiene en los resultados otro dibujo que en la enciclopedia (Dragón Bahamut negro), su carta de la captura
   se agrega como referencia extra al final de `cartas.bin`.
 - Con más capturas del dueño: copiarlas a `.capturas/resultados/`, anotarlas en `capturas.json` y volver a correr el script.
+- Mejoras de lectura en vivo desde el 2026-12-21 (en la web real: Dragón Bahamut negro reconocido, 33,33 y 50 bien leídos).
 - Dato nuevo `o` en cada resultado: la otra tropa posible (Jefe Dragón mortal y Dragón negro tienen la misma carta).
   Sin la clave `o` se mantiene la publicada; `"o": null` la borra. La app de escritorio no la ve todavía.
 - En vivo desde el 2026-12-21: el dueño pegó `schema.sql` (cambiaron `_canon` y `_aplicar`) y la web se publicó. En la web real reconoce bien las 9 cartas de la captura de prueba.
