@@ -227,5 +227,12 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   (10 % cada uno); proporción 1,25 como se predijo. Todo lo que se predijo que no salía no salió (Draggy sacromuerte de
   2275, igual a Parca: confirma "estrictamente más fuerte"). Falló Yeti negro (3125 = 0,770 × suma, 5 estrellas): no
   salió, aunque en otra mezcla salió una de 0,7725 × suma; se suma a las que faltan explicar (invocados, Víbora gigante…).
+- Tercera predicción: Jinete de dragón II (2470) + Alto elfo (825), suma 3295 (`.capturas/prediccion-3.json`). Se
+  predijo lo mismo que la mezcla vieja Alto elfo + Necroguerrero alado (suma 3300): Campeón espartano, Gólem invocado,
+  Yeti invocado y Draggy galaxia. Salieron solo Campeón espartano 55,56 % y Draggy galaxia 44,44 % (proporción 1,25 otra
+  vez, Draggy abajo). Los invocados no salieron. Cuarta predicción (`prediccion-4.json`): repetir hoy Necroguerrero
+  alado + Alto elfo para ver si las mezclas viejas de la web están desactualizadas.
+- Pista: en la configuración de Social Empires los Draggies tienen `potion` 2 y Campeón espartano / Jinetes de dragón
+  `potion` 4; los invocados `potion` 1 y raza 'a'. Sin comprobar si tiene que ver.
 - Mezclas con estrellas distintas: en las mezclas viejas no se ve una regla clara (hasta dos de 4 estrellas dan 5).
 - Ataque × vida ÷ 10 = poder (comprobado con la configuración de Social Empires, github.com/AcidCaos/socialemperors).
