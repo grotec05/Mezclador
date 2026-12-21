@@ -303,7 +303,7 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   Heraldo de Horus + Aplastador demoníaco (6840, misma suma que Ent + Caballero elfo imperial) = Caballero elfo imperial
   34,86, Orco lancero 33,51, T-Rex 28,63 (4★); raras 1: Zombi aterrador, Topo monstruo, Araña tigre. Ningún Draggy
   ni Necro aunque entran en la franja: con poder alto la lista es corta y repite las mismas tropas.
-- Caballero elfo imperial + Draggy de 4160 (anotado como Draggy épico Enel; confirmar cuál de los 3 de 4160 es) (8840) =
+- Caballero elfo imperial + Draggy genio de fuego azul (8840) =
   Sacerdote elfo 17,43, Elfo imperial con hacha 17,02, Cíclope 16,36, Jinete de jabalí con hacha 15,7, Orco sacerdote
   15,6, Gladiador sacerdote 14,88 (4★); raras 0,5: Mago límite, Jinete turco, Kong nevado, Cría de la reina bestia,
   Balrog, Zombi aterrador. Sin T-Rex (0,56 × suma) ni Topo: el piso acá es más alto (entre 0,56 y 0,59). Ningún
