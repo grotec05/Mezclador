@@ -253,7 +253,7 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   eléctrico, escarcha y fuego, solar, Draggy dinastía 2145 → 5★). La idea "los elfos traen Draggies" queda descartada.
   Sin explicar: Draggy galaxia (2520) sale con Parca + Tigre élfico pero no con Parca + Guerrero infernal (franja más
   ancha). Ninguna franja de poder única lo explica: puede que el mezclador use otro valor que no es el poder.
-  Capturas de estas 3 mezclas en `.capturas/resultados/`, todavía sin cargar.
+  Todas estas mezclas ya están en vivo (`supabase/capturas-2026-12-21.sql` y `capturas-2026-12-21b.sql`, pegados por el dueño; 300 mezclas).
 - Barrido con Parca (5★, 2275): + Tigre élfico (980) → Jinete de dragón II, Draggy galaxia; + Espadachín guardián
   (4★, 1120) y + Guerrero infernal (4★, 1140) → Campeón espartano, Jinete de dragón II 50/50; + Momia (4★, 1250) y +
   Thor (5★, 1500) → Bárbaro, Campeón espartano, Jinete de dragón II 33,33 cada una (sin Draggies aunque Thor es 5★).
