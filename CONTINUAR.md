@@ -182,6 +182,7 @@ un dato inválido rechaza el archivo entero.
 - En vivo desde el 2026-12-21: el dueño pegó `schema.sql` (cambiaron `_canon` y `_aplicar`) y la web se publicó. En la web real reconoce bien las 9 cartas de la captura de prueba.
 
 ## Excel de unidades del dueño (2026-12-21)
+- En vivo desde 2026-12-21: el dueño pegó excel.sql y quedó comprobado (563 tropas, 561 con poder, 133 grises, 341 fotos del Excel).
 - El dueño pasó un Excel con 418 unidades: nombre, poder y una foto en color (sin cartel). Está en `.capturas/unidades.xlsx`
   (no se sube); lo que se usa queda en `app/catalogo/excel.tsv`.
 - `python3 -I supabase/generar_excel.py .capturas/unidades.xlsx` (después de generar_semilla.py) escribe `web/img/x*.png`,
