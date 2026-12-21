@@ -299,3 +299,7 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   monstruo. Cumplen franja (techo 0,77) y regla de estrellas. Ent + Espadachín guardián y Necro + Ent salieron
   idénticas a la web. La pantalla del mezclador muestra una silueta de una tropa posible (Parca; un bulto; un
   dinosaurio; ninguna con Necro + Ent) y dice "Puede salir 1 de N tropas". Según el dueño, la silueta no agrega nada: es la misma info de Probabilidades. Descartada.
+- Poder alto: Ballestero élfico + Supremo celestial ya estaba en la web y salió idéntica (7 principales acertadas).
+  Heraldo de Horus + Aplastador demoníaco (6840, misma suma que Ent + Caballero elfo imperial) = Caballero elfo imperial
+  34,86, Orco lancero 33,51, T-Rex 28,63 (4★); raras 1: Zombi aterrador, Topo monstruo, Araña tigre. Ningún Draggy
+  ni Necro aunque entran en la franja: con poder alto la lista es corta y repite las mismas tropas.
