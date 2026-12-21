@@ -41,7 +41,7 @@
     }
     filas.forEach((f) => f.sort((a, b) => a.x - b.x));
     // Una carta elegida tiene borde dorado y no se ve blanca. Las cartas van en una grilla pareja: un lugar vacío de la
-    // grilla donde hay un cartel verde de % también es una carta.
+    // grilla donde hay un cartel de % (verde, naranja o rojo) también es una carta.
     const pasos = filas.flatMap((f) => f.slice(1).map((c, i) => c.x - f[i].x)).sort((a, b) => a - b);
     if (out.length && pasos.length) {
       const paso = pasos[pasos.length >> 1], w0 = out[0].w;
@@ -58,13 +58,14 @@
     }
     return filas.flat();
   }
-  // ¿Hay un cartel verde de % arriba a la derecha de esta caja?
+  // ¿Hay un cartel de % (verde, naranja o rojo, como en glifos) arriba a la derecha de esta caja?
   function tieneCartel(img, c) {
     let n = 0, t = 0;
     for (let y = Math.round(c.y); y < Math.round(c.y + c.h * 0.14); y++) for (let x = Math.round(c.x + c.w * 0.5); x < Math.round(c.x + c.w * 0.98); x++) {
       const q = px(img, x, y), r = img.d[q], g = img.d[q + 1], b = img.d[q + 2];
       t++;
-      if ((g > r + 10 && g > b + 50 && r > 0.6 * g) || (g > 1.8 * r && g > 1.8 * b && g > 110)) n++;
+      if ((g > r + 10 && g > b + 50 && r > 0.6 * g) || (g > 1.8 * r && g > 1.8 * b && g > 110)
+        || (r > g + 40 && g > b + 50 && b < 100 && r > 150) || (r > 140 && r > 2.5 * g && r > 2.5 * b)) n++;
     }
     return n > t * 0.35;
   }
@@ -158,23 +159,26 @@
     return Int8Array.from(v, (x) => Math.round((x / (mx || 1)) * 127));
   };
 
-  // ───── El % del cartel verde (arriba a la derecha de la carta) ─────
+  // ───── El % del cartel de color (arriba a la derecha de la carta) ─────
   // Devuelve los "glifos" del número (sin el %): cada letra clara dentro del cartel, como huella chica (8×12) para comparar.
   function glifos(img, c, corte = CORTES[0]) {
     const X0 = Math.round(c.x + c.w * 0.4), X1 = Math.min(img.w - 1, Math.round(c.x + c.w * 1.02));
     const Y0 = Math.max(0, Math.round(c.y - c.h * 0.03)), Y1 = Math.min(img.h - 1, Math.round(c.y + c.h * 0.25));
     const W = X1 - X0 + 1, H = Y1 - Y0 + 1, en = (x, y) => (y - Y0) * W + (x - X0);
     const d = img.d, p = (x, y) => px(img, x, y);
-    // El cartel es verde oliva o (con % más altos) verde vivo. El verde vivo se busca solo arriba de todo, donde está el
-    // cartel, para no confundirlo con un dragón verde.
-    const verde = new Uint8Array(W * H), vivo = new Uint8Array(W * H);
+    // El cartel es verde oliva, verde vivo (% altos), naranja (% medios) o rojo (resultados raros, como 0,43 %). Los
+    // colores que no son el oliva se buscan solo arriba de todo, donde está el cartel, para no confundirlos con el dibujo.
+    const verde = new Uint8Array(W * H), vivo = new Uint8Array(W * H), naranja = new Uint8Array(W * H), rojo = new Uint8Array(W * H);
     const arriba = c.y + c.h * 0.17;
     for (let y = Y0; y <= Y1; y++) for (let x = X0; x <= X1; x++) {
-      const q = p(x, y), r = d[q], g = d[q + 1], b = d[q + 2];
-      verde[en(x, y)] = g > r + 10 && g > b + 50 && r > 0.6 * g ? 1 : 0;
-      vivo[en(x, y)] = y <= arriba && g > 1.8 * r && g > 1.8 * b && g > 110 ? 1 : 0;
+      const q = p(x, y), r = d[q], g = d[q + 1], b = d[q + 2], k = en(x, y);
+      verde[k] = g > r + 10 && g > b + 50 && r > 0.6 * g ? 1 : 0;
+      if (y > arriba) continue;
+      vivo[k] = g > 1.8 * r && g > 1.8 * b && g > 110 ? 1 : 0;
+      naranja[k] = r > g + 40 && g > b + 50 && b < 100 && r > 150 ? 1 : 0;
+      rojo[k] = r > 140 && r > 2.5 * g && r > 2.5 * b ? 1 : 0;
     }
-    // El cartel: la mancha verde más grande de la zona.
+    // Manchas de un color (con o sin diagonales).
     const comps = (mask, ocho) => {
       const visto = new Uint8Array(W * H), out = [];
       for (let s = 0; s < W * H; s++) {
@@ -193,18 +197,18 @@
       }
       return out;
     };
-    // De las manchas de los dos verdes, la más grande que tenga forma de cartel: ancho, bajito y arriba de la carta.
+    // De las manchas de los cuatro colores, la más grande que tenga forma de cartel: ancho, bajito y arriba de la carta.
     const forma = (ps) => {
       let x0 = W, x1 = 0, y0 = H, y1 = 0;
       for (const q of ps) { const x = q % W, y = (q - x) / W; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
       return ps.length >= 40 && x1 - x0 + 1 >= c.w * 0.25 && y1 - y0 + 1 <= c.h * 0.24 && y0 + Y0 <= c.y + c.h * 0.1;
     };
-    const cartel = [...comps(verde, false), ...comps(vivo, false)].filter(forma).sort((a, b) => b.length - a.length)[0];
+    const cartel = [verde, vivo, naranja, rojo].flatMap((m) => comps(m, false)).filter(forma).sort((a, b) => b.length - a.length)[0];
     if (!cartel) return null;
-    // Por fila, de dónde a dónde va el verde del cartel: las letras están adentro.
+    // Por fila, de dónde a dónde va el color del cartel: las letras están adentro.
     const izq = new Int32Array(H).fill(W), der = new Int32Array(H).fill(-1);
     for (const q of cartel) { const x = q % W, y = (q - x) / W; if (x < izq[y]) izq[y] = x; if (x > der[y]) der[y] = x; }
-    // Letras: más claras que el verde (que casi no tiene azul). En capturas borrosas (del celular) las letras son menos
+    // Letras: más claras que el cartel (que casi no tiene azul). En capturas borrosas (del celular) las letras son menos
     // claras: leer() prueba con cortes más bajos si con el normal no sale un número.
     const adentro = new Uint8Array(W * H);
     for (let y = 0; y < H; y++) for (let x = izq[y] + 2; x < der[y] - 1; x++) {
@@ -239,11 +243,24 @@
     }
     // Dos números que se tocan por un píxel: más anchos que un número. Se cortan por la columna con menos letra.
     const partir = (g) => {
-      if ((g.x1 - g.x0 + 1) / alto <= 0.8) return [g];
-      const n = new Int32Array(g.x1 - g.x0 + 1);
-      for (const q of g.ps) n[(q % W) - g.x0]++;
-      let m = 2;
-      for (let i = 3; i < n.length - 3; i++) if (n[i] < n[m]) m = i;
+      const w = g.x1 - g.x0 + 1;
+      if (w / alto <= 0.8) return [g];
+      // Por columna: cuánta letra hay, con el brillo de verdad (no solo sí/no), y en cuántas filas. El hueco entre dos
+      // números casi no tiene letra de arriba a abajo; el agujero de un 0 sí (arriba y abajo). Si ninguna columna está
+      // casi vacía, se corta igual solo si es claramente ancho para un número.
+      const n = new Float64Array(w), filas = new Int32Array(w);
+      for (let x = 0; x < w; x++) for (let y = fy0; y <= fy1; y++) {
+        const v = d[p(x + g.x0 + X0, y + Y0) + 2];
+        n[x] += Math.max(0, v - 90);
+        if (adentro[y * W + x + g.x0]) filas[x]++;
+      }
+      const centro = (w - 1) / 2;
+      let m = -1;
+      for (const vale of [(i) => filas[i] <= 1, () => w / alto > 1.05]) {
+        for (let i = 2; i < w - 2; i++) if (vale(i) && (m < 0 || n[i] < n[m] - 1e-9 || (Math.abs(n[i] - n[m]) < 1e-9 && Math.abs(i - centro) < Math.abs(m - centro)))) m = i;
+        if (m >= 0) break;
+      }
+      if (m < 0) return [g];
       const a = g.ps.filter((q) => (q % W) - g.x0 < m), b = g.ps.filter((q) => (q % W) - g.x0 > m);
       return a.length && b.length ? [...partir(caja(a)), ...partir(caja(b))] : [g];
     };
@@ -286,9 +303,11 @@
       const [a] = Object.entries(porLetra).sort((x, y) => y[1] - x[1]);
       texto += a && a[1] > 0.55 ? a[0] : '?';
     }
-    // El juego muestra dos decimales ("12,82 %") o ninguno si es redondo ("10 %"). A veces la coma sale tan tenue que no
-    // se ve: cuatro o cinco números seguidos son con decimales.
-    const m = /^(\d{1,3}),(\d{2})$/.exec(texto) || /^(\d{2,3})(\d{2})$/.exec(texto) || /^(\d{1,3})()$/.exec(texto);
+    // El juego muestra hasta dos decimales ("12,82 %", "8,2 %") o ninguno si es redondo ("10 %"). A veces la coma sale
+    // tan tenue que no se ve (o queda pegada al número de al lado): cuatro o cinco números seguidos son con dos decimales,
+    // y un 0 adelante de otros números es "0,…" (0,43 %: los resultados raros).
+    const m = /^(\d{1,3}),(\d{1,2})$/.exec(texto) || /^([1-9]\d{1,2})(\d{2})$/.exec(texto) || /^(0)(\d{1,2})$/.exec(texto)
+      || /^([1-9]\d{0,2}|0)()$/.exec(texto);
     if (!m) return null;
     const p = Number(m[1] + '.' + (m[2] || '0'));
     return p >= 0 && p <= 100 ? p : null;

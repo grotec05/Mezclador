@@ -166,10 +166,16 @@ un dato inválido rechaza el archivo entero.
   `supabase/capturas.json` (qué dice cada carta). Ese script también mide cuántos % lee bien.
 - Números: además de los de las capturas, `generar_huellas.js` dibuja ejemplos de los 10 dígitos con letras parecidas a la
   del juego (Liberation Sans y DejaVu Sans Bold, sobre los dos verdes del cartel). Medido con cada captura leída con los
-  ejemplos de las otras: 28 de 38 bien.
+  ejemplos de las otras: 28 de 38 bien (al principio; ver abajo lo medido después).
 - No hay forma confiable de saber si un número se leyó bien. Lo que avisa es la suma: si lo leído no suma 100 (±0,1),
   la página marca en amarillo todos los %. Si suma 100, solo pudo fallar algún centésimo (al dueño no le importan).
-- El juego muestra "10 %" sin decimales cuando es redondo. El cartel es verde oliva o verde vivo (en % altos).
+- El juego muestra "10 %" sin decimales cuando es redondo y "8,2 %" sin el 0 final. El cartel es verde oliva, verde vivo
+  (% altos), naranja (% medios) o rojo (resultados raros, como 0,43 %).
+- Lectura del % (2026-12-21b): cartel naranja y rojo; "0,43" leído aunque la coma se pegue ("043"); en capturas chicas
+  (cartas de 85 px, letras de 6 px de alto) dos números pegados se cortan por la columna casi vacía (mirando el brillo
+  real), y un 0 no se corta por su agujero. Con las 25 capturas anotadas: 93 de 162 bien leídas con los ejemplos de las
+  otras capturas, y 130 de 162 con todos los ejemplos (lo que hace la web). Siguen mal las capturas borrosas (webp con
+  letras tenues) y la del celular en inglés (antes 2 de 7, ahora 0 de 7).
 - Si una tropa tiene en los resultados otro dibujo que en la enciclopedia (Dragón Bahamut negro), su carta de la captura
   se agrega como referencia extra al final de `cartas.bin`.
 - Con más capturas del dueño: copiarlas a `.capturas/resultados/`, anotarlas en `capturas.json` y volver a correr el script.
