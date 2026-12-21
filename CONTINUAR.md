@@ -199,3 +199,17 @@ un dato inválido rechaza el archivo entero.
   el Escorpión de 1980 = Escorpión (mitológico).
 - Si el poder no coincide, gana la enciclopedia: Sanador vudú (Excel 90, enc. 150), Drácula (432/640), Trol de guerra (520/640);
   Esqueleto y Jinete de rinoceronte están dos veces en el Excel con dos poderes.
+
+## Regla del mezclador (deducida, 2026-12-21)
+Con 5 capturas del dueño (Balrog / Kong nevado / Mago potenciador de ataque + Draggy épico del trueno / Draggy Bahamut
+supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezclas de la web:
+- Estrellas: en cada mezcla todos los resultados tienen las mismas estrellas (164 de 164 mezclas con estrellas conocidas).
+  Las 5 tropas mezcladas tienen 5 estrellas y los 47 resultados también. Hades, Esfinge, Vulcano, Titán Pyros y Paladín
+  plateado (4 estrellas, dato del dueño) tienen el poder justo pero no salen.
+- Poder: el resultado tiene como máximo ~0,775 × (suma del poder de las dos) y como mínimo lo mayor entre la tropa más
+  fuerte de las dos y ~0,58 × suma. Las dos tropas mezcladas no salen.
+- Los % van por escalones (Dragón tormentoso y furioso suelen estar arriba); falta saber qué los decide.
+- Falta: qué estrellas salen si se mezclan tropas de distintas estrellas. En las mezclas viejas la franja de poder encaja
+  en ~la mitad (pueden tener errores o faltar las estrellas para filtrar).
+- Las pastillas naranjas de % (p. ej. 8,82 %) no se leen todavía en Pegar captura.
+- Ataque × vida ÷ 10 = poder (comprobado con la configuración de Social Empires, github.com/AcidCaos/socialemperors).
