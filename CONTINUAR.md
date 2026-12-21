@@ -288,3 +288,9 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   que salen solo si una de las mezcladas es Mago, Mago rojo o Alto elfo (15 de 15 y 0 de 31). El salto de techo
   0,90 / 0,775 entre suma 2080 y 2100 queda en duda: puede ser parte de esas familias. Cada tropa tiene un peso fijo
   (sus % mantienen la proporción entre mezclas).
+- Pruebas 22 a 24: Jinete de dragón II + Espadachín guardián = Bárbaro y Campeón espartano 50/50, sin Víbora gigante
+  (los "extras" de cada par no siguen un patrón visible). Tigre élfico + Espadachín de Hermes = exacta: lo mismo que
+  Tigre élfico + Mago rojo sin la familia de magos; los % se predicen con los pesos de otra mezcla con error < 0,01.
+  Alto elfo + Espadachín de Hermes (1763) = 18 principales de 4★ y 10 raras de 5★ (Mago rojo + Alto elfo, dos 5★,
+  da solo 4 magos de 5★): las estrellas de las mezcladas sí importan (dos 5★ = 5★). Aquiles 1550 = 0,879 × suma:
+  confirma el techo ~0,90 a poco poder.
