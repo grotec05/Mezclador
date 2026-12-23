@@ -376,3 +376,6 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   Calculadora "Soul Mixer - God Slayers" (archivo del dueño): rango mayor+1 a suma × 0,835/0,76/0,69/0,625, familias por
   categoría (humanos, bestias, colosos, dragones, draggies, jinetes); contra 297 mezclas: 5 perfectas (nuestra: 152),
   44 % de acierto (nuestra: 86 %); llama imposibles a 20 mezclas reales.
+- El dueño pidió quitar las 7 mezclas de poder alto que subió juntas (2026-12-23, 21:19-21:34): el SQL ya no las carga
+  y las borra. Lo deducido arriba con ellas (techo 0,61-0,72, jinetes que no salen, salto a las de arriba) queda en duda
+  hasta tener capturas confirmadas.
