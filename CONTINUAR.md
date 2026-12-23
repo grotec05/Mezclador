@@ -379,3 +379,12 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
 - El dueño pidió quitar las 7 mezclas de poder alto que subió juntas (2026-12-23, 21:19-21:34): el SQL ya no las carga
   y las borra. Lo deducido arriba con ellas (techo 0,61-0,72, jinetes que no salen, salto a las de arriba) queda en duda
   hasta tener capturas confirmadas.
+- 2026-12-23 ~21:51-22:03, el dueño subió 17 mezclas nuevas (aportes 38-56), sumas de 4190 a 263264. Todas cumplen
+  "más fuerte que la mayor". Los Jinetes de dragón y Jinetes de Bahamut nunca salen como resultado, ni en medio del rango.
+  Con poder alto pesa el tipo (categorías de la calculadora God Slayers): dragón + dragón da solo dragones; coloso + coloso
+  da solo colosos y dioses; mixtas dan los dos tipos con escalón × 1,25 entre tipos. Draggy + Draggy (extremo del bosque
+  + épico del trueno) dio solo bestias (T-Rex, Kong, Balrog...), ningún Draggy. El rango con poder alto es una franja
+  angosta que depende del par: Coloso del bosque + bosque/fuego da dioses elementales (0,60 × suma) y bosque + agua da
+  Coloso Génesis de la tierra y Dios elemental del alma (0,70-0,73). Coloso del bosque + Dragón Bahamut celeste repite el
+  resultado de la mezcla quitada con "Jinete de dragón Bahamut celeste": esa tenía mal leída la tropa mezclada.
+  Siguen en la base 2 de las 7 quitadas (Coloso del bosque / Dios elemental del agua + Jinete de dragón Bahamut celeste).
