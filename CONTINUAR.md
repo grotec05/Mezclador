@@ -355,3 +355,9 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   - Ejemplos: Jinete de elefante y Thor tienen el mismo poder (1500), pero solo el Jinete (mismo grupo exacto,
     melee medium normal) trae al Elefante negro. Escorpión (mitológico) casi nunca sale (1 de 27). Los invocados
     salen sobre todo con el Necroguerrero alado.
+- Predictor de prueba (2026-12-23): archivo predictor.html (local, fuera de git; no publicado). Lógica: rango de poder,
+  regla de estrellas, tipo de ataque + grupo exacto del juego original con ajuste aprendido por tropa, relleno de
+  Draggies, pesos por tropa para los %. Tipos deducidos de los datos para las tropas que no están en el juego original
+  (Mago rojo a distancia; Hermes, Bárbaro, Caballero infernal y grifo, cuerpo a cuerpo…). Contra las 299 mezclas
+  conocidas (que usó para aprender): 153 perfectas, 87 % de las tropas, error de % de 0,01 en las perfectas.
+  Fuentes en el scratchpad: pred/ (datos.py, pred.js, armar.py, probar.js, diag.js).
