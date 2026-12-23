@@ -383,7 +383,7 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   "más fuerte que la mayor". Los Jinetes de dragón y Jinetes de Bahamut nunca salen como resultado, ni en medio del rango.
   Con poder alto pesa el tipo (categorías de la calculadora God Slayers): dragón + dragón da solo dragones; coloso + coloso
   da solo colosos y dioses; mixtas dan los dos tipos con escalón × 1,25 entre tipos. Draggy + Draggy (extremo del bosque
-  + épico del trueno) dio solo bestias (T-Rex, Kong, Balrog...), ningún Draggy. El rango con poder alto es una franja
+  + épico del trueno) dio solo bestias, pero el dueño pidió sacar esa mezcla: no tomarla en cuenta. El rango con poder alto es una franja
   angosta que depende del par: Coloso del bosque + bosque/fuego da dioses elementales (0,60 × suma) y bosque + agua da
   Coloso Génesis de la tierra y Dios elemental del alma (0,70-0,73). Coloso del bosque + Dragón Bahamut celeste repite el
   resultado de la mezcla quitada con "Jinete de dragón Bahamut celeste": esa tenía mal leída la tropa mezclada.

@@ -20,3 +20,5 @@ delete from public.mezclas where clave = 'r9c864842ae+rf06092e2c7';  -- Mesías 
 delete from public.mezclas where clave = 'r7170e54183+rb9de527e66';  -- Jinete de dragón Bahamut celeste + Coloso elemental del alma
 -- Era con el Jinete de dragón Bahamut celeste (queda cargada arriba): se borra la versión con el Dragón Bahamut celeste.
 delete from public.mezclas where clave = 'r698935f7c3+re411dd8431';  -- Coloso elemental del bosque + Dragón Bahamut celeste
+-- El dueño pidió sacar esta.
+delete from public.mezclas where clave = 'rd91cbf234c+rdc5970768c';  -- Draggy extremo del bosque + Draggy épico del trueno
