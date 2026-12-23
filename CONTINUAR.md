@@ -327,3 +327,8 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   En total 260 de 279 (93 %). Falla sobre todo en sumas de 2375 a 2690 con Jinete de elefante o Aquiles (2 de 5★ y
   salen igual) y con Necroguerrero alado + Alto elfo o Mago rojo. La regla 2 necesita saber qué 5★ salen de las otras
   familias, así que todavía no predice sola.
+- Idea del dueño "la familia es 5★": no; las 5★ salen partidas en 237 de 301 mezclas. Pero apareció algo mejor:
+  los GRUPOS DEL JUEGO (campo grupo, el de la enciclopedia: Héroes III, Magos II, Bestias originales, Jinetes…) salen
+  en bloque. Contando grupo + estrellas, en el 98 % de los casos salen todas sus tropas del rango o ninguna
+  (546 todas, 302 ninguna, 20 algunas). La familia Draggy es justamente un grupo del juego original.
+  Próximo paso: averiguar qué decide qué grupos se prenden (¿una tabla grupo + grupo → grupos?).
