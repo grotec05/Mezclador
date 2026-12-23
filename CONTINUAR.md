@@ -319,3 +319,11 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   - El resto, solo con poder: 68 % de acierto, 56 de 303 mezclas perfectas (69 % y 78 con la regla de estrellas).
     El resto no es una sola familia.
   Scripts: dos_familias.py y bloques.py en el scratchpad (se pierden al cerrar la sesión).
+- Interruptor de la familia Draggy (279 mezclas con Draggies en el rango):
+  1. Si una de las mezcladas es de la familia Draggy, salen siempre (44 de 44).
+  2. Si no, salen cuando de las demás tropas de 5★ que salen hay 0 o 1 (216 de 235): los Draggies rellenan
+     cuando faltan 5★. Ejemplo: Jinete de dragón II + Hermes (solo Campeón de 5★) trae Draggies; Jinete II + Tigre
+     élfico (Campeón + 2 invocados) no.
+  En total 260 de 279 (93 %). Falla sobre todo en sumas de 2375 a 2690 con Jinete de elefante o Aquiles (2 de 5★ y
+  salen igual) y con Necroguerrero alado + Alto elfo o Mago rojo. La regla 2 necesita saber qué 5★ salen de las otras
+  familias, así que todavía no predice sola.
