@@ -347,3 +347,11 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   - Modelo completo (poder + estrellas + tipo + relleno de Draggies): 84 % de acierto contra 58 % de solo poder;
     73 de 171 mezclas perfectas. Error principal: tropas cuerpo a cuerpo que coinciden y no salen (149).
   Scripts en el scratchpad: se_map.py (cruce) y se_test.py (pruebas).
+- Afinando la regla del tipo (1699 casos tropa-mezcla, sin Draggies):
+  - Solo tipo: 86,3 %. Separar por tipo, sumar tamaño o velocidad, otros campos del juego original (raza, alcance,
+    vuela, etc.), corrección por grupo de la enciclopedia o "escalones" (grupo exacto y después tipo): no mejoran.
+  - Lo que sí mejora: aprender de otras mezclas, para cada tropa resultado, cómo se porta según coincida en tipo y en
+    grupo exacto con las mezcladas: 90,6 % en mezclas que no se usaron para aprender.
+  - Ejemplos: Jinete de elefante y Thor tienen el mismo poder (1500), pero solo el Jinete (mismo grupo exacto,
+    melee medium normal) trae al Elefante negro. Escorpión (mitológico) casi nunca sale (1 de 27). Los invocados
+    salen sobre todo con el Necroguerrero alado.
