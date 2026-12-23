@@ -388,3 +388,8 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   Coloso Génesis de la tierra y Dios elemental del alma (0,70-0,73). Coloso del bosque + Dragón Bahamut celeste repite el
   resultado de la mezcla quitada con "Jinete de dragón Bahamut celeste": esa tenía mal leída la tropa mezclada.
   Siguen en la base 2 de las 7 quitadas (Coloso del bosque / Dios elemental del agua + Jinete de dragón Bahamut celeste).
+- Predictor actualizado (2026-12-23): usa todas las mezclas de la base más el SQL pendiente (334). Con suma de 10.000 o
+  más usa otra regla: franja 0,58-0,67 × suma, nunca jinetes, solo del mismo tipo si las dos mezcladas son del mismo tipo
+  (categorías de la calculadora God Slayers; jinete = dragón), y si la franja está vacía, las primeras de más arriba.
+  Probado sin ver cada mezcla (21 de poder alto): regla vieja 34 % de tropas y 2 exactas; nueva 40,6 % y 5 exactas.
+  Con poder alto sigue flojo: la franja cambia según el par (Coloso del bosque + agua vs + bosque).
