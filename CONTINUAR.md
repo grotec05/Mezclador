@@ -367,3 +367,12 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   le faltó Cíclope (lo descartó) y Orco con doble hacha (6900, nunca visto, de Orcos oscuros III: ¿lo trae el Orco
   lancero?); agregó Zombi aterrador que no salió. Piso con poder alto: Zombi 5250 = 0,568 × suma afuera, Sacerdote elfo
   0,591 adentro (con poco poder era 0,537-0,557).
+- 2026-12-23, mezclas de poder alto cargadas por el dueño desde la web (aportes 24-34). Encontrado:
+  Jinetes de dragón (con dragón) nunca salen como resultado (hasta 7 en el rango, ninguno salió); si en el rango solo
+  hay jinetes, salen las siguientes de arriba (Draggy dinastía eléctrico + Jinete de dragón solar = Colosos a 1,09 × suma);
+  el techo baja a 0,61-0,72 × suma; escalón × 1,25 entre dioses y dragones; el juego deja mezclar 2210 con 27720.
+  Dos cartas mal leídas (aportes 28 y 29) corregidas en este SQL. Rara, a confirmar: Draggy ancestral + Dragón extremo
+  del bosque dio dragones épicos a 1,4-1,47 × suma, saltando 15 dragones del medio.
+  Calculadora "Soul Mixer - God Slayers" (archivo del dueño): rango mayor+1 a suma × 0,835/0,76/0,69/0,625, familias por
+  categoría (humanos, bestias, colosos, dragones, draggies, jinetes); contra 297 mezclas: 5 perfectas (nuestra: 152),
+  44 % de acierto (nuestra: 86 %); llama imposibles a 20 mezclas reales.
