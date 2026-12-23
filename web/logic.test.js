@@ -125,6 +125,18 @@ test('unidades agrupa como la enciclopedia y deja al final las que no tienen gru
   assert.deepEqual(W.unidades({ tropas: { a: { nombre: 'A', grupo: 'G', orden: 1 } } }), [{ grupo: 'G', ids: ['a'] }]);
 });
 
+test('porPoder ordena por poder, desempata por nombre y deja al final las que no tienen poder', () => {
+  const d = { tropas: {
+    a: { nombre: 'Baja', poder: 100 },
+    b: { nombre: 'Alta', poder: 900 },
+    c: { nombre: 'Sin poder' },
+    d: { nombre: 'Beta', poder: 500 },
+    e: { nombre: 'Alfa', poder: 500 },
+  } };
+  assert.deepEqual(W.porPoder(d), ['b', 'e', 'd', 'a', 'c']);
+  assert.deepEqual(W.porPoder(d, false), ['a', 'e', 'd', 'b', 'c']);
+});
+
 test('esGris mira si casi todos los píxeles son grises', () => {
   const px = (...rgb) => Uint8ClampedArray.from(Array(4).fill([...rgb, 255]).flat());
   assert.equal(W.esGris(px(120, 120, 120)), true);

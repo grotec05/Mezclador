@@ -70,6 +70,8 @@ td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertic
   .lista .pic{width:36px}
 }
 .sub{color:var(--dim);margin:8px 0 0}
+.orden{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.orden button[aria-pressed="true"]{background:var(--gold);color:#2a1206;border-color:var(--gold)}
 .centro{justify-content:center}
 .error{color:var(--warn);font-weight:700;margin:8px 0 0}
 .error:empty{display:none}

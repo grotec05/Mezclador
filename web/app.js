@@ -86,11 +86,23 @@ function mezcla(a, b) {
 // ───── Unidades (como la enciclopedia del juego) ─────
 function unidades() {
   document.title = 'Unidades — Mezclador de tropas';
-  const grupos = window.W.unidades(datos);
+  const modos = { enciclopedia: 'Como el juego', mas: 'Más poder primero', menos: 'Menos poder primero' };
+  let modo = 'enciclopedia';
+  try { if (modos[localStorage.getItem('ordenUnidades')]) modo = localStorage.getItem('ordenUnidades'); } catch {}
+  const carta = (id) => linkTropa(id, datos.tropas[id].poder != null ? `<b class="pw">${window.W.fmtPoder(datos.tropas[id].poder)}</b>` : '');
+  const lista = modo === 'enciclopedia'
+    ? window.W.unidades(datos).map((g) => `<section class="grupo"><h3>${esc(g.grupo)}</h3><div class="grid">${g.ids.map(carta).join('')}</div></section>`).join('')
+    : `<div class="grid">${window.W.porPoder(datos, modo === 'mas').map(carta).join('')}</div>`;
   vista.innerHTML = `<h2>Unidades (${idx.porNombre.length})</h2>
-    <p class="sub">En el orden de la enciclopedia del juego. Las imágenes en gris son de unidades que todavía nadie subió en color.</p>
-    ${grupos.map((g) => `<section class="grupo"><h3>${esc(g.grupo)}</h3><div class="grid">${g.ids.map((id) =>
-      linkTropa(id, datos.tropas[id].poder != null ? `<b class="pw">${window.W.fmtPoder(datos.tropas[id].poder)}</b>` : '')).join('')}</div></section>`).join('')}`;
+    <div class="orden" role="group" aria-label="Ordenar unidades">${Object.entries(modos).map(([k, t]) =>
+      `<button type="button" data-orden="${k}" aria-pressed="${k === modo}">${t}</button>`).join('')}</div>
+    <p class="sub">${modo === 'enciclopedia' ? 'En el orden de la enciclopedia del juego.' : 'Ordenadas por poder; las que no tienen poder cargado van al final.'} Las imágenes en gris son de unidades que todavía nadie subió en color.</p>
+    ${lista}`;
+  vista.querySelectorAll('[data-orden]').forEach((b) => b.addEventListener('click', () => {
+    try { localStorage.setItem('ordenUnidades', b.dataset.orden); } catch {}
+    unidades();
+    listo();
+  }));
 }
 
 function noExiste() {
