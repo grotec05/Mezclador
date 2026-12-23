@@ -361,3 +361,9 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   (Mago rojo a distancia; Hermes, Bárbaro, Caballero infernal y grifo, cuerpo a cuerpo…). Contra las 299 mezclas
   conocidas (que usó para aprender): 153 perfectas, 87 % de las tropas, error de % de 0,01 en las perfectas.
   Fuentes en el scratchpad: pred/ (datos.py, pred.js, armar.py, probar.js, diag.js).
+- Primera prueba del predictor con una mezcla nueva: Caballero elfo imperial + Orco lancero (9240). Real: 7 principales
+  de 4★ (Sacerdote elfo 15,02, Elfo imperial con hacha 14,67, Cíclope 14,1, Jinete de jabalí con hacha 13,52, Orco con
+  doble hacha 13,44, Orco sacerdote 13,44, Gladiador sacerdote 12,82) y 5 raras de 0,6. Predicción: acertó 10 de 12;
+  le faltó Cíclope (lo descartó) y Orco con doble hacha (6900, nunca visto, de Orcos oscuros III: ¿lo trae el Orco
+  lancero?); agregó Zombi aterrador que no salió. Piso con poder alto: Zombi 5250 = 0,568 × suma afuera, Sacerdote elfo
+  0,591 adentro (con poco poder era 0,537-0,557).
