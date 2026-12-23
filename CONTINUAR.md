@@ -332,3 +332,9 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   en bloque. Contando grupo + estrellas, en el 98 % de los casos salen todas sus tropas del rango o ninguna
   (546 todas, 302 ninguna, 20 algunas). La familia Draggy es justamente un grupo del juego original.
   Próximo paso: averiguar qué decide qué grupos se prenden (¿una tabla grupo + grupo → grupos?).
+- Qué prende cada grupo (2452 casos grupo-mezcla, con regla de estrellas y sin los del borde del rango):
+  - Solo el grupo (cada grupo sí o no fijo): acierta 76 % en casos nuevos.
+  - Tabla "tropa mezclada (o su grupo) → grupos que trae", aprendida de otras mezclas: 85 %. Par de grupos: 87 %.
+  - No importa la posición por poder dentro del rango, ni hay un número fijo de grupos prendidos.
+  - Cercanía en la enciclopedia: tendencia débil (80 % prendido si están cerca, ~55 % lejos).
+  Conclusión provisoria: el juego tendría una tabla a mano por grupos (no tropa por tropa), más el relleno de Draggies.
