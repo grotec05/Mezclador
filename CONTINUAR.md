@@ -310,3 +310,12 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   Draggy de 5040 ni Necropaladín: en poder alto los Draggies no salen como resultado.
 - Dato del dueño: MEZCLAR gasta solo 1 de las 2 tropas y no cobra cristales; los cristales (3 o 5 según la mezcla)
   son opcionales para no perder ninguna. La tropa que se pierde es al azar.
+- Idea del dueño, "dos familias": los Draggies y el resto, y solo importa el poder. Probado con 303 mezclas:
+  - La familia Draggy incluye 6 tropas más: Esbirro del pantano, Esbirro de Vulcano y los Esbirros elementales del
+    bosque, del alma, del agua y de la luz (se portan como Draggies en el 100 % de los casos).
+  - La familia Draggy es un bloque de todo o nada: en 278 de 279 mezclas salen todos los del rango de poder o ninguno.
+    Si una de las mezcladas es de la familia, salen siempre (23 de 24). Si no, a veces sí y a veces no (78 sí, 177 no),
+    y depende de las tropas mezcladas (Thor los trae 16 de 25 veces, Neptuno 1 de 21). Ese interruptor no está resuelto.
+  - El resto, solo con poder: 68 % de acierto, 56 de 303 mezclas perfectas (69 % y 78 con la regla de estrellas).
+    El resto no es una sola familia.
+  Scripts: dos_familias.py y bloques.py en el scratchpad (se pierden al cerrar la sesión).
