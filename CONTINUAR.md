@@ -338,3 +338,12 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   - No importa la posición por poder dentro del rango, ni hay un número fijo de grupos prendidos.
   - Cercanía en la enciclopedia: tendencia débil (80 % prendido si están cerca, ~55 % lejos).
   Conclusión provisoria: el juego tendría una tabla a mano por grupos (no tropa por tropa), más el relleno de Draggies.
+- Idea del dueño: usar los grupos del juego original (campo groups de la config de 2012: tipo de ataque melee/ranged,
+  tamaño small/medium/big, velocidad slow/normal/fast, y especiales draggy/dragon/god). Cruzamos tropas por poder
+  (ataque × vida / 10) y palabras del nombre: 323 de 561 cruzadas (146 de las 196 que salen; las nuevas no están).
+  - Si una tropa del rango es del mismo grupo original que una mezclada, sale el 96 % de las veces.
+  - Mejor regla simple: sale si coincide en TIPO (cuerpo a cuerpo / a distancia) con alguna mezclada: 85,4 %
+    (si coincide sale 88 %, si no 18 %). Tamaño y velocidad no suman.
+  - Modelo completo (poder + estrellas + tipo + relleno de Draggies): 84 % de acierto contra 58 % de solo poder;
+    73 de 171 mezclas perfectas. Error principal: tropas cuerpo a cuerpo que coinciden y no salen (149).
+  Scripts en el scratchpad: se_map.py (cruce) y se_test.py (pruebas).
