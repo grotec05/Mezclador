@@ -393,3 +393,10 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   (categorías de la calculadora God Slayers; jinete = dragón), y si la franja está vacía, las primeras de más arriba.
   Probado sin ver cada mezcla (21 de poder alto): regla vieja 34 % de tropas y 2 exactas; nueva 40,6 % y 5 exactas.
   Con poder alto sigue flojo: la franja cambia según el par (Coloso del bosque + agua vs + bosque).
+- 2026-12-24 (02:55-03:01), 8 mezclas nuevas del dueño, sumas 8750-20275. El predictor, sin haberlas visto, acertó 27 %.
+  Aprendido: Draggy + Dragón da solo dragones (el Draggy cuenta como dragón); Draggy + Draggy da bestias y humanos de
+  4★ (Balrog, Kong nevado, Mago límite...), ningún Draggy, igual que la mezcla que el dueño había sacado; con tipos
+  mezclados los dragones van un escalón abajo (× 0,8: 12,82/10,26, 20,9/16,72, 10,66/8,53, 4/3,2). El techo baja con el
+  poder: 0,775 hasta 15.000, 0,72 hasta 30.000, 0,67 más arriba (parecido a la calculadora God Slayers). Predictor
+  cambiado a eso (piso 0,58): mezclas de 10.000 o más pasan de 35 % y 5 exactas a 48 % y 10 exactas (27 mezclas).
+  Lo más flojo: sumas de 10.000 a 15.000 (38 %).
