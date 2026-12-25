@@ -503,4 +503,7 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   furioso, tormentoso y Saiyan llevan +3 puntos fijos que ponen las demás en proporción. Cierra 670 de 676 % (los otros 6 están en 2 mezclas con
   Jinete de Dragón toro furioso). Las de 4★ siguen con un peso propio por tropa. Está en capturas-2026-12-25c.sql (2 mezclas, sin pegar).
 - 2026-12-25: Necroguerrero alado + Espadachín de Hermes: exacta (Campeón espartano, Gólem invocado y Yeti invocado, 33,33). La población queda probada
-  para los dos lados. Tanda cerrada: capturas-2026-12-25c.sql con 3 mezclas, falta pegarla (tiene que dar 3).
+  para los dos lados. Tanda cerrada: capturas-2026-12-25c.sql con 3 mezclas, pegada y revisada en la web.
+- Pruebas que siguen, predicción fijada: Supremo celestial + Jinete de dragón III (Hércules 26,5, Poseidón 24,4, Coloso de Rodas 23,5, Paladín
+  vengador 22,5 y 30 raras de 0,1); Soldado celestial + Espadachín poderoso (Lancero celestial 100); Mago blanco + Gólem de piedra (Mago negro y
+  Mago rojo 50); Ent + Mecha celestial (Bárbaro, Campeón espartano, Parca, Jinete de dragón II, Víbora gigante y Esbirro del dios del mal oscuro 16,67).
