@@ -496,3 +496,5 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   cuentan en la medida (datos.json: cambio, viejas): 333 exactas de 354. SQL: supabase/capturas-2026-12-25b.sql (tiene que dar 23).
 - 2026-12-25: primera prueba de la regla única: Jinete de dragón II + Neptuno, predicción fijada antes, exacta (Bárbaro 50, Campeón espartano 50, sin
   Gólem ni Yeti invocados, como manda la población). Las capturas nuevas se juntan en supabase/capturas-2026-12-25c.sql (sin pegar).
+- 2026-12-25: Espadachín real + Caballero poderoso no se pueden mezclar: según el dueño, es un error del juego que tienen que corregir. El
+  predictor lo avisa (datos.json: noDeja). La regla de 1★ + 1★ queda sin probar con las estrellas nuevas.
