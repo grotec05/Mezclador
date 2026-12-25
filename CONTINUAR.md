@@ -723,3 +723,6 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   que dar 8; la web sigue en 377). Medida: 380 de 380. El corte de 7000 (piso) no cambia ningún resultado con las tropas del dueño: no hace falta afinarlo. Próxima, fija: Orco lancero + Necroguerrero alado:
     fija: 7035 4560-5452 Caballero elfo imperial 4★ 53.26, T-Rex 4★ 43.74, T-Rex de fuego 5★ 0.65, Topo monstruo 5★ 0.65, Zombi aterrador 5★ 0.65, Draggy épico del trueno 5★ 0.52, Draggy épico nebulosa 5★ 0.52
     sin relleno (Zombi aterrador solo, no saldría): Caballero elfo imperial 54.91, T-Rex 45.09
+- 2026-12-25: Orco lancero + Necroguerrero alado (captura): 7 de 7 (Caballero elfo imperial 53,25, T-Rex 43,75; las de 5★ justas). El relleno de otros tipos funciona igual con poder alto. capturas-2026-12-25j.sql: 9 (sin
+  pegar, tiene que dar 9; la web sigue en 377). Medida: 381 de 381. Próxima, fija:
+    Orco lancero + Supremo celestial 7520 4560-5828 4★ o2 g6 5 3 + 4★ o2 g1 5 3 9: Sacerdote elfo 5460 4★ 26.29, Caballero elfo imperial 4680 4★ 25.82, Jinete de jabalí con hacha 5805 4★ 23.67, T-Rex 4950 4★ 21.21, Balrog 5775 5★ 0.60, Caballero T-Rex 5775 5★ 0.60, T-Rex de fuego 5440 5★ 0.60, Topo monstruo 4810 5★ 0.60, Zombi aterrador 5250 5★ 0.60
