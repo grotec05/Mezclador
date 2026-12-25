@@ -534,3 +534,7 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   dragones, menos Jinete de dragón I, II y III. Da 319 de 325 exactas con suma < 10000 y 32 de 34 con más (antes 18); sin usar cada mezcla para
   decidir qué tropas salen, 30 de 34 (los cortes de la franja sí se sacaron de todas). Quedan Coloso elemental del agua + del bosque y Dragón
   furioso + T-Rex de fuego. Los cortes 16500 y 100000 son aproximados: no hay capturas entre 15520 y 17860 ni entre 92020 y 192384.
+- 2026-12-25: pegados y revisados en la web capturas-2026-12-25d.sql (4 mezclas; 363 en total) y fotos-2026-12-25.sql (14 fotos; 119 grises). Las fotos
+  de los dos jinetes ya están en main (33fc718).
+  Dios elemental del agua + Jinete de dragón Bahamut celeste y Mesías etéreo medieval + Jinete de dragón estelar estaban entre las 7 quitadas el
+  2026-12-23 "hasta tener capturas confirmadas": ahora la tienen (captura de las dos tropas y de los resultados).
