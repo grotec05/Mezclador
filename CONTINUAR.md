@@ -513,3 +513,4 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   No proponer más pruebas de 1★ + 1★: esa parte de la regla queda sin confirmar (solo hay 3 capturas, 2 de antes del cambio de estrellas).
 - 2026-12-25: **por el momento el juego no deja combinar ninguna tropa de 1★ con otra de 1★** (dicho por el dueño). Reemplaza lo anotado arriba por
   pareja (Espadachín real + Caballero poderoso, Caballero real + Espadachín poderoso): el predictor lo avisa y no las recomienda (pred.js: bloqueada).
+- 2026-12-25: Mago blanco + Gólem de piedra: exacta (Mago negro 50, Mago rojo 50). Tanda nueva en supabase/capturas-2026-12-25d.sql (sin pegar).
