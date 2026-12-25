@@ -748,3 +748,11 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
       pesado, solo 2★ con Esqueleto: Espadachín de élite 2★ 44.71, Caballero de la alianza 2★ 27.50, Esqueleto 2★ 27.78
       pesado, 4★ y 2★ juntas: Arquero real elfo 4★ 18.76, Arquero infernal 4★ 17.08, Arquero elfo 4★ 12.11, Esqueleto 2★ 14.46, Espadachín de élite 2★ 23.27, Caballero de la alianza 2★ 14.32
       pesado, solo 4★: Arquero real elfo 4★ 30.06, Arquero infernal 4★ 27.37, Arquero elfo 4★ 19.40, Esqueleto 2★ 23.17 | null
+- 2026-12-25: Avatar de Anubis + Caballero arquero poderoso (captura): **Elfo real solo, 100 %** (4★). No fue ninguna de las dos opciones fijadas. Regla nueva en pred.js: si con lo normal quedan menos de dos y no hay una de 1★
+  mezclada, se juntan las de 4★ y las de 2★ de la franja; si suman dos o más, salen las de 4★ aunque sea una sola (las de 2★ hacen número y no salen). Vale también con 5★ + 5★. En unas 50 capturas con una sola de 4★ y ninguna de
+  2★, la de 4★ nunca salió. Caballero arquero poderoso ocupa 2 lugares (deducido: si no, daría con el Mago blanco, que no está en la lista). Listas: las ocho enteras. Medida: 384 de 384. OJO: la regla se armó mirando estos
+  casos; falta confirmarla con una captura nueva. capturas-2026-12-25j.sql: 12 (sin pegar, tiene que dar 12; la web sigue en 377). Próxima, fija:
+    Caballero arquero poderoso + Caballero arquero pesado 324 180-292  Arquero real elfo 252 4★ 39.13, Arquero infernal 245 4★ 35.63, Arquero elfo 192 4★ 25.25
+    Caballero arquero poderoso + Mini Anubis 780 600-702  Avatar de Anubis 650 4★ 50.17, Caballero cangrejo 650 4★ 49.83
+    Caballero arquero poderoso + Arquero chino 242.5 180-218  Arquero elfo 192 4★ 100.00
+    Caballero arquero poderoso + Caballero cangrejo 830 650-747  Elfo real 742.5 4★ 100.00
