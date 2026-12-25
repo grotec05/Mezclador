@@ -491,5 +491,6 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   Dudosa en la web: Arquero guardián + Arquero infernal tiene Titán Lythos (7.590), imposible con esa suma; será Esbirro de Lythos (490).
 - 2026-12-25: EL JUEGO CAMBIA ESTRELLAS. Mago + Mago repetida (captura): ya no salen Soldado celestial (ahora 1★), Lancero celestial (2★) ni Valkyr
   (estrellas nuevas sin confirmar); las otras de 4★ suben ×1,176, o sea que se reparten los mismos 97 %. Lo había dicho el dueño ("cambiale las estrellas").
-  En la web quedan 37 mezclas viejas con alguna de las tres (corregirlas solo si el dueño lo pide). El predictor las marca como "captura vieja" y no
+  En la web quedan 37 mezclas viejas con alguna de las tres (el dueño pidió corregirlas: supabase/estrellas-2026-12-25.sql, 36 calculadas
+  más Mago + Mago de la captura; tiene que dar 1, que es Soldado + Soldado, a probar de nuevo; reemplaza a capturas-2026-12-25b.sql; falta pegarlo). El predictor las marca como "captura vieja" y no
   cuentan en la medida (datos.json: cambio, viejas): 333 exactas de 354. SQL: supabase/capturas-2026-12-25b.sql (tiene que dar 23).
