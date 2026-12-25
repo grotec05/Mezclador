@@ -448,3 +448,9 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   cuatro de 4★ que salen son a distancia. Regla nueva: si ninguna 4★ de la franja es del tipo de las mezcladas, salen todas las de 4★
   igual (7 de 7 mezclas; las raras de 5★ sí siguen el tipo). Los % ya daban exactos. Caballero T-Rex es de 5★ (se ve en la captura).
   Ahora 87,7 % y 202 exactas de 352. Mezcla en supabase/capturas-2026-12-25.sql, ya pegado y revisado en la web.
+- 2026-12-25: el juego muestra solo las tropas "Compatibles con" la elegida. Con T-Rex (4950) la lista del dueño empieza en 2100
+  (Jinete de dragón I) y Neptuno (1250) no lo deja elegir. El predictor da lo mismo sin haberlo usado: sin resultados hasta 2000 y con
+  resultados desde 2100. Lectura: son compatibles si hay al menos una tropa en la franja (falta ver el límite de arriba).
+  Compatibles que tiene: Orco lancero, Draggy genio de fuego azul, Heraldo de Horus, Ballestero élfico, Supremo celestial, Jinetes de
+  dragón I/II/III, Necroguerrero alado, Parca, Ent x2 y dos de 2500 y 5★ que no están en el catálogo: una con el dibujo del Dragón furioso
+  y otra con el del King Kong (como Gólem y Yeti invocados, también 2500). Falta que el dueño diga cómo se llaman.
