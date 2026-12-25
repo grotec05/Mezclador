@@ -465,3 +465,8 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   4) La tabla aprendida (datos.py) ya no cuenta los casos que no dicen nada del tipo (5★ + 5★ para una 4★, o menos de dos del tipo).
   Estrellas vistas: Caballero reptil 4, Orco con doble hacha 4, Cazadragones 5, Araña espinosa 5.
   En las mismas 352 mezclas: 87,7 % y 202 exactas -> 89,0 % y 218. Medido sobre las mezclas con las que se armó.
+- 2026-12-25: T-Rex + Orco lancero (captura, 2 páginas, 19 tropas). Predicción hecha antes de verla: 17 de las 19, con 4 de más; los % de
+  las 7 principales ya conocidas dan igual (diferencia máxima 0,01). Corregido: 1) piso 0,58 de la suma desde 7000 (antes 0,55 hasta
+  10000); 2) dragones adultos solo si se mezcla un Draggy o un dragón (un solo caso); 3) Vulcano es de 5★, no de 4★: era la única
+  excepción a "con 5★ + 5★ no salen de 4★". Salen por primera vez Esfinge y Grifo de Horus, los dos de 4★. Hombre lobo albino es de 5★.
+  Ahora 89,2 % y 222 exactas de 354.
