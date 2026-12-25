@@ -700,3 +700,12 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
     Caballero de la alianza 220 2★ o1 | Caballero arquero pesado 144 5★ o2
     fija: 364 220.0 327.6 8: Arquero real elfo 252 4★ 27.44, Arquero infernal 245 4★ 25.38, Ulises 300 4★ 22.76, Arquero celestial 266 4★ 21.42, Araña espinosa chica (nombre por confirmar) 315 5★ 0.75, Demonio infernal chico (nombre por confirmar) 300 5★ 0.75, Gólem de piedra 300 5★ 0.75, Yeti 300 5★ 0.75
     si la araña pasa de 315,9: 364 220.0 327.6 7: Arquero real elfo 252 4★ 27.44, Arquero infernal 245 4★ 25.38, Ulises 300 4★ 22.76, Arquero celestial 266 4★ 21.42, Demonio infernal chico (nombre por confirmar) 300 5★ 1.00, Gólem de piedra 300 5★ 1.00, Yeti 300 5★ 1.00
+- 2026-12-25: Caballero de la alianza + Caballero arquero pesado (captura, 8 tropas): Arquero real elfo 27,62, Arquero infernal 25,15, Ulises 22,99, **Esqueleto 21,24 (2★)** y, 0,75 cada una, la araña chica, Gólem de piedra,
+  Yeti y el demonio chico: confirma el poder de la araña (hasta 327,6) y del demonio. No salió el Arquero celestial (266): cambió de estrellas o está apagado (r 0, va en CAMBIO). La mezcla NO está en el SQL (faltan los nombres
+  de las dos tropas); quedó en faltan.json. En la línea de la próxima anterior, la variante mal rotulada "315,9" era "si la araña pasa de 327,6".
+  REGLA NUEVA: no sale ninguna tropa con menos estrellas que la más baja de las dos mezcladas (5★+5★ solo 5★; con 4★, 4★ y 5★; con 2★, también 2★; con 1★, también 1★). Con una de 2★ y ninguna de 1★, las de 2★ del tipo se
+  reparten el 97 % junto con las de 4★. Pesos de 2★ en la escala de las de 4★: Lancero celestial y Valkyr 331,9, Esqueleto 299, Espadachín de élite 482, Caballero de la alianza 296,5.
+  Error mío: al cambiar las estrellas saqué Lancero celestial y Valkyr de 5 mezclas del Mago (con Tigre élfico, Príncipe Arturo, Guerrero atlante, Princesa guerrera y Caballero cangrejo). Las capturas originales, sin el Soldado
+  celestial, dan justo la regla nueva (dif. 0,005). En la web siguen mal: preparar el SQL si la próxima prueba confirma. Mientras tanto van en VIEJAS (no cuentan). Medida: 373 de 373. Próxima, fija:
+    A regla nueva: Gladiador lancero + Caballero de la alianza 1000 780.0 900.0 5: Jinete de camello 4★ 58.71, Valkyr 2★ 38.29, Alto elfo 5★ 1.00, Mago blanco 5★ 1.00, Rey Arthur 5★ 1.00
+    B regla vieja: Gladiador lancero + Caballero de la alianza 1000 780.0 900.0 3: Alto elfo 5★ 33.33, Mago blanco 5★ 33.33, Rey Arthur 5★ 33.33
