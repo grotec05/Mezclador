@@ -719,3 +719,7 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   fuera de 4★ (campo m:4 en datos, peso 299,5); las demás de 2★ solo salen si puede salir una de 1★. Descartada la idea A. Las 5 mezclas del Mago de la web están BIEN: no hay que corregir nada (vuelven a contar). Arquero
   poderoso ×2 pasa a VIEJAS (captura vieja de 1★+1★). capturas-2026-12-25j.sql: 7 (sin pegar, tiene que dar 7; la web sigue en 377). Medida: 379 de 379. Próxima, fija:
     Draggy + Arquero guardián 940 519.4 846.0 5: Hacha guardián 575 4★ 32.43, Arquero elfo imperial 540 4★ 32.43, Gladiador lancero 780 4★ 32.14, Alto elfo 825 5★ 1.50, Mago de tierra 600 5★ 1.50
+- 2026-12-25: Draggy + Arquero guardián (captura): 5 de 5; % con 0,01-0,02 de diferencia (Hacha guardián y Arquero elfo imperial 32,44, Gladiador lancero 32,12), pesos reajustados. capturas-2026-12-25j.sql: 8 (sin pegar, tiene
+  que dar 8; la web sigue en 377). Medida: 380 de 380. El corte de 7000 (piso) no cambia ningún resultado con las tropas del dueño: no hace falta afinarlo. Próxima, fija: Orco lancero + Necroguerrero alado:
+    fija: 7035 4560-5452 Caballero elfo imperial 4★ 53.26, T-Rex 4★ 43.74, T-Rex de fuego 5★ 0.65, Topo monstruo 5★ 0.65, Zombi aterrador 5★ 0.65, Draggy épico del trueno 5★ 0.52, Draggy épico nebulosa 5★ 0.52
+    sin relleno (Zombi aterrador solo, no saldría): Caballero elfo imperial 54.91, T-Rex 45.09
