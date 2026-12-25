@@ -601,3 +601,12 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   predictor las daría: Soldado celestial (desactivado) y Lancero celestial (no se sabe si lo sigue teniendo o si también está desactivado). Aparece un
   rinoceronte de 550 y 5★ que no está en la web: en Social Empires hay dos "Rhino Rider" de 550 (ids 601 y 640, 4 lugares) además del de 875 (id 687).
   Sirve para fijar cortes de a muchas parejas. Sigue "Compatibles con Aquiles": si está el Caballero poderoso (suma 2090), el corte queda entre 2090 y 2100.
+- 2026-12-25: el dueño mandó "Compatibles con Aquiles" (34 tropas, lista completa: la cuenta da las 105 que dice la pantalla). El Caballero poderoso (suma 2090) no está: el corte
+  queda en 2080–2090 o igual a 2090 sin incluirlo; no cambia nada. La predicción fijada antes acertó 47 de 56 y falló en 9 (daba por posibles 9 que no están). De ahí salen DOS REGLAS
+  NUEVAS de cuándo el juego no deja mezclar (pred.js, `motivo`): (1) si puede salir una sola tropa (Mini Anubis, Vikingo, Druida elfo, Gólem de piedra, Draggy genio de fuego
+  azul); (2) si una es de 1★ y no puede salir ninguna de 1★ (Caballero real, Espadachín poderoso). Con ellas: Draggy 53/55 y Aquiles 54/56; quedan Soldado celestial
+  (desactivado) y Lancero celestial (falta en las dos listas: no se sabe si lo tiene o está desactivado). Se ajustaron mirando estas listas: falta probarlas con otra.
+  Draggy + Caballero real SÍ se puede: la única de 1★ que entra es el Soldado celestial, así que quizás sale con el 98 % (`falta`); comprobar con captura.
+  Predicción fija para "Compatibles con Mecha celestial": 29 sí; no: 15 por una sola (Avatar de Anubis, Caballero cangrejo, Mini Anubis, Vikingo, Hacha guardián, Espadachín real,
+  Guerrero egipcio, Caballero poderoso, Druida elfo, Gólem de piedra, Caballero pesado, Arquero infernal, Arquero real, Esqueleto, Draggy genio de fuego azul), 2 por la de 1★
+  (Caballero real 810, Espadachín poderoso 385) y 8 por poder. Sí están Arquero guardián 440 y Vikingo con hacha 350.
