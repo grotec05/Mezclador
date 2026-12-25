@@ -611,3 +611,7 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   Guerrero egipcio, Caballero poderoso, Druida elfo, Gólem de piedra, Caballero pesado, Arquero infernal, Arquero real, Esqueleto, Draggy genio de fuego azul), 2 por la de 1★
   (Caballero real 810, Espadachín poderoso 385) y 8 por poder. Sí están Arquero guardián 440 y Vikingo con hacha 350.
 - 2026-12-25 (dicho por el dueño): el Espíritu ent (400, 5★) solo entra en mezclas de poder bajo. Coincide con la regla. No confundirlo con el Ent (2.160, 4★): el dibujo es casi igual, mirar el poder.
+- 2026-12-25: "Compatibles con Mecha celestial" (30 tropas, cuenta 101 completa) salió EXACTA como estaba fijada: 28 que tenían que estar y 25 que no, 53 de 53 (la Mecha misma no cuenta:
+  el dueño tiene una sola; Dragón furioso y King Kong debilitados tampoco). Confirma las dos reglas de cuándo no deja mezclar (15 por una sola candidata, 2 por la de 1★). El Lancero celestial
+  falta en las tres listas. Próxima, fija: Draggy + Caballero real (suma 1310). A: Soldado celestial 98 y 26 raras (Jinete de camello 0,14; Alabardero infernal 0,13…). B, si el Soldado
+  tampoco sale como resultado: las 26 sin él (Jinete de camello 10,08; Alabardero infernal 9,42; Guerrero infernal 8,65; Tigre élfico 8,26…). Se espera A.
