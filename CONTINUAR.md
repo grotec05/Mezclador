@@ -674,3 +674,4 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   capturas-2026-12-25i.sql: 6 (tiene que dar 6). Medida: 372 de 372. Próxima, fija: Mago blanco + Arquero elfo (suma 1042, techo 937,8):
     A, poder exacto: 1042 850.0 937.8 5: Jinete de camello 4★ 57.88, Espadachín de Hermes 4★ 39.12, Mago rojo 5★ 1.15, Draggy punk oscuro 5★ 0.92, Draggy relámpago 5★ 0.92
     B, poder redondeado: 1042 850.0 937.8 0: 
+- 2026-12-25: capturas-2026-12-25i.sql quedó con 5, pegada y revisada en la web (377 mezclas). Espadachín poderoso + Esqueleto pasó a capturas-2026-12-25j.sql (sin pegar, tiene que dar 1).
