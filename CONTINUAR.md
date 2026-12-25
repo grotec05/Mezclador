@@ -507,3 +507,5 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
 - Pruebas que siguen, predicción fijada: Supremo celestial + Jinete de dragón III (Hércules 26,5, Poseidón 24,4, Coloso de Rodas 23,5, Paladín
   vengador 22,5 y 30 raras de 0,1); Soldado celestial + Espadachín poderoso (Lancero celestial 100); Mago blanco + Gólem de piedra (Mago negro y
   Mago rojo 50); Ent + Mecha celestial (Bárbaro, Campeón espartano, Parca, Jinete de dragón II, Víbora gigante y Esbirro del dios del mal oscuro 16,67).
+- 2026-12-25: el Soldado celestial está desactivado en el juego por el momento (dicho por el dueño): no es que no se pueda mezclar, así que no va
+  en noDeja. No proponer pruebas con él hasta que vuelva: quedan en espera Soldado celestial + Espadachín poderoso y Soldado celestial repetido.
