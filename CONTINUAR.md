@@ -538,3 +538,6 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   de los dos jinetes ya están en main (33fc718).
   Dios elemental del agua + Jinete de dragón Bahamut celeste y Mesías etéreo medieval + Jinete de dragón estelar estaban entre las 7 quitadas el
   2026-12-23 "hasta tener capturas confirmadas": ahora la tienen (captura de las dos tropas y de los resultados).
+- 2026-12-25: Ent + Mecha celestial, predicción fijada antes: exacta (6 tropas de 5★ a 16,67). Está en capturas-2026-12-25e.sql (tanda nueva, sin
+  pegar; por ahora tiene que dar 1). Sigue Ent + Ent, predicción fijada: Minotauro 35,43, Centauro 32,89, Supremo celestial 28,68, Esbirro del dios del
+  mal oscuro y Víbora gigante 1,50.
