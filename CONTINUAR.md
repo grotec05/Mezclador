@@ -406,7 +406,7 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   Momia + Caballero de la alianza dio exactamente lo mismo (2.ª predicción exacta).
 - 2026-12-25: dos reglas nuevas, vistas en todas las mezclas:
   1) Si ninguna de las dos mezcladas es de 4★, no salen tropas de 4★ (42 de 43 mezclas 5★ + 5★; también con 1★, 2★ o sin estrellas).
-  2) Draggy + otra tropa (no Draggy): los resultados son del mismo tipo que la otra (primer número del grupo), más dragones
+  2) Draggy + otra tropa (no Draggy): los resultados son del mismo tipo de ataque que la otra (cuerpo a cuerpo o a distancia), más dragones
      y Draggies. Se cumple en todas las mezclas de más de 3.800 de suma (más abajo, la mayoría).
   Predictor con las dos: acierto 80,9 % → 86,2 % y 174 → 191 mezclas exactas de 351 (medido sobre las mismas mezclas).
   Además: pestaña "Buscar una tropa" en el predictor (mezclas probadas y predichas para sacar una tropa, con tropas excluibles).
