@@ -419,3 +419,12 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   Probado después: población y cuartel no cambian ninguna decisión (con tipo igual siempre sale más del 50 %) y no explican
   los %: cuando las tropas son las correctas, el peso fijo de cada tropa ya da el % exacto (real/predicho = 1,000 en todos
   los grupos). No se agregan al predictor.
+- 2026-12-25: Soul Mixer en el juego original (repo AcidCaos/socialemperors). El programa del juego
+  (assets/flash/SocialEmpires1.2.5sec.swf) tiene la ventana del Soul Mixer: "Choose 2 units to take their souls from to
+  combine them and try getting a more powerful one", temporizador con acelerar, "power ups" pagos (como el cash para
+  subir la probabilidad), START MIXING / GET UNIT. Manda al servidor el comando soulmixer_mix_unit y el servidor
+  devuelve la tropa: la regla estaba en el servidor, que no se conservó (el emulador no lo implementa, y los
+  game_config son de 2012, antes del mezclador; el patch soulmixer_temp.json solo agrega el edificio). Falta ver si el
+  programa calcula solo la lista de posibles resultados (nombres SoulMixerParams, SOUL_MIXER_POWERUPS_LEVELS,
+  onPopupPowerups_chooseUnits): para eso hay que descompilarlo (JPEXS, clonado en /home/user/jindrapetrik; compilarlo
+  quedó bloqueado por permisos).
