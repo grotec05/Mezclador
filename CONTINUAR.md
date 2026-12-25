@@ -511,3 +511,5 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   en noDeja. No proponer pruebas con él hasta que vuelva: quedan en espera Soldado celestial + Espadachín poderoso y Soldado celestial repetido.
 - 2026-12-25: Caballero real + Espadachín poderoso no está activada en el juego (dicho por el dueño). El predictor lo avisa (datos.json: inactivas).
   No proponer más pruebas de 1★ + 1★: esa parte de la regla queda sin confirmar (solo hay 3 capturas, 2 de antes del cambio de estrellas).
+- 2026-12-25: **por el momento el juego no deja combinar ninguna tropa de 1★ con otra de 1★** (dicho por el dueño). Reemplaza lo anotado arriba por
+  pareja (Espadachín real + Caballero poderoso, Caballero real + Espadachín poderoso): el predictor lo avisa y no las recomienda (pred.js: bloqueada).
