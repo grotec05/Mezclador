@@ -562,3 +562,7 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   web figura Titán Lythos (7590 de poder, imposible con suma 685) y seguro es Esbirro de Lythos; además sus % no van con Arquero infernal + Guerrero atlante.
   Predicción fijada para esa repetición (pesos 310 / 310 / 205, los de Arquero infernal + Guerrero atlante): Hacha guardián y Arquero elfo imperial 36,45,
   Ninja negro 24,10; Mago de tierra, Mini Anubis, Princesa guerrera y Esbirro de Lythos 0,54; Draggy e Insecto del bosque 0,43. La web dice 33,14 / 33,14 / 31.
+- 2026-12-25: repetida Arquero guardián + Arquero infernal: salió lo fijado (36,43 / 36,43 / 24,13; Esbirro de Lythos en vez de Titán Lythos). La carga vieja
+  estaba mal; la corrige capturas-2026-12-25e.sql (tiene que dar 4: 3 nuevas y 1 corregida, sin pegar). Con eso los pesos de 4★ cierran en las 232 mezclas
+  (peor diferencia 0,12): Hacha guardián y Arquero elfo imperial 308, Ninja negro 204, Guerrero elfo 426 (los de la lista de arriba eran otros). El predictor
+  ya las tiene: 358 de 364 exactas, 3553 de 3568 porcentajes. Titán Lythos ya no sale en ninguna captura.
