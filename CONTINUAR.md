@@ -405,7 +405,7 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   44, Paladín alado y Willy Wallace 1,5: igual a la predicción, % incluidos (el dueño confirmó que fue con Esqueleto).
   Momia + Caballero de la alianza dio exactamente lo mismo (2.ª predicción exacta).
 - 2026-12-25: dos reglas nuevas, vistas en todas las mezclas:
-  1) Si ninguna de las dos mezcladas es de 4★, no salen tropas de 4★ (42 de 43 mezclas 5★ + 5★; también con 1★, 2★ o sin estrellas).
+  1) Con 5★ + 5★ no salen tropas de 4★ (42 de 43 mezclas). Solo en ese caso: con una de 1★ a 3★ sí salen (30 de 35).
   2) Draggy + otra tropa (no Draggy): los resultados son del mismo tipo de ataque que la otra (cuerpo a cuerpo o a distancia), más dragones
      y Draggies. Se cumple en todas las mezclas de más de 3.800 de suma (más abajo, la mayoría).
   Predictor con las dos: acierto 80,9 % → 86,2 % y 174 → 191 mezclas exactas de 351 (medido sobre las mismas mezclas).
@@ -432,3 +432,8 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   Probado en Empires Reborn: franja con pesos distintos para la fuerte y la débil, en vez de la suma, buscada en media
   base y medida en la otra media: peor en los 6 rangos de poder. Los mejores pesos dan casi iguales, o sea la suma.
   Empires Reborn usa otra regla. No se cambió el predictor.
+- 2026-12-25: armas de asedio afuera del predictor (13: los tres grupos "Armas de asedio" y la Catapulta élfica imperial).
+  El dueño confirmó que no se pueden mezclar; tampoco salieron nunca (Torre móvil: 0 de 86 veces en la franja). El
+  Ballestero élfico se queda: se mezcla y sale. Además, 25 mezclas viejas de la base (18/12) dicen "Escorpión" (asedio, 112)
+  y es el Escorpión (mitológico) (1980): entra en la franja en las 25. Corregido solo en el predictor; la base sigue igual.
+  Con todo: 87,4 % y 200 exactas de 351 (antes 86,2 % y 191), medido sobre las mismas mezclas.
