@@ -715,3 +715,7 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   de 2★ no salen sin una de 1★ (373 de 374, falla solo Arquero poderoso ×2, captura vieja; explica más simple que Mago + Mago no diera Valkyr ni Lancero). capturas-2026-12-25j.sql: 6 (sin pegar). Próxima, fija:
     A: Trol amable + Caballero de la alianza 970 750.0 873.0 6: Jinete de camello 4★ 44.89, Valkyr 2★ 29.27, Caballero maestro de élite 4★ 22.84, Alto elfo 5★ 1.00, Mago blanco 5★ 1.00, Rey Arthur 5★ 1.00
     B: Trol amable + Caballero de la alianza 970 750.0 873.0 5: Jinete de camello 4★ 64.29, Caballero maestro de élite 4★ 32.71, Alto elfo 5★ 1.00, Mago blanco 5★ 1.00, Rey Arthur 5★ 1.00
+- 2026-12-25: Trol amable + Caballero de la alianza (captura): Jinete de camello 64,29, Caballero maestro de élite 32,71, Mago blanco, Alto elfo y Rey Arthur 1. Salió exacta la idea B: el Esqueleto muestra 2★ pero sale como si
+  fuera de 4★ (campo m:4 en datos, peso 299,5); las demás de 2★ solo salen si puede salir una de 1★. Descartada la idea A. Las 5 mezclas del Mago de la web están BIEN: no hay que corregir nada (vuelven a contar). Arquero
+  poderoso ×2 pasa a VIEJAS (captura vieja de 1★+1★). capturas-2026-12-25j.sql: 7 (sin pegar, tiene que dar 7; la web sigue en 377). Medida: 379 de 379. Próxima, fija:
+    Draggy + Arquero guardián 940 519.4 846.0 5: Hacha guardián 575 4★ 32.43, Arquero elfo imperial 540 4★ 32.43, Gladiador lancero 780 4★ 32.14, Alto elfo 825 5★ 1.50, Mago de tierra 600 5★ 1.50
