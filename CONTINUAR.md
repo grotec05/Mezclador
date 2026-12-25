@@ -654,3 +654,6 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
 - 2026-12-25: pegada y revisada en la web capturas-2026-12-25h.sql (3): 372 mezclas en total.
 - 2026-12-25: Draggy genio de fuego azul + Orco lancero (captura): las 12 tropas y todos los % como estaban fijados. capturas-2026-12-25i.sql (sin pegar, tiene que dar 1). Medida: 367 de 367.
   Próxima, fija: Draggy genio de fuego azul + Jinete de dragón III (suma 7100, dos de 5★), 4 tropas: T-Rex de fuego y Topo monstruo 27,78; Draggy épico del trueno y Draggy épico nebulosa 22,22.
+- 2026-12-25: Draggy genio de fuego azul + Jinete de dragón III (captura): 4 de 4 y todos los % como estaban fijados. capturas-2026-12-25i.sql ahora trae 2 (sin pegar, tiene que dar 2). Medida: 368 de 368.
+  Próxima, fija: Caballero infernal + Esqueleto (suma 1558): Esbirro del asesino, Espadachín espartano y Mago solar 18,52; Draggy Bahamut, Draggy Bahamut eléctrico y Draggy Bahamut rojo (nunca vistas) 14,81.
+  Si los tres Draggies no salen: las otras tres, 33,33 cada una.
