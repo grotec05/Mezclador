@@ -651,3 +651,4 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   calavera, neón, shogun ni taiji).
 - 2026-12-25: Ballestero élfico + Heraldo de Horus (captura): las 14 tropas y todos los % como estaban fijados (opción A). El corte del piso queda entre 6600 y 7600. capturas-2026-12-25h.sql ahora trae 3
   (sin pegar, tiene que dar 3). Medida: 366 de 366. Próxima, fija: Draggy genio de fuego azul + Orco lancero: 8720 5101 6758 12: Sacerdote elfo 5460 4★ 17.43, Elfo imperial con hacha 5880 4★ 17.02, Cíclope 6600 4★ 16.36, Jinete de jabalí con hacha 5805 4★ 15.70, Orco sacerdote 5850 4★ 15.60, Gladiador sacerdote 6300 4★ 14.88, Balrog 5775 5★ 0.50, Cría de la reina bestia 6000 5★ 0.50, Jinete turco 6750 5★ 0.50, Kong nevado 6080 5★ 0.50, Mago límite 6750 5★ 0.50, Zombi aterrador 5250 5★ 0.50
+- 2026-12-25: pegada y revisada en la web capturas-2026-12-25h.sql (3): 372 mezclas en total.
