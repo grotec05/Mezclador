@@ -474,3 +474,17 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
 - 2026-12-25: T-Rex + Parca: predicción fijada antes, exacta (T-Rex de fuego 50, Zombi aterrador 50). Confirma la regla 3: con una sola
   de 5★ del tipo y ningún Draggy en la franja, entra la de otro tipo. Las cinco mezclas con T-Rex están en
   supabase/capturas-2026-12-25.sql (pegado y revisado en la web: 356 mezclas).
+- 2026-12-25: UNA SOLA REGLA para todas las mezclas (reemplaza las anteriores y la tabla de casos aprendidos). Con a + b:
+  1) franja de poder: más que las dos; piso 0,5516 de la suma (0,58 desde 7000); techo 0,90 (suma < 2090), 0,775 (< 15000), 0,72 (< 30000), 0,67.
+  2) POBLACIÓN (dato del juego original, game_config 'population'): la que sale nunca ocupa más que las dos juntas. 0 excepciones en 202 casos.
+     Es lo que explicaba Gólem/Yeti invocados, Gólem dorado, Yeti negro y Elefante negro (ocupan 4).
+  3) por nivel de estrellas (4★ = 97 %, 5★ = 3 %): salen las del mismo tipo de ataque que las mezcladas; si hay una o ninguna, salen todas las del
+     nivel. Draggies y dragones son un tipo propio (por eso aparecen de relleno). Con una sola candidata el nivel no sale.
+  4) 5★ + 5★: sin 4★. Con una de 1★: las de 1★ se llevan 98 %, 4★ 1,33 % y 5★ 0,67 %. 1★ + 1★: solo 2★.
+  Medida: 333 exactas de 356. Prediciendo cada mezcla sin contar esa mezcla para saber qué tropas pueden salir: 313 de 324 con suma < 10000
+  (las reglas sí se sacaron mirando todas) y 13 de 32 con suma >= 10000. % con diferencia < 0,05 en 3244 de 3438.
+  Datos corregidos: Mago rojo, Espadachín de Hermes, Espadachín real y Draggy Bahamut negro ocupan 1; Arquero celestial se comporta como 4★;
+  Insecto del bosque como Draggy. Soldado celestial (1★ en el juego), Lancero celestial (2★) y Mago (2★) se comportan como 4★ en las mezclas.
+  Estrellas vistas en el inventario del dueño: Caballero poderoso, Espadachín poderoso, Arquero real 1★; Arquero elfo, Arquero chino, Arquero
+  guardián 4★; Caballero arquero poderoso, Caballero arquero pesado, Gólem de piedra 5★. Hay además un rinoceronte de 550 y 5★ que no está en la web.
+  Dudosa en la web: Arquero guardián + Arquero infernal tiene Titán Lythos (7.590), imposible con esa suma; será Esbirro de Lythos (490).
