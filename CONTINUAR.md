@@ -644,3 +644,8 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   Próxima, fija: "Compatibles con Draggy genio de fuego azul" (4160), 12 que sí: T-Rex, Orco lancero, Heraldo de Horus, Ballestero élfico, Supremo celestial, Jinete de dragón III, Necroguerrero alado, Jinete de
   dragón II, Parca, Ent, Jinete de dragón I y Draggy Bahamut negro (1783). No: Mecha celestial 1600, Aquiles 1550 y Jinete de elefante 1500 (saldría una sola) ni ninguna de 1318 o menos. Dragón furioso y King Kong
   de 2500 no cuentan.
+- 2026-12-25: "Compatibles con Draggy genio de fuego azul" salió exacta como estaba fijada: 12 que sí y las demás no (más Dragón furioso y King Kong debilitados). La regla de "una sola candidata no deja" vale también con
+  poder alto (Mecha celestial, Aquiles, Jinete de elefante no están). Van cuatro listas seguidas sin errores.
+  Próxima, fija: Ballestero élfico + Heraldo de Horus (suma 6600), para ubicar el corte de 7000 (piso 0,5525 → 0,585). A, corte arriba de 6600 (lo que dice hoy), 14: Caballero elfo imperial 49,46,
+  Orco lancero 47,54, Araña tigre y Topo monstruo 0,3, y 10 Draggies de 0,24. B, corte abajo, 10: iguales las dos primeras, Araña tigre y Topo monstruo 0,44 y 6 Draggies de 0,35 (sin Draggy épico
+  calavera, neón, shogun ni taiji).
