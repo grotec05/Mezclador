@@ -457,3 +457,11 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   siempre, y una debilitada por los desarrolladores a 2500, que es una excepción y no hay que tomar en cuenta. El predictor usa la
   normal y avisa cuando se elige una de las dos. Las 3 mezclas viejas con Dragón furioso cuadran con 7360, o sea la normal.
   Ojo al leer capturas: el dibujo es el mismo, mirar el poder.
+- 2026-12-25: T-Rex + Draggy genio de fuego azul (captura): salieron 8 de 4★ y 4 raras de 5★; el predictor había dicho solo 5 de 5★.
+  Los % de las 8 de 4★ sí daban (diferencia máxima 0,01 con los pesos de antes). Reglas corregidas en pred.js:
+  1) El tipo de ataque filtra las de 4★ solo si hay al menos dos de ese tipo en la franja; con una o ninguna salen todas las de 4★
+     (reemplaza la nota de "ninguna"). 2) Con un Draggy cuenta el tipo de la otra tropa. 3) Sin 4★ y sin Draggy en la mezcla: si no hay
+     ninguna de 5★ del tipo, o hay una sola y ningún Draggy en la franja, salen también las de otro tipo (peor en Thor + Valquiria).
+  4) La tabla aprendida (datos.py) ya no cuenta los casos que no dicen nada del tipo (5★ + 5★ para una 4★, o menos de dos del tipo).
+  Estrellas vistas: Caballero reptil 4, Orco con doble hacha 4, Cazadragones 5, Araña espinosa 5.
+  En las mismas 352 mezclas: 87,7 % y 202 exactas -> 89,0 % y 218. Medido sobre las mezclas con las que se armó.
