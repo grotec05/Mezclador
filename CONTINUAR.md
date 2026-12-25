@@ -452,5 +452,7 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   (Jinete de dragón I) y Neptuno (1250) no lo deja elegir. El predictor da lo mismo sin haberlo usado: sin resultados hasta 2000 y con
   resultados desde 2100. Lectura: son compatibles si hay al menos una tropa en la franja (falta ver el límite de arriba).
   Compatibles que tiene: Orco lancero, Draggy genio de fuego azul, Heraldo de Horus, Ballestero élfico, Supremo celestial, Jinetes de
-  dragón I/II/III, Necroguerrero alado, Parca, Ent x2 y dos de 2500 y 5★ que no están en el catálogo: una con el dibujo del Dragón furioso
-  y otra con el del King Kong (como Gólem y Yeti invocados, también 2500). Falta que el dueño diga cómo se llaman.
+  dragón I/II/III, Necroguerrero alado, Parca, Ent x2 y Dragón furioso y King Kong.
+- 2026-12-25: Dragón furioso y King Kong se ven con 2500 en el juego porque los desarrolladores los debilitaron (en la base tienen 7360
+  y 9500). El dueño pidió no tomarlos en cuenta: son una excepción. El predictor no los recomienda para mezclar y avisa si se eligen.
+  Las 3 mezclas viejas con Dragón furioso cuadran con 7360 (resultados 0,59 a 0,77 de la suma), no con 2500: se quedan.
