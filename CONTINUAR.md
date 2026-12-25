@@ -660,3 +660,7 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
 - 2026-12-25: Caballero infernal + Esqueleto (captura): 6 de 6 y todos los % como estaban fijados; primera vez que salen Draggy Bahamut, Draggy Bahamut rojo y Draggy Bahamut eléctrico. capturas-2026-12-25i.sql ahora
   trae 3 (sin pegar, tiene que dar 3). Medida: 369 de 369. Próxima, fija: Caballero arquero pesado + Arquero chino (suma 207): Caballero arquero poderoso, Hermes, Escarabajo y Sanador vudú, 25 cada una. Ninguna se vio
   salir nunca y las estrellas de Hermes, Escarabajo y Sanador vudú no se conocen (se supuso 5★): lo más útil es ver sus estrellas.
+- 2026-12-25: Caballero arquero pesado + Arquero chino (captura): salieron 2 de las 4 fijadas, Caballero arquero poderoso y Escarabajo (5★, visto), 50 cada una. No salieron Hermes (180) ni Sanador vudú (150), que se
+  habían supuesto de 5★: no lo son (o hay algo más que no se sabe); si una fuera 4★ y la otra no, tampoco saldría. Quedan con r 0 hasta conocer sus estrellas. capturas-2026-12-25i.sql ahora trae 4 (sin pegar,
+  tiene que dar 4). Medida: 370 de 370. Próxima, fija: Arquero poderoso + Caballero arquero pesado (suma 294), 7 tropas: Arquero real 95; Espadachín de élite 1,40, Esqueleto 0,87 y Caballero de la alianza 0,86 (2★);
+  Arquero real elfo 0,65, Arquero elfo 0,61 y Arquero infernal 0,61 (4★). Si Hermes es de 1★, 2★ o 4★, aparece acá.
