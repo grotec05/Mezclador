@@ -541,3 +541,19 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
 - 2026-12-25: Ent + Mecha celestial, predicción fijada antes: exacta (6 tropas de 5★ a 16,67). Está en capturas-2026-12-25e.sql (tanda nueva, sin
   pegar; por ahora tiene que dar 1). Sigue Ent + Ent, predicción fijada: Minotauro 35,43, Centauro 32,89, Supremo celestial 28,68, Esbirro del dios del
   mal oscuro y Víbora gigante 1,50.
+- 2026-12-25: Ent + Ent, predicción fijada antes: las 5 tropas exactas; las tres de 4★ dieron 35,58 / 32,77 / 28,65 (se había dicho 35,43 / 32,89 / 28,68).
+  La diferencia era del ajuste: **cada 4★ tiene un peso fijo** y, con el Minotauro en 380, 46 de 69 dan enteros (las otras se ven poco o salen con % chico).
+  Cierran a menos de 0,05 en 227 de 232 mezclas; las de Arquero infernal con Guerrero atlante, Arquero guardián y Princesa guerrera, no. Los pesos no
+  salen de ningún campo de Social Empires. Ya están en el predictor: 3495 de 3517 porcentajes (antes 3379). La mezcla está en capturas-2026-12-25e.sql
+  (tiene que dar 2, sin pegar). Sigue Mecha celestial + Mago rojo, predicción fijada: Mascota del gladiador sacerdote 23,81; Draggy Bahamut negro,
+  Draggy Bahamut paladín, Draggy faraón y Esbirro del pantano 19,05.
+  Pesos: Vikingo 513.8, Jinete de camello 509, Alabardero infernal 476, Guerrero azteca 473, Elfo real 461, Avatar de Anubis 439, Guerrero infernal
+  437, Guerrero elfo 431.6, Momia 422, Tigre élfico 417, Arpía 409, Neptuno 405, Vikingo con hacha 401.4, Druida elfo 401.4, Sacerdote celestial 397,
+  Aquiles 396, Ent 389, Demonio infernal 389, Escorpión (mitológico) 385, Caballero infernal 383, Segador celestial 382, Minotauro 380, Ícaro 362,
+  Jinete de rinoceronte 361.9, Arquero real elfo 357.8, Mecha celestial 353, Centauro 350, Esfinge 348.2, Espadachín de Hermes 344, Sacerdote elfo
+  342, Caballero grifo 342, Hércules 342, Cerbero 341, Medusa 340, Heraldo de Horus 337, Caballero elfo imperial 336, Elfo imperial con hacha 334,
+  Grifo de Horus 331, Lancero de Hermes 328, Orco lancero 323, Cíclope 321, Aplastador demoníaco 321, Espadachín guardián 320, Caballero reptil 318,
+  Espadachín elfo imperial 318, Ballestero élfico 318, Poseidón 315, Gladiador espadachín 315, Hacha guardián 312.4, Jinete de elefante 311, Jinete de
+  jabalí con hacha 308, Orco con doble hacha 306, Orco sacerdote 306, Orco triturador 306, Supremo celestial 306, Gladiador lancero 305, Coloso de
+  Rodas 303, Arquero elfo imperial 299.2, Guerrero egipcio 297.8, Orco TNT 297, Ulises 296.7, Gladiador sacerdote 292, Paladín vengador 290, Arquero
+  celestial 279.3, T-Rex 276, Ninja negro 273.4, Caballero maestro de élite 259, Gladiador con maza 250, Caballero alado 177.
