@@ -471,4 +471,6 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   excepción a "con 5★ + 5★ no salen de 4★". Salen por primera vez Esfinge y Grifo de Horus, los dos de 4★. Hombre lobo albino es de 5★.
   La tabla aprendida (bloques.py, rango) usa el mismo piso. Ahora 89,2 % y 223 exactas de 354.
 - 2026-12-25: T-Rex + Heraldo de Horus: predicción fijada antes de la captura, 15 de 15 tropas y todos los % (diferencia máxima 0,01).
-  Las cuatro mezclas con T-Rex están en supabase/capturas-2026-12-25.sql (falta que el dueño lo pegue; las otras dos últimas tampoco).
+- 2026-12-25: T-Rex + Parca: predicción fijada antes, exacta (T-Rex de fuego 50, Zombi aterrador 50). Confirma la regla 3: con una sola
+  de 5★ del tipo y ningún Draggy en la franja, entra la de otro tipo. Las cinco mezclas con T-Rex están en
+  supabase/capturas-2026-12-25.sql (falta que el dueño pegue esa versión).
