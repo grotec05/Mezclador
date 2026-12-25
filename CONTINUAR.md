@@ -498,3 +498,7 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   Gólem ni Yeti invocados, como manda la población). Las capturas nuevas se juntan en supabase/capturas-2026-12-25c.sql (sin pegar).
 - 2026-12-25: Espadachín real + Caballero poderoso no se pueden mezclar: según el dueño, es un error del juego que tienen que corregir. El
   predictor lo avisa (datos.json: noDeja). La regla de 1★ + 1★ queda sin probar con las estrellas nuevas.
+- 2026-12-25: Jinete de dragón III + Parca: las 27 tropas predichas, exactas (también el Draggy épico negro); los % no: dio 4,39 las 6 comunes y 3,51
+  los 21 Draggies. De ahí salió la regla de % de 5★: cuando las principales son de 5★ todas pesan 1, salvo Draggies y dragones (0,8), y Dragón
+  furioso, tormentoso y Saiyan llevan +3 puntos fijos que ponen las demás en proporción. Cierra 670 de 676 % (los otros 6 están en 2 mezclas con
+  Jinete de Dragón toro furioso). Las de 4★ siguen con un peso propio por tropa. Está en capturas-2026-12-25c.sql (2 mezclas, sin pegar).
