@@ -657,3 +657,6 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
 - 2026-12-25: Draggy genio de fuego azul + Jinete de dragón III (captura): 4 de 4 y todos los % como estaban fijados. capturas-2026-12-25i.sql ahora trae 2 (sin pegar, tiene que dar 2). Medida: 368 de 368.
   Próxima, fija: Caballero infernal + Esqueleto (suma 1558): Esbirro del asesino, Espadachín espartano y Mago solar 18,52; Draggy Bahamut, Draggy Bahamut eléctrico y Draggy Bahamut rojo (nunca vistas) 14,81.
   Si los tres Draggies no salen: las otras tres, 33,33 cada una.
+- 2026-12-25: Caballero infernal + Esqueleto (captura): 6 de 6 y todos los % como estaban fijados; primera vez que salen Draggy Bahamut, Draggy Bahamut rojo y Draggy Bahamut eléctrico. capturas-2026-12-25i.sql ahora
+  trae 3 (sin pegar, tiene que dar 3). Medida: 369 de 369. Próxima, fija: Caballero arquero pesado + Arquero chino (suma 207): Caballero arquero poderoso, Hermes, Escarabajo y Sanador vudú, 25 cada una. Ninguna se vio
+  salir nunca y las estrellas de Hermes, Escarabajo y Sanador vudú no se conocen (se supuso 5★): lo más útil es ver sus estrellas.
