@@ -422,9 +422,13 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
 - 2026-12-25: Soul Mixer en el juego original (repo AcidCaos/socialemperors). El programa del juego
   (assets/flash/SocialEmpires1.2.5sec.swf) tiene la ventana del Soul Mixer: "Choose 2 units to take their souls from to
   combine them and try getting a more powerful one", temporizador con acelerar, "power ups" pagos (como el cash para
-  subir la probabilidad), START MIXING / GET UNIT. Manda al servidor el comando soulmixer_mix_unit y el servidor
-  devuelve la tropa: la regla estaba en el servidor, que no se conservó (el emulador no lo implementa, y los
-  game_config son de 2012, antes del mezclador; el patch soulmixer_temp.json solo agrega el edificio). Falta ver si el
-  programa calcula solo la lista de posibles resultados (nombres SoulMixerParams, SOUL_MIXER_POWERUPS_LEVELS,
-  onPopupPowerups_chooseUnits): para eso hay que descompilarlo (JPEXS, clonado en /home/user/jindrapetrik; compilarlo
-  quedó bloqueado por permisos).
+  subir la probabilidad), START MIXING / GET UNIT.
+  CORRECCIÓN: la regla NO estaba en el servidor. Descompilado (JPEXS armado con permiso del dueño), popups.PopupSoulMixer
+  elige la tropa en el propio juego: cada tropa tiene un número de orden para mezclar (breeding_order);
+  valor = redondeo para arriba de 0,3 × la más débil + 0,7 × la más fuerte (mínimo 10) + azar de 0 a 11; si da más de 400,
+  azar entre 400 y el máximo. Sale la primera tropa con orden >= valor, sin contar las dos mezcladas. No mira tipo,
+  tamaño, velocidad, estrellas ni familia. Pagar saca la tropa actual y sube en la lista (order_increment).
+  Los valores de breeding_order no están en ningún archivo conservado (los game_config son de 2012).
+  Probado en Empires Reborn: franja con pesos distintos para la fuerte y la débil, en vez de la suma, buscada en media
+  base y medida en la otra media: peor en los 6 rangos de poder. Los mejores pesos dan casi iguales, o sea la suma.
+  Empires Reborn usa otra regla. No se cambió el predictor.
