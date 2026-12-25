@@ -622,3 +622,8 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   estrellas-2026-12-25.sql se las recalculó sin ellas: con esta regla eso está mal (deberían dar Caballero real + Soldado celestial 95 entre las dos y las 2★). El predictor las marca como viejas y no
   cuentan. Medida: 363 de 363. Próxima, fija: Mago + Espadachín real (25 tropas): Caballero real y Soldado celestial ~47,5 cada una, Lancero celestial y Valkyr 1,56, resto raras de 0,07 a 0,14.
   Si sale, preparar la corrección de las otras cuatro. SQL: supabase/capturas-2026-12-25g.sql (sin pegar, tiene que dar 1).
+- 2026-12-25: Mago + Espadachín real (captura): las 25 tropas predichas, exactas, y los % de 2★, 4★ y 5★ también; las dos de 1★ no van a la par: Soldado celestial 59,26 y Caballero real 35,74 (peso
+  1,6581 a 1). capturas-2026-12-25g.sql ahora trae 5 (tiene que dar 5, sin pegar): las dos capturas y tres CALCULADAS (Espadachín real con Caballero cangrejo, Princesa guerrera y Príncipe Arturo).
+  Falta Espadachín real + Guerrero atlante: entran Valkyr y Mago (2★) y solo la Valkyr es del tipo; no se sabe si sale el Mago ni cómo se reparten. Lo resuelve Draggy + Espadachín real
+  (suma 1063), predicción fija, 16 tropas: Soldado celestial 59,26, Caballero real 35,74, Mago y Valkyr 1,56, Vikingo y Jinete de camello 0,25, Elfo real 0,23, Avatar de Anubis 0,22,
+  Espadachín de Hermes 0,17, Caballero maestro de élite 0,13, Mini Anubis, Príncipe Arturo, Rey Arthur y Trol amable 0,11, Draggy punk oscuro y Draggy relámpago 0,09. Medida: 364 de 364.
