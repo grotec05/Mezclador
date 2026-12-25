@@ -595,3 +595,4 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   mal el nombre. capturas-2026-12-25f.sql la carga bien y borra la equivocada (Coloso del agua + Coloso del bosque): tiene que dar 3; quedan 369 mezclas.
   **Predictor: 367 de 367 exactas** (sin contar Soldado celestial ×2 y Espadachín real ×2, que son viejas). La regla se ajustó con estas mismas mezclas:
   la prueba de verdad son las que vengan. Sigue pendiente Draggy + Mecha celestial.
+- 2026-12-25: pegada y revisada en la web capturas-2026-12-25f.sql (3 mezclas y la equivocada borrada): 369 mezclas en total.
