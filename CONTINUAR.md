@@ -439,4 +439,4 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   Con todo: 87,4 % y 200 exactas de 351 (antes 86,2 % y 191), medido sobre las mismas mezclas.
 - 2026-12-25: supabase/escorpion-2026-12-25.sql corrige en la base las 25 mezclas con el Escorpión equivocado y suma Momia +
   Esqueleto y Momia + Caballero de la alianza (lo único que faltaba de capturas-2026-12-21c.sql, que ya no hace falta pegar).
-  Probado en un Postgres local con los datos de la web. Falta que el dueño lo pegue.
+  Probado en un Postgres local. El dueño lo pegó y se revisó en la web: 351 mezclas, 0 con el equivocado. No queda SQL pendiente.
