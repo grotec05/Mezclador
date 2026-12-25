@@ -509,3 +509,5 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   Mago rojo 50); Ent + Mecha celestial (Bárbaro, Campeón espartano, Parca, Jinete de dragón II, Víbora gigante y Esbirro del dios del mal oscuro 16,67).
 - 2026-12-25: el Soldado celestial está desactivado en el juego por el momento (dicho por el dueño): no es que no se pueda mezclar, así que no va
   en noDeja. No proponer pruebas con él hasta que vuelva: quedan en espera Soldado celestial + Espadachín poderoso y Soldado celestial repetido.
+- 2026-12-25: Caballero real + Espadachín poderoso no está activada en el juego (dicho por el dueño). El predictor lo avisa (datos.json: inactivas).
+  No proponer más pruebas de 1★ + 1★: esa parte de la regla queda sin confirmar (solo hay 3 capturas, 2 de antes del cambio de estrellas).
