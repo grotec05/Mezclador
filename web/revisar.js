@@ -38,6 +38,9 @@ function falso(o) {
     }),
     sesion: async () => (o.sesion ? { uid: 'u-ana', nombre: 'Ana' } : null),
     esAdmin: async () => !!o.admin,
+    contarVisita: () => { llamadas.push(['contarVisita']); return o.sinContador ? Promise.reject(new Error('sin contador')) : Promise.resolve(); },
+    visitas: async () => { if (o.sinContador) throw new Error('sin contador'); return { hoy: 14, semana: 63, mes: 180, total: 1412,
+      dias: [[14, 31], [22, 40], [9, 12], [0, 0], [11, 15], [8, 9], [12, 20]].map(([personas, entradas], i) => ({ dia: `2026-12-${25 - i}`, personas, entradas })) }; },
     entrar: () => anota('entrar'), salir: () => anota('salir'),
     aportar: async (aporte, imagenes) => {
       llamadas.push(['aportar', aporte, imagenes]);
@@ -295,6 +298,13 @@ async function main() {
   await p.close();
   p = await abrir('#/admin', { prueba: [falso, { sesion: true, admin: true }] });
   ok((await p.textContent('#navAdmin')).trim() === 'Admin (1)', 'el menú dice cuántos aportes esperan: Admin (1)');
+  const vis = (await p.textContent('#visitas')).replace(/\s+/g, ' ');
+  ok(/Hoy\s*14/.test(vis) && /7 días\s*63/.test(vis) && /30 días\s*180/.test(vis) && /Total\s*1\.412/.test(vis), 'el admin ve cuánta gente entró: ' + vis);
+  ok((await p.locator('#visitas tr').count()) === 8 && /25/.test(await p.textContent('#visitas tr >> nth=1')), 'la tabla tiene 7 días y empieza por hoy');
+  ok((await p.evaluate(() => window.__llamadas.filter((l) => l[0] === 'contarVisita').length)) === 1, 'abrir la página suma una sola entrada');
+  await p.evaluate(() => { location.hash = '#/unidades'; }); await p.waitForSelector('#vista[data-listo] .grupo');
+  ok((await p.evaluate(() => window.__llamadas.filter((l) => l[0] === 'contarVisita').length)) === 1, 'cambiar de pantalla no suma otra');
+  await p.evaluate(() => { location.hash = '#/admin'; }); await p.waitForSelector('#vista[data-listo] #revisar');
   const rev = await p.textContent('#revisar');
   ok(rev.includes('Beto') && rev.includes('cambia los %') && rev.includes('mezcla nueva') && rev.includes('tropa nueva')
      && rev.includes('poder nuevo') && rev.includes('1 mezcla ya estaba igual'), 'el paquete de Beto muestra todo: ' + rev.replace(/\s+/g, ' '));
@@ -334,6 +344,13 @@ async function main() {
   ok(JSON.stringify(ll.find((l) => l[0] === 'aprobar')) === '["aprobar",7]', 'Aprobar llama a aprobar(7)');
   ok(JSON.stringify(ll.find((l) => l[0] === 'deshacer')) === '["deshacer",3]', 'Deshacer llama a deshacer(3)');
   ok(JSON.stringify(ll.find((l) => l[0] === 'bloquear')) === '["bloquear","u-beto",true]', 'Bloquear llama a bloquear(u-beto, true)');
+  await p.close();
+
+  p = await abrir('#/admin', { prueba: [falso, { sesion: true, admin: true, sinContador: true }] });
+  ok(await p.isVisible('text=No se pudieron cargar las visitas.') && await p.isVisible('#revisar'), 'si el contador falla, Admin anda igual');
+  await p.close();
+  p = await abrir('#/admin', { prueba: [falso, { sesion: true, admin: false }] });
+  ok(!(await p.isVisible('#visitas')), 'quien no es admin no ve las visitas');
   await p.close();
 
   ok(errores.length === 0, 'sin errores en la consola' + (errores.length ? ': ' + errores.slice(0, 3).join(' | ') : ''));

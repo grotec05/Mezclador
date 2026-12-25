@@ -159,6 +159,7 @@ async function arrancar() {
   }
   idx = window.W.indice(datos);
   await cabecera();
+  D.contarVisita().catch(() => {}); // sin esperar: si el contador falla, la página sigue igual
   const volver = sessionStorage.getItem('mezclador.volver');
   if (yo && volver !== null) { sessionStorage.removeItem('mezclador.volver'); if (volver && volver !== location.hash) { location.hash = volver; return; } }
   render();

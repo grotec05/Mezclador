@@ -139,6 +139,18 @@ function queHizo(a) {
     + (a.deshecho ? ' · <b class="off">deshecho</b>' : '');
 }
 
+// Cuánta gente entró. Los días vienen como "2026-12-25": se arman a mano para que no los corra el huso horario.
+function visitas(v) {
+  if (!v) return '<p class="vacio">No se pudieron cargar las visitas.</p>';
+  const num = (x) => Number(x).toLocaleString('es-AR');
+  const dia = (d) => new Date(d + 'T12:00:00').toLocaleDateString('es-AR', { weekday: 'short', day: 'numeric', month: 'short' });
+  return `<dl class="cifras">${[['Hoy', v.hoy], ['Últimos 7 días', v.semana], ['Últimos 30 días', v.mes], ['Total', v.total]]
+      .map(([t, x]) => `<div><dt>${t}</dt><dd>${num(x)}</dd></div>`).join('')}</dl>
+    <p class="sub">Personas distintas, aproximado: el celular y la computadora cuentan aparte. Tus visitas no suman.</p>
+    <table><tr><th>Día</th><th>Personas</th><th>Entradas</th></tr>${v.dias.map((d) =>
+      `<tr><td>${esc(dia(d.dia))}</td><td>${num(d.personas)}</td><td>${num(d.entradas)}</td></tr>`).join('')}</table>`;
+}
+
 async function admin() {
   document.title = 'Admin — Mezclador de tropas';
   if (D.modo !== 'supabase') return sinConexion();
@@ -148,8 +160,10 @@ async function admin() {
       <p class="sub">Si eres el dueño de la wiki, este es tu id para darte de alta: <code>${esc(M.yo.uid)}</code></p></div>`;
     return;
   }
-  const [rev, pend, aps] = await Promise.all([M.contarRevision(), D.pendientes(), D.aportes()]);
+  const [rev, pend, aps, vis] = await Promise.all([M.contarRevision(), D.pendientes(), D.aportes(), D.visitas().catch(() => null)]);
   vista.innerHTML = `<div id="admin"><h2>Admin</h2>
+    <h3>Visitas</h3>
+    <div id="visitas">${visitas(vis)}</div>
     <h3>Para revisar (${rev.length})</h3>
     <div id="revisar">${rev.length ? rev.map(paquete).join('') : '<p class="vacio">No hay nada para revisar.</p>'}</div>
     ${pend.length ? `<h3>Mezclas con % distintos de antes (${pend.length})</h3>

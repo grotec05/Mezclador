@@ -440,3 +440,5 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
 - 2026-12-25: supabase/escorpion-2026-12-25.sql corrige en la base las 25 mezclas con el Escorpión equivocado y suma Momia +
   Esqueleto y Momia + Caballero de la alianza (lo único que faltaba de capturas-2026-12-21c.sql, que ya no hace falta pegar).
   Probado en un Postgres local. El dueño lo pegó y se revisó en la web: 351 mezclas, 0 con el equivocado. No queda SQL pendiente.
+- 2026-12-25: contador de visitas, solo para el admin (docs/2026-12-25-contador-visitas-design.md). Hecho y probado en la rama; la web
+  pública sigue sin él. Para publicarlo: 1) el dueño pega supabase/visitas-2026-12-25.sql; 2) pedirle "Publicar mejoras" y subir a main.

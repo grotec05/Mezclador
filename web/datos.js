@@ -53,6 +53,14 @@
 
   async function salir() { if (sb) await sb.auth.signOut(); }
 
+  // Suma una entrada a la página. Cada navegador tiene un número al azar; no se manda nada más. Si falla, no pasa nada.
+  async function contarVisita() {
+    if (!sb || navigator.webdriver) return; // los navegadores automáticos no son gente
+    let id = localStorage.getItem('mezclador.visitante');
+    if (!/^[0-9a-f-]{36}$/.test(id || '')) localStorage.setItem('mezclador.visitante', (id = crypto.randomUUID()));
+    await rpc('registrar_visita', { p_visitante: id });
+  }
+
   // ¿La imagen es gris? Se mira igual que en generar_semilla.py: a 81×81, debajo del cartel del poder.
   async function imagenGris(bytes, tipo) {
     try {
@@ -89,7 +97,7 @@
   }
 
   window.D = {
-    modo, storageBase, cargar, sesion, entrar, salir, aportar, imagenGris,
+    modo, storageBase, cargar, sesion, entrar, salir, aportar, imagenGris, contarVisita,
     esAdmin: async () => (sb ? rpc('es_admin') : false),
     revisar: () => rpc('admin_revisar'),
     aprobarAporte: (id, mezclas, tropas) => rpc('aprobar_aporte', { p_id: id, p_mezclas: mezclas, p_tropas: tropas }),
@@ -97,6 +105,7 @@
     pendientes: () => rpc('admin_pendientes'),
     aprobar: (id) => rpc('aprobar', { p_id: id }),
     rechazar: (id) => rpc('rechazar', { p_id: id }),
+    visitas: () => rpc('admin_visitas'),
     aportes: () => rpc('admin_aportes', { limite: 100 }),
     deshacer: (id) => rpc('deshacer_aporte', { p_id: id }),
     bloquear: (uid, si) => rpc('bloquear', { p_uid: uid, si }),
