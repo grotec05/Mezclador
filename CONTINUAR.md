@@ -566,3 +566,9 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   estaba mal; la corrige capturas-2026-12-25e.sql (tiene que dar 4: 3 nuevas y 1 corregida, sin pegar). Con eso los pesos de 4★ cierran en las 232 mezclas
   (peor diferencia 0,12): Hacha guardián y Arquero elfo imperial 308, Ninja negro 204, Guerrero elfo 426 (los de la lista de arriba eran otros). El predictor
   ya las tiene: 358 de 364 exactas, 3553 de 3568 porcentajes. Titán Lythos ya no sale en ninguna captura.
+- 2026-12-25: Vikingo con hacha + Arquero infernal: Arquero guardián 58,43, Ninja negro 38,57; Esbirro de Lythos, Espíritu ent y Esbirro escarabajo 0,65;
+  Draggy e Insecto del bosque 0,52. Se habían dicho las dos principales (60,42 / 36,58) y de las nueve chicas salieron cinco: Arquero esqueleto, Caballero de
+  élite, Ingeniero y Necrosoldado de horca no salen (no son de 5★). Vistas en la captura: Espíritu ent, Esbirro escarabajo e Insecto del bosque son de 5★. Peso
+  del Arquero guardián: 309. capturas-2026-12-25e.sql ahora tiene que dar 5 (4 nuevas y 1 corregida, sin pegar). Predictor: 359 de 365 exactas, 3560 de 3575 %.
+  Sigue Vikingo con hacha + Esqueleto, predicción fijada: Guerrero azteca, Guerrero elfo, Guerrero atlante, Arquero guardián y Ninja negro como principales;
+  Esbirro de Lythos, Esbirro escarabajo, Espíritu ent y Trol de batalla chicas (el Trol de batalla y el peso del Guerrero atlante, sin datos).
