@@ -525,3 +525,12 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   ven achicadas (al pasar el dedo) no se usan, por pedido del dueño. Dos de esas capturas no son mezclas de la web y falta saber qué se mezcló:
   Dios Génesis de la sombra 27,78 + Dios Génesis del hierro 27,78 + Dragón extremo eléctrico 22,22 + Dragón extremo verde 22,22; y Coloso elemental
   del bosque, del fuego, de la luz y del agua, 25 cada uno.
+- 2026-12-25: el dueño dijo qué se mezcló en las dos capturas sueltas: Jinete de dragón Bahamut celeste + Dios elemental del agua, y Jinete de dragón
+  estelar + Mesías etéreo medieval (esta el predictor ya la daba exacta sin haberla visto). Están en capturas-2026-12-25d.sql (4 mezclas, sin pegar).
+  Las 10 fotos de dragones ya están en main (52b4ec0). Los dos jinetes se ven en color en esas capturas: rama claude/fotos-color, esperan "Publicar
+  mejoras". fotos-2026-12-25.sql ahora cambia 14 (tiene que dar 14); en vivo todavía no se pegó ninguna.
+- 2026-12-25: **poder alto**. La franja va por escalones: techo 0,90 (suma < 2090), 0,775 (< 16500), 0,725 (< 30000), 0,675 (< 100000), 0,625 (más);
+  piso 0,5516 (< 7000), 0,585 (< 100000), 0,525 (más). Si no entran al menos dos, el techo sube de a 0,025. Los jinetes de dragón cuentan como
+  dragones, menos Jinete de dragón I, II y III. Da 319 de 325 exactas con suma < 10000 y 32 de 34 con más (antes 18); sin usar cada mezcla para
+  decidir qué tropas salen, 30 de 34 (los cortes de la franja sí se sacaron de todas). Quedan Coloso elemental del agua + del bosque y Dragón
+  furioso + T-Rex de fuego. Los cortes 16500 y 100000 son aproximados: no hay capturas entre 15520 y 17860 ni entre 92020 y 192384.
