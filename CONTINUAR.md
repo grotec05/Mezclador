@@ -684,3 +684,10 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
 - 2026-12-25: Mini Anubis + Esqueleto (captura): Elfo real 33,47, Avatar de Anubis 31,87, Caballero cangrejo 31,66 (primera vez; peso 436), Trol amable y Príncipe Arturo 1,5. Salió la variante "Drácula no aparece" que
   estaba fijada: Drácula (640) no es de 4★ ni de 5★, o está apagada como resultado. capturas-2026-12-25j.sql: 3 (sin pegar, tiene que dar 3; la web sigue en 377). Medida: 374 de 374. Próxima, fija:
     Caballero pesado + Esqueleto 520 287.3 468.0 6: Espadachín poderoso? 385 1★ 98.00, Guerrero atlante 440 4★ 0.71, Caballero de élite 360 4★ 0.63, Esbirro escarabajo 400 5★ 0.22, Espíritu ent 400 5★ 0.22, Gólem de piedra? 300 5★ 0.22
+- 2026-12-25: Caballero pesado + Esqueleto (captura, 9 tropas): las 6 fijadas (Espadachín poderoso y Gólem de piedra, primera vez) y tres de 5★ más, 0,11 cada una: **Yeti (300, 5★, gris en la web)** y dos tropas que
+  FALTAN en la web: una araña con el dibujo de la Araña espinosa (Social Empires 783, Little Spiky Spider, 315, 1 lugar) y un demonio parecido al Demonio infernal (659, Infernal Minion, 300, 2 lugares). Faltan sus
+  nombres en el juego (pedidos al dueño); en el predictor están con nombre provisorio (scratchpad faltan.json). La mezcla NO está en capturas-2026-12-25j.sql (sigue con 3) hasta tener los nombres.
+  Foto en color del Yeti en claude/fotos-color, sin publicar en main (falta "Publicar mejoras" y el SQL de la foto).
+  Ajuste: si puede salir una de 1★, las de 4★ y 5★ son solo del tipo, sin relleno (por Arquero infernal + Arquero poderoso, que no dio ninguna de 5★). Medida: 375 de 375. Próxima, fija: Caballero real + Esqueleto:
+    A (sin relleno): 1050 6: Soldado celestial 95.00, Valkyr 3.13, Rey Arthur 0.63, Jinete de camello 0.52, Jinete de rinoceronte 0.37, Espadachín de Hermes 0.35
+    B (con relleno): 1050 12: Soldado celestial 95.00, Valkyr 3.13, Jinete de camello 0.52, Jinete de rinoceronte 0.37, Espadachín de Hermes 0.35, Alto elfo 0.09, Mago blanco 0.09, Mago negro 0.09, Mago rojo 0.09, Rey Arthur 0.09, Draggy punk oscuro 0.08, Draggy relámpago 0.08
