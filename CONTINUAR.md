@@ -709,3 +709,9 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   celestial, dan justo la regla nueva (dif. 0,005). En la web siguen mal: preparar el SQL si la próxima prueba confirma. Mientras tanto van en VIEJAS (no cuentan). Medida: 373 de 373. Próxima, fija:
     A regla nueva: Gladiador lancero + Caballero de la alianza 1000 780.0 900.0 5: Jinete de camello 4★ 58.71, Valkyr 2★ 38.29, Alto elfo 5★ 1.00, Mago blanco 5★ 1.00, Rey Arthur 5★ 1.00
     B regla vieja: Gladiador lancero + Caballero de la alianza 1000 780.0 900.0 3: Alto elfo 5★ 33.33, Mago blanco 5★ 33.33, Rey Arthur 5★ 33.33
+- 2026-12-25: Gladiador lancero + Caballero de la alianza (captura): Mago blanco, Alto elfo y Rey Arthur 33,33. Salió la "regla vieja": NO salen ni Valkyr ni Jinete de camello. CORRECCIÓN de lo anotado arriba: la regla "no sale
+  nada con menos estrellas que la más baja" no vale así como estaba, y NO está probado que las 5 mezclas del Mago de la web estén mal (las capturas viejas son de cuando Lancero celestial y Valkyr eran 4★): no tocarlas.
+  Quedan dos ideas: A) con una de 2★, las de 2★ del tipo se suman al nivel de 4★ solo si ya hay dos de 4★ (374 de 374; es la cargada en el predictor); B) el Esqueleto sale como si fuera de 4★ aunque muestre 2★, y las demás
+  de 2★ no salen sin una de 1★ (373 de 374, falla solo Arquero poderoso ×2, captura vieja; explica más simple que Mago + Mago no diera Valkyr ni Lancero). capturas-2026-12-25j.sql: 6 (sin pegar). Próxima, fija:
+    A: Trol amable + Caballero de la alianza 970 750.0 873.0 6: Jinete de camello 4★ 44.89, Valkyr 2★ 29.27, Caballero maestro de élite 4★ 22.84, Alto elfo 5★ 1.00, Mago blanco 5★ 1.00, Rey Arthur 5★ 1.00
+    B: Trol amable + Caballero de la alianza 970 750.0 873.0 5: Jinete de camello 4★ 64.29, Caballero maestro de élite 4★ 32.71, Alto elfo 5★ 1.00, Mago blanco 5★ 1.00, Rey Arthur 5★ 1.00
