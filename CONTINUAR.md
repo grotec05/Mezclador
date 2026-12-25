@@ -681,3 +681,6 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
     Drácula 5★ 840 600 756 6: Elfo real 4★ 36.15, Avatar de Anubis 4★ 34.42, Caballero cangrejo? 4★ 26.43, Drácula? 5★ 1.00, Príncipe Arturo 5★ 1.00, Trol amable 5★ 1.00
     Drácula 4★ 840 600 756 6: Elfo real 4★ 36.13, Avatar de Anubis 4★ 34.39, Caballero cangrejo? 4★ 26.41, Príncipe Arturo 5★ 1.50, Trol amable 5★ 1.50, Drácula? 4★ 0.08
     Drácula 2★ 840 600 756 5: Elfo real 4★ 36.15, Avatar de Anubis 4★ 34.42, Caballero cangrejo? 4★ 26.43, Príncipe Arturo 5★ 1.50, Trol amable 5★ 1.50
+- 2026-12-25: Mini Anubis + Esqueleto (captura): Elfo real 33,47, Avatar de Anubis 31,87, Caballero cangrejo 31,66 (primera vez; peso 436), Trol amable y Príncipe Arturo 1,5. Salió la variante "Drácula no aparece" que
+  estaba fijada: Drácula (640) no es de 4★ ni de 5★, o está apagada como resultado. capturas-2026-12-25j.sql: 3 (sin pegar, tiene que dar 3; la web sigue en 377). Medida: 374 de 374. Próxima, fija:
+    Caballero pesado + Esqueleto 520 287.3 468.0 6: Espadachín poderoso? 385 1★ 98.00, Guerrero atlante 440 4★ 0.71, Caballero de élite 360 4★ 0.63, Esbirro escarabajo 400 5★ 0.22, Espíritu ent 400 5★ 0.22, Gólem de piedra? 300 5★ 0.22
