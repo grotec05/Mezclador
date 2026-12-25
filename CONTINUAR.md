@@ -453,6 +453,7 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   resultados desde 2100. Lectura: son compatibles si hay al menos una tropa en la franja (falta ver el límite de arriba).
   Compatibles que tiene: Orco lancero, Draggy genio de fuego azul, Heraldo de Horus, Ballestero élfico, Supremo celestial, Jinetes de
   dragón I/II/III, Necroguerrero alado, Parca, Ent x2 y Dragón furioso y King Kong.
-- 2026-12-25: Dragón furioso y King Kong se ven con 2500 en el juego porque los desarrolladores los debilitaron (en la base tienen 7360
-  y 9500). El dueño pidió no tomarlos en cuenta: son una excepción. El predictor no los recomienda para mezclar y avisa si se eligen.
-  Las 3 mezclas viejas con Dragón furioso cuadran con 7360 (resultados 0,59 a 0,77 de la suma), no con 2500: se quedan.
+- 2026-12-25: Dragón furioso y King Kong tienen dos versiones (lo dijo el dueño): la normal (7360 y 9500), que sigue la regla de
+  siempre, y una debilitada por los desarrolladores a 2500, que es una excepción y no hay que tomar en cuenta. El predictor usa la
+  normal y avisa cuando se elige una de las dos. Las 3 mezclas viejas con Dragón furioso cuadran con 7360, o sea la normal.
+  Ojo al leer capturas: el dibujo es el mismo, mirar el poder.
