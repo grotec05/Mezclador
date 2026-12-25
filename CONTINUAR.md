@@ -519,3 +519,9 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
 - 2026-12-25: el dueño pidió sumar a la web las fotos en color de las tropas grises que aparecen en sus capturas: son Yeti invocado y Draggy Bahamut
   supremo. Rama claude/fotos-color (sin publicar: espera "Publicar mejoras"); después se pega supabase/fotos-2026-12-25.sql (tiene que dar 2).
   La foto es el dibujo de la carta gris con los colores de la captura. Quedan 131 grises, sin captura en color.
+- 2026-12-25: las fotos de Yeti invocado y Draggy Bahamut supremo ya están en main (a6a045a). El dueño mandó 10 capturas más y salieron otras 10 en color
+  (dragones salvajes, ancestrales, San Jorge, demonio, épico láser y épico demonio negro): rama claude/fotos-color, esperan "Publicar mejoras".
+  supabase/fotos-2026-12-25.sql ahora cambia las 12 juntas (tiene que dar 12); pegarlo después de publicar. Quedarían 121 grises. Las cartas que se
+  ven achicadas (al pasar el dedo) no se usan, por pedido del dueño. Dos de esas capturas no son mezclas de la web y falta saber qué se mezcló:
+  Dios Génesis de la sombra 27,78 + Dios Génesis del hierro 27,78 + Dragón extremo eléctrico 22,22 + Dragón extremo verde 22,22; y Coloso elemental
+  del bosque, del fuego, de la luz y del agua, 25 cada uno.
