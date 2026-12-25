@@ -557,3 +557,6 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   jabalí con hacha 308, Orco con doble hacha 306, Orco sacerdote 306, Orco triturador 306, Supremo celestial 306, Gladiador lancero 305, Coloso de
   Rodas 303, Arquero elfo imperial 299.2, Guerrero egipcio 297.8, Orco TNT 297, Ulises 296.7, Gladiador sacerdote 292, Paladín vengador 290, Arquero
   celestial 279.3, T-Rex 276, Ninja negro 273.4, Caballero maestro de élite 259, Gladiador con maza 250, Caballero alado 177.
+- 2026-12-25: Mecha celestial + Mago rojo, predicción fijada antes: exacta en tropas y porcentajes (23,81 y cuatro de 19,05). Confirma el relleno con
+  Draggies cuando entra una sola 5★ común. capturas-2026-12-25e.sql tiene que dar 3 (sin pegar). Sigue repetir Arquero guardián + Arquero infernal: en la
+  web figura Titán Lythos (7590 de poder, imposible con suma 685) y seguro es Esbirro de Lythos; además sus % no van con Arquero infernal + Guerrero atlante.

@@ -7,10 +7,10 @@ begin
     select uid, 'Capturas del dueño', 'publicado' from public.admins order by uid limit 1
     returning id into v;
   if v is null then raise exception 'No hay admin.'; end if;
-  r := public._aplicar(v, '{"tropas": [], "mezclas": [{"a": "Ent", "b": "Mecha celestial", "res": [{"t": "Bárbaro", "p": 16.67}, {"t": "Víbora gigante", "p": 16.67}, {"t": "Esbirro del dios del mal oscuro", "p": 16.67}, {"t": "Campeón espartano", "p": 16.67}, {"t": "Jinete de dragón II", "p": 16.67}, {"t": "Parca", "p": 16.67}]}, {"a": "Ent", "b": "Ent", "res": [{"t": "Minotauro", "p": 35.58}, {"t": "Centauro", "p": 32.77}, {"t": "Supremo celestial", "p": 28.65}, {"t": "Víbora gigante", "p": 1.5}, {"t": "Esbirro del dios del mal oscuro", "p": 1.5}]}]}'::jsonb);
+  r := public._aplicar(v, '{"tropas": [], "mezclas": [{"a": "Ent", "b": "Mecha celestial", "res": [{"t": "Bárbaro", "p": 16.67}, {"t": "Víbora gigante", "p": 16.67}, {"t": "Esbirro del dios del mal oscuro", "p": 16.67}, {"t": "Campeón espartano", "p": 16.67}, {"t": "Jinete de dragón II", "p": 16.67}, {"t": "Parca", "p": 16.67}]}, {"a": "Ent", "b": "Ent", "res": [{"t": "Minotauro", "p": 35.58}, {"t": "Centauro", "p": 32.77}, {"t": "Supremo celestial", "p": 28.65}, {"t": "Víbora gigante", "p": 1.5}, {"t": "Esbirro del dios del mal oscuro", "p": 1.5}]}, {"a": "Mecha celestial", "b": "Mago rojo", "res": [{"t": "Mascota del gladiador sacerdote", "p": 23.81}, {"t": "Draggy Bahamut paladín", "p": 19.05}, {"t": "Draggy Bahamut negro", "p": 19.05}, {"t": "Esbirro del pantano", "p": 19.05}, {"t": "Draggy faraón", "p": 19.05}]}]}'::jsonb);
   update public.aportes set resumen = r where id = v;
 end $$;
 
--- Tiene que dar 2.
+-- Tiene que dar 3.
 select count(*) as mezclas_cargadas from public.mezclas z join public.tropas a on a.id = z.a join public.tropas b on b.id = z.b
-where (a.nombre in ('Ent', 'Mecha celestial') and b.nombre in ('Ent', 'Mecha celestial') and a.id <> b.id) or (a.nombre in ('Ent', 'Ent') and b.nombre in ('Ent', 'Ent') and a.id = b.id);
+where (a.nombre in ('Ent', 'Mecha celestial') and b.nombre in ('Ent', 'Mecha celestial') and a.id <> b.id) or (a.nombre in ('Ent', 'Ent') and b.nombre in ('Ent', 'Ent') and a.id = b.id) or (a.nombre in ('Mecha celestial', 'Mago rojo') and b.nombre in ('Mecha celestial', 'Mago rojo') and a.id <> b.id);
