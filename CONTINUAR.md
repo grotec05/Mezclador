@@ -441,6 +441,6 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   Esqueleto y Momia + Caballero de la alianza (lo único que faltaba de capturas-2026-12-21c.sql, que ya no hace falta pegar).
   Probado en un Postgres local. El dueño lo pegó y se revisó en la web: 351 mezclas, 0 con el equivocado. No queda SQL pendiente.
 - 2026-12-25: contador de visitas, solo para el admin (docs/2026-12-25-contador-visitas-design.md). SQL pegado y web publicada
-  el 2026-12-25 (main 3db5b18). Falta que el dueño confirme que ve los números en Admin.
+  el 2026-12-25 (main 3db5b18). El dueño confirmó que lo ve en Admin.
 - 2026-12-25: GitHub Pages deja que el navegador guarde cada archivo 10 minutos. Con datos.js viejo y app.js nuevo la página quedaba en
   "Cargando…". Arreglado y publicado (main bcac07e): pages.yml pone ?v=<commit> en los enlaces y las llamadas nuevas toleran que falte la función.
