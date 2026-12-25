@@ -7,10 +7,10 @@ begin
     select uid, 'Capturas del dueño', 'publicado' from public.admins order by uid limit 1
     returning id into v;
   if v is null then raise exception 'No hay admin.'; end if;
-  r := public._aplicar(v, '{"tropas": [], "mezclas": [{"a": "Espadachín poderoso", "b": "Esqueleto", "res": [{"t": "Espadachín real", "p": 54.76}, {"t": "Caballero poderoso", "p": 43.24}, {"t": "Guerrero azteca", "p": 0.39}, {"t": "Guerrero elfo", "p": 0.35}, {"t": "Guerrero atlante", "p": 0.35}, {"t": "Guerrero egipcio", "p": 0.25}, {"t": "Princesa guerrera", "p": 0.13}, {"t": "Trol de guerra", "p": 0.13}, {"t": "Esbirro de Lythos", "p": 0.13}, {"t": "Espíritu ent", "p": 0.13}, {"t": "Esbirro escarabajo", "p": 0.13}]}]}'::jsonb);
+  r := public._aplicar(v, '{"tropas": [], "mezclas": [{"a": "Espadachín poderoso", "b": "Esqueleto", "res": [{"t": "Espadachín real", "p": 54.76}, {"t": "Caballero poderoso", "p": 43.24}, {"t": "Guerrero azteca", "p": 0.39}, {"t": "Guerrero elfo", "p": 0.35}, {"t": "Guerrero atlante", "p": 0.35}, {"t": "Guerrero egipcio", "p": 0.25}, {"t": "Princesa guerrera", "p": 0.13}, {"t": "Trol de guerra", "p": 0.13}, {"t": "Esbirro de Lythos", "p": 0.13}, {"t": "Espíritu ent", "p": 0.13}, {"t": "Esbirro escarabajo", "p": 0.13}]}, {"a": "Mago blanco", "b": "Arquero elfo", "res": [{"t": "Jinete de camello", "p": 57.88}, {"t": "Espadachín de Hermes", "p": 39.12}, {"t": "Mago rojo", "p": 1.15}, {"t": "Draggy punk oscuro", "p": 0.92}, {"t": "Draggy relámpago", "p": 0.92}]}]}'::jsonb);
   update public.aportes set resumen = r where id = v;
 end $$;
 
--- Tiene que dar 1.
+-- Tiene que dar 2.
 select count(*) as mezclas_cargadas from public.mezclas z join public.tropas a on a.id = z.a join public.tropas b on b.id = z.b
-where (a.nombre in ('Espadachín poderoso', 'Esqueleto') and b.nombre in ('Espadachín poderoso', 'Esqueleto') and a.id <> b.id);
+where (a.nombre in ('Espadachín poderoso', 'Esqueleto') and b.nombre in ('Espadachín poderoso', 'Esqueleto') and a.id <> b.id) or (a.nombre in ('Mago blanco', 'Arquero elfo') and b.nombre in ('Mago blanco', 'Arquero elfo') and a.id <> b.id);

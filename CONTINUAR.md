@@ -675,3 +675,9 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
     A, poder exacto: 1042 850.0 937.8 5: Jinete de camello 4★ 57.88, Espadachín de Hermes 4★ 39.12, Mago rojo 5★ 1.15, Draggy punk oscuro 5★ 0.92, Draggy relámpago 5★ 0.92
     B, poder redondeado: 1042 850.0 937.8 0: 
 - 2026-12-25: capturas-2026-12-25i.sql quedó con 5, pegada y revisada en la web (377 mezclas). Espadachín poderoso + Esqueleto pasó a capturas-2026-12-25j.sql (sin pegar, tiene que dar 1).
+- 2026-12-25: Mago blanco + Arquero elfo (captura): 5 de 5 y todos los % como estaban fijados. Confirma el poder exacto (Espadachín de Hermes, Mago rojo y Draggy punk oscuro son 937,5 y el techo era 937,8; con 938 no
+  habría salido ninguna). Agregada a capturas-2026-12-25j.sql (sin pegar, tiene que dar 2). Medida: 373 de 373. Próxima, fija: Mini Anubis + Esqueleto (muestra las estrellas de Drácula):
+    base 840 600 756 6: Elfo real 4★ 36.15, Avatar de Anubis 4★ 34.42, Caballero cangrejo? 4★ 26.43, Drácula? null★ 1.00, Príncipe Arturo 5★ 1.00, Trol amable 5★ 1.00
+    Drácula 5★ 840 600 756 6: Elfo real 4★ 36.15, Avatar de Anubis 4★ 34.42, Caballero cangrejo? 4★ 26.43, Drácula? 5★ 1.00, Príncipe Arturo 5★ 1.00, Trol amable 5★ 1.00
+    Drácula 4★ 840 600 756 6: Elfo real 4★ 36.13, Avatar de Anubis 4★ 34.39, Caballero cangrejo? 4★ 26.41, Príncipe Arturo 5★ 1.50, Trol amable 5★ 1.50, Drácula? 4★ 0.08
+    Drácula 2★ 840 600 756 5: Elfo real 4★ 36.15, Avatar de Anubis 4★ 34.42, Caballero cangrejo? 4★ 26.43, Príncipe Arturo 5★ 1.50, Trol amable 5★ 1.50
