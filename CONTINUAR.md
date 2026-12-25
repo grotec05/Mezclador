@@ -416,3 +416,6 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   velocidad, alcance, potion (1-5), subcat, costo, vida, ataque, defensa: no suman como regla. Población igual a una
   de las mezcladas sube de 78 % a 97 % la chance cuando el tipo coincide, y la sección del cuartel (store_groups) de 80 a 92 %,
   pero como regla fija empeoran (70 % y 85 %). Pesos: dragones/Draggies ~0,92; potion 1 ~1,13; nada fuerte.
+  Probado después: población y cuartel no cambian ninguna decisión (con tipo igual siempre sale más del 50 %) y no explican
+  los %: cuando las tropas son las correctas, el peso fijo de cada tropa ya da el % exacto (real/predicho = 1,000 en todos
+  los grupos). No se agregan al predictor.
