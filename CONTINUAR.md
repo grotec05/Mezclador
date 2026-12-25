@@ -577,4 +577,4 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   Trol de guerra (el de 520 de poder y 3 lugares, id 552 de Social Empires, no el de 640) y apareció el Caballero de élite, que es de 4★ y pega de cerca (por
   eso no salió con Arquero infernal). Pesos: azteca 467, elfo 426, atlante 424, élite 375, guardián 309, Ninja 204, Vikingo 514. El Trol de batalla no sale.
   capturas-2026-12-25e.sql ahora tiene que dar 6 (5 nuevas y 1 corregida) y además pasa el Trol de guerra a 520. Sin pegar al cierre de esta nota.
-  La carta del Trol de guerra con 520 dibujado y base.json: rama claude/fotos-color, espera "Publicar mejoras". Predictor: 360 de 366 exactas, 3570 de 3585 %.
+  La carta del Trol de guerra con 520 dibujado y base.json: publicada en main (15e7903). Predictor: 360 de 366 exactas, 3570 de 3585 %.
