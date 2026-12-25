@@ -596,3 +596,8 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   **Predictor: 367 de 367 exactas** (sin contar Soldado celestial ×2 y Espadachín real ×2, que son viejas). La regla se ajustó con estas mismas mezclas:
   la prueba de verdad son las que vengan. Sigue pendiente Draggy + Mecha celestial.
 - 2026-12-25: pegada y revisada en la web capturas-2026-12-25f.sql (3 mezclas y la equivocada borrada): 369 mezclas en total.
+- 2026-12-25: el dueño mandó "Compatibles con Draggy" (39 tropas). La Mecha celestial (suma 2100) no está: el corte del techo 0,90 queda entre 2080 y 2100.
+  La pantalla "Compatibles con X" muestra las tropas que tenés y dan algún resultado; coincide con el predictor en 53 de 55 del inventario anotado. No están y el
+  predictor las daría: Soldado celestial (desactivado) y Lancero celestial (no se sabe si lo sigue teniendo o si también está desactivado). Aparece un
+  rinoceronte de 550 y 5★ que no está en la web: en Social Empires hay dos "Rhino Rider" de 550 (ids 601 y 640, 4 lugares) además del de 875 (id 687).
+  Sirve para fijar cortes de a muchas parejas. Sigue "Compatibles con Aquiles": si está el Caballero poderoso (suma 2090), el corte queda entre 2090 y 2100.
