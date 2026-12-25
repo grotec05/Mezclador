@@ -203,7 +203,7 @@ un dato inválido rechaza el archivo entero.
   Esbirro infernal 300, Arañita espinosa 315, Espíritu ent 400 (usan el dibujo de su versión grande).
 - Nombres distintos: Trol rehabilitado = Trol pequeño; Dragón escarcha y fuego de 2 cabezas = Dragón escarcha y fuego;
   el Escorpión de 1980 = Escorpión (mitológico).
-- Si el poder no coincide, gana la enciclopedia: Sanador vudú (Excel 90, enc. 150), Drácula (432/640), Trol de guerra (520/640);
+- Si el poder no coincide, gana la enciclopedia: Sanador vudú (Excel 90, enc. 150), Drácula (432/640). El Trol de guerra (520/640) es de 520: lo dijo el dueño y así lo usa el mezclador;
   Esqueleto y Jinete de rinoceronte están dos veces en el Excel con dos poderes.
 
 ## Regla del mezclador (deducida, 2026-12-21)
@@ -572,3 +572,9 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   del Arquero guardián: 309. capturas-2026-12-25e.sql ahora tiene que dar 5 (4 nuevas y 1 corregida, sin pegar). Predictor: 359 de 365 exactas, 3560 de 3575 %.
   Sigue Vikingo con hacha + Esqueleto, predicción fijada: Guerrero azteca, Guerrero elfo, Guerrero atlante, Arquero guardián y Ninja negro como principales;
   Esbirro de Lythos, Esbirro escarabajo, Espíritu ent y Trol de batalla chicas (el Trol de batalla y el peso del Guerrero atlante, sin datos).
+- 2026-12-25: Vikingo con hacha + Esqueleto: Guerrero azteca 20,54, Guerrero elfo 18,74, Guerrero atlante 18,65, Caballero de élite 16,5, Arquero guardián 13,59,
+  Ninja negro 8,97; Trol de guerra, Esbirro de Lythos, Espíritu ent y Esbirro escarabajo 0,75. De lo fijado salieron 8 de 9: en vez del Trol de batalla salió el
+  Trol de guerra (el de 520 de poder y 3 lugares, id 552 de Social Empires, no el de 640) y apareció el Caballero de élite, que es de 4★ y pega de cerca (por
+  eso no salió con Arquero infernal). Pesos: azteca 467, elfo 426, atlante 424, élite 375, guardián 309, Ninja 204, Vikingo 514. El Trol de batalla no sale.
+  capturas-2026-12-25e.sql ahora tiene que dar 6 (5 nuevas y 1 corregida) y además pasa el Trol de guerra a 520. Sin pegar al cierre de esta nota.
+  La carta del Trol de guerra con 520 dibujado y base.json: rama claude/fotos-color, espera "Publicar mejoras". Predictor: 360 de 366 exactas, 3570 de 3585 %.
