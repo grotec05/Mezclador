@@ -560,3 +560,5 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
 - 2026-12-25: Mecha celestial + Mago rojo, predicción fijada antes: exacta en tropas y porcentajes (23,81 y cuatro de 19,05). Confirma el relleno con
   Draggies cuando entra una sola 5★ común. capturas-2026-12-25e.sql tiene que dar 3 (sin pegar). Sigue repetir Arquero guardián + Arquero infernal: en la
   web figura Titán Lythos (7590 de poder, imposible con suma 685) y seguro es Esbirro de Lythos; además sus % no van con Arquero infernal + Guerrero atlante.
+  Predicción fijada para esa repetición (pesos 310 / 310 / 205, los de Arquero infernal + Guerrero atlante): Hacha guardián y Arquero elfo imperial 36,45,
+  Ninja negro 24,10; Mago de tierra, Mini Anubis, Princesa guerrera y Esbirro de Lythos 0,54; Draggy e Insecto del bosque 0,43. La web dice 33,14 / 33,14 / 31.
