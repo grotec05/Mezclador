@@ -502,3 +502,5 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   los 21 Draggies. De ahí salió la regla de % de 5★: cuando las principales son de 5★ todas pesan 1, salvo Draggies y dragones (0,8), y Dragón
   furioso, tormentoso y Saiyan llevan +3 puntos fijos que ponen las demás en proporción. Cierra 670 de 676 % (los otros 6 están en 2 mezclas con
   Jinete de Dragón toro furioso). Las de 4★ siguen con un peso propio por tropa. Está en capturas-2026-12-25c.sql (2 mezclas, sin pegar).
+- 2026-12-25: Necroguerrero alado + Espadachín de Hermes: exacta (Campeón espartano, Gólem invocado y Yeti invocado, 33,33). La población queda probada
+  para los dos lados. Tanda cerrada: capturas-2026-12-25c.sql con 3 mezclas, falta pegarla (tiene que dar 3).
