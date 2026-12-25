@@ -473,4 +473,4 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
 - 2026-12-25: T-Rex + Heraldo de Horus: predicción fijada antes de la captura, 15 de 15 tropas y todos los % (diferencia máxima 0,01).
 - 2026-12-25: T-Rex + Parca: predicción fijada antes, exacta (T-Rex de fuego 50, Zombi aterrador 50). Confirma la regla 3: con una sola
   de 5★ del tipo y ningún Draggy en la franja, entra la de otro tipo. Las cinco mezclas con T-Rex están en
-  supabase/capturas-2026-12-25.sql (falta que el dueño pegue esa versión).
+  supabase/capturas-2026-12-25.sql (pegado y revisado en la web: 356 mezclas).
