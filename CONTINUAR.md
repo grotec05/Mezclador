@@ -410,3 +410,9 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
      y Draggies. Se cumple en todas las mezclas de más de 3.800 de suma (más abajo, la mayoría).
   Predictor con las dos: acierto 80,9 % → 86,2 % y 174 → 191 mezclas exactas de 351 (medido sobre las mismas mezclas).
   Además: pestaña "Buscar una tropa" en el predictor (mezclas probadas y predichas para sacar una tropa, con tropas excluibles).
+- 2026-12-25: revisado todo lo del juego original (repo AcidCaos/socialemperors, game_config 20120826). No hay lógica del
+  mezclador: soulmixer_temp.json solo define el edificio (id 1529). Campos de tropa probados contra 3074 casos
+  (tropa en el rango de una mezcla, sale o no): tipo de ataque explica 87 %. Raza (casi todas 'h'), vuela, tamaño,
+  velocidad, alcance, potion (1-5), subcat, costo, vida, ataque, defensa: no suman como regla. Población igual a una
+  de las mezcladas sube de 78 % a 97 % la chance cuando el tipo coincide, y la sección del cuartel (store_groups) de 80 a 92 %,
+  pero como regla fija empeoran (70 % y 85 %). Pesos: dragones/Draggies ~0,92; potion 1 ~1,13; nada fuerte.
