@@ -160,7 +160,7 @@ async function admin() {
       <p class="sub">Si eres el dueño de la wiki, este es tu id para darte de alta: <code>${esc(M.yo.uid)}</code></p></div>`;
     return;
   }
-  const [rev, pend, aps, vis] = await Promise.all([M.contarRevision(), D.pendientes(), D.aportes(), D.visitas().catch(() => null)]);
+  const [rev, pend, aps, vis] = await Promise.all([M.contarRevision(), D.pendientes(), D.aportes(), D.visitas?.().catch(() => null)]);
   vista.innerHTML = `<div id="admin"><h2>Admin</h2>
     <h3>Visitas</h3>
     <div id="visitas">${visitas(vis)}</div>

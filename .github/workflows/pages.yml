@@ -24,6 +24,9 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Quitar archivos que no son de la página
         run: rm -f web/revisar.js web/logic.test.js
+      # El navegador guarda cada archivo 10 minutos: con la versión en el nombre no mezcla archivos viejos con nuevos.
+      - name: Poner la versión en los enlaces a scripts y estilos
+        run: sed -i -E "s/(src|href)=\"([^\"]+\.(js|css))\"/\1=\"\2?v=${GITHUB_SHA::8}\"/" web/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web
