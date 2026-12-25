@@ -610,3 +610,4 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   Predicción fija para "Compatibles con Mecha celestial": 29 sí; no: 15 por una sola (Avatar de Anubis, Caballero cangrejo, Mini Anubis, Vikingo, Hacha guardián, Espadachín real,
   Guerrero egipcio, Caballero poderoso, Druida elfo, Gólem de piedra, Caballero pesado, Arquero infernal, Arquero real, Esqueleto, Draggy genio de fuego azul), 2 por la de 1★
   (Caballero real 810, Espadachín poderoso 385) y 8 por poder. Sí están Arquero guardián 440 y Vikingo con hacha 350.
+- 2026-12-25 (dicho por el dueño): el Espíritu ent (400, 5★) solo entra en mezclas de poder bajo. Coincide con la regla. No confundirlo con el Ent (2.160, 4★): el dibujo es casi igual, mirar el poder.
