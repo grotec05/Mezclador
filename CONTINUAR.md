@@ -640,3 +640,7 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
 - 2026-12-25: "Compatibles con Espadachín real" (19 tropas; el dueño pidió restar las de 1★): sin las 1★, 48 de 48 del inventario coinciden con el predictor tal como estaba (14 que están y 34 que no). Aparece también el
   rinoceronte de 550 (5★), que sigue sin estar en la web. De 1★ aparecen Caballero poderoso, Espadachín poderoso, Caballero pesado y Arquero real; no aparecen Caballero real ni Arquero poderoso (dato para cuando
   se habiliten las 1★ + 1★). Sigue pendiente la de Caballero real, con la predicción de arriba.
+- 2026-12-25: "Compatibles con Caballero real" (19 tropas) salió exacta como estaba fijada: 18 que están y 35 que no, 53 de 53 (más el rinoceronte de 550, sin ficha). Confirma la regla de la de 1★ (20 casos).
+  Próxima, fija: "Compatibles con Draggy genio de fuego azul" (4160), 12 que sí: T-Rex, Orco lancero, Heraldo de Horus, Ballestero élfico, Supremo celestial, Jinete de dragón III, Necroguerrero alado, Jinete de
+  dragón II, Parca, Ent, Jinete de dragón I y Draggy Bahamut negro (1783). No: Mecha celestial 1600, Aquiles 1550 y Jinete de elefante 1500 (saldría una sola) ni ninguna de 1318 o menos. Dragón furioso y King Kong
+  de 2500 no cuentan.
