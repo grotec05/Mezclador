@@ -403,3 +403,4 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
 - 2026-12-25: primera predicción exacta de una mezcla nunca vista. Para sacar Espadachín elfo imperial el predictor
   propuso Momia (o Neptuno) + una tropa muy floja; Momia + Esqueleto dio Caballero infernal 53, Espadachín elfo imperial
   44, Paladín alado y Willy Wallace 1,5: igual a la predicción, % incluidos (el dueño confirmó que fue con Esqueleto).
+  Momia + Caballero de la alianza dio exactamente lo mismo (2.ª predicción exacta).
