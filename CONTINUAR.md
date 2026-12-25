@@ -578,3 +578,9 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   eso no salió con Arquero infernal). Pesos: azteca 467, elfo 426, atlante 424, élite 375, guardián 309, Ninja 204, Vikingo 514. El Trol de batalla no sale.
   capturas-2026-12-25e.sql ahora tiene que dar 6 (5 nuevas y 1 corregida) y además pasa el Trol de guerra a 520. Sin pegar al cierre de esta nota.
   La carta del Trol de guerra con 520 dibujado y base.json: publicada en main (15e7903). Predictor: 360 de 366 exactas, 3570 de 3585 %.
+- 2026-12-25: pegada y revisada en la web capturas-2026-12-25e.sql (6 mezclas, 368 en total, Trol de guerra 520).
+  Trol amable + Gólem de piedra, predicción fijada antes: exacta en tropas y porcentajes (el Draggy relámpago sale). Está en capturas-2026-12-25f.sql
+  (tanda nueva, por ahora tiene que dar 1, sin pegar).
+  **Piso de la franja: 0,5525** (era 0,5516): las que no salieron llegan a 0,55241 y las que sí empiezan en 0,55263. Arregla cinco mezclas de una vez:
+  365 de 367 exactas, 3651 de 3666 porcentajes. Quedan Coloso elemental del agua + del bosque, y Parca + Supremo celestial: en la web le falta el Draggy
+  épico negro (con él las raras dan 0,13, como dice la web; sin él darían 0,14). Sigue repetir esa: 31 tropas, las 30 de la web y el Draggy épico negro 0,11.
