@@ -615,3 +615,10 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   el dueño tiene una sola; Dragón furioso y King Kong debilitados tampoco). Confirma las dos reglas de cuándo no deja mezclar (15 por una sola candidata, 2 por la de 1★). El Lancero celestial
   falta en las tres listas. Próxima, fija: Draggy + Caballero real (suma 1310). A: Soldado celestial 98 y 26 raras (Jinete de camello 0,14; Alabardero infernal 0,13…). B, si el Soldado
   tampoco sale como resultado: las 26 sin él (Jinete de camello 10,08; Alabardero infernal 9,42; Guerrero infernal 8,65; Tigre élfico 8,26…). Se espera A.
+- 2026-12-25: Draggy + Caballero real (captura, 28 tropas): salió el Soldado celestial (95) y las 24 de 4★/5★ predichas en las dos opciones; no estaban predichos Lancero celestial y **Valkyr (2★, visto)** con 1,56
+  cada una, ni los 98 (fue 95), y sobraba el Jinete de rinoceronte (ocupa 4 lugares; faltaba cargar que el Draggy ocupa 1). REGLA NUEVA: con una de 1★ también salen las de 2★ (si hay al menos
+  dos): 1★ 95, 2★ 3,125, 4★ 1,25, 5★ 0,625; sin 2★ sigue 98 / 1,33 / 0,67. Con eso da exacta con los 28 %. El Soldado celestial, aunque no se puede mezclar, SÍ sale como resultado.
+  OJO: 5 mezclas de la web con Espadachín real (Mago, Caballero cangrejo, Princesa guerrera, Príncipe Arturo, Guerrero atlante) son de cuando Soldado, Lancero y Valkyr eran 4★ y en
+  estrellas-2026-12-25.sql se las recalculó sin ellas: con esta regla eso está mal (deberían dar Caballero real + Soldado celestial 95 entre las dos y las 2★). El predictor las marca como viejas y no
+  cuentan. Medida: 363 de 363. Próxima, fija: Mago + Espadachín real (25 tropas): Caballero real y Soldado celestial ~47,5 cada una, Lancero celestial y Valkyr 1,56, resto raras de 0,07 a 0,14.
+  Si sale, preparar la corrección de las otras cuatro. SQL: supabase/capturas-2026-12-25g.sql (sin pegar, tiene que dar 1).
