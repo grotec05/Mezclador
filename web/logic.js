@@ -52,6 +52,13 @@
     return out;
   };
 
+  // De más a menos poder (o al revés); las que no tienen poder cargado van al final.
+  const porPoder = (datos, mayorPrimero = true) => Object.keys(datos.tropas).sort((x, y) => {
+    const px = datos.tropas[x].poder, py = datos.tropas[y].poder;
+    if ((px == null) !== (py == null)) return px == null ? 1 : -1;
+    return (mayorPrimero ? py - px : px - py) || datos.tropas[x].nombre.localeCompare(datos.tropas[y].nombre, 'es');
+  });
+
   // Misma regla que generar_semilla.py: gris si como mucho el 5 % de los píxeles tiene color.
   const esGris = (rgba) => {
     let color = 0, n = 0;
@@ -217,7 +224,7 @@
     return storageBase ? storageBase + m[2] : null;
   };
 
-  const W = { norm, pairKey, fmtPct, fmtPoder, ruta, indice, unidades, buscar, esGris, leerBundle, aAporte, resumen, revisar, deCaptura, imgSrc };
+  const W = { norm, pairKey, fmtPct, fmtPoder, ruta, indice, unidades, porPoder, buscar, esGris, leerBundle, aAporte, resumen, revisar, deCaptura, imgSrc };
   if (typeof module !== 'undefined') module.exports = W;
   else root.W = W;
 })(this);
