@@ -668,3 +668,9 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   elfo 0,26. De las 7 fijadas salieron 4. Dos ajustes para las mezclas con una de 1★: (a) las de 2★ salen solo si son del tipo de alguna mezclada, nunca "de relleno"; (b) un nivel con una sola tropa sí sale (0,67 = todo lo
   de 5★). Hermes 4★ explica Caballero arquero pesado + Arquero chino: era la única de 4★ y sin una de 1★ un nivel con una sola no sale. Sanador vudú sigue sin saberse. capturas-2026-12-25i.sql: 5 (sin pegar). Medida: 371 de 371.
   Próxima, fija: Espadachín poderoso + Esqueleto 625 385 563  10: Caballero poderoso? 1★ 98.00, Guerrero azteca 4★ 0.39, Guerrero elfo 4★ 0.35, Guerrero atlante 4★ 0.35, Guerrero egipcio 4★ 0.25, Esbirro de Lythos 5★ 0.13, Esbirro escarabajo 5★ 0.13, Espíritu ent 5★ 0.13, Princesa guerrera 5★ 0.13, Trol de guerra 5★ 0.13
+- 2026-12-25: Espadachín poderoso + Esqueleto (captura, 11 tropas): las 10 fijadas con sus % de 4★ y 5★, más el Espadachín real; las de 1★ se reparten Espadachín real 54,76 y Caballero poderoso 43,24 (peso 1,2664 a 1).
+  Hallazgo: el juego muestra el poder redondeado para arriba, pero usa el exacto (ataque × vida ÷ 10): Espadachín real 25 × 225 = 562,5 y el techo era 0,9 × 625 = 562,5, o sea que el techo se incluye. Cargado el
+  medio punto en 19 tropas (exacto.json del scratchpad: Mago rojo, Espadachín de Hermes y Draggy punk oscuro 937,5; Rey Arthur 812,5; Elfo real 742,5; Draggy Bahamut negro 1782,5; Caballero infernal 1317,5; etc.).
+  capturas-2026-12-25i.sql: 6 (tiene que dar 6). Medida: 372 de 372. Próxima, fija: Mago blanco + Arquero elfo (suma 1042, techo 937,8):
+    A, poder exacto: 1042 850.0 937.8 5: Jinete de camello 4★ 57.88, Espadachín de Hermes 4★ 39.12, Mago rojo 5★ 1.15, Draggy punk oscuro 5★ 0.92, Draggy relámpago 5★ 0.92
+    B, poder redondeado: 1042 850.0 937.8 0: 
