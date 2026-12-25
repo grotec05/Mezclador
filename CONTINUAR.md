@@ -203,7 +203,7 @@ un dato inválido rechaza el archivo entero.
   Esbirro infernal 300, Arañita espinosa 315, Espíritu ent 400 (usan el dibujo de su versión grande).
 - Nombres distintos: Trol rehabilitado = Trol pequeño; Dragón escarcha y fuego de 2 cabezas = Dragón escarcha y fuego;
   el Escorpión de 1980 = Escorpión (mitológico).
-- Si el poder no coincide, gana la enciclopedia: Sanador vudú (Excel 90, enc. 150), Drácula (432/640). El Trol de guerra (520/640) es de 520: lo dijo el dueño y así lo usa el mezclador;
+- Si el poder no coincide, gana la enciclopedia: Sanador vudú (Excel 90, enc. 150), Drácula (432/640); el dueño confirmó 150 y 640 el 2026-12-25. El Trol de guerra (520/640) es de 520: lo dijo el dueño y así lo usa el mezclador;
   Esqueleto y Jinete de rinoceronte están dos veces en el Excel con dos poderes.
 
 ## Regla del mezclador (deducida, 2026-12-21)
