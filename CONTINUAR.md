@@ -584,3 +584,9 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   **Piso de la franja: 0,5525** (era 0,5516): las que no salieron llegan a 0,55241 y las que sí empiezan en 0,55263. Arregla cinco mezclas de una vez:
   365 de 367 exactas, 3651 de 3666 porcentajes. Quedan Coloso elemental del agua + del bosque, y Parca + Supremo celestial: en la web le falta el Draggy
   épico negro (con él las raras dan 0,13, como dice la web; sin él darían 0,14). Sigue repetir esa: 31 tropas, las 30 de la web y el Draggy épico negro 0,11.
+- 2026-12-25: Parca + Supremo celestial repetida (2 páginas): 31 tropas, las fijadas, con el Draggy épico negro 0,11. La corrige capturas-2026-12-25f.sql, que ahora
+  tiene que dar 2 (1 nueva y 1 corregida, sin pegar). Predictor: 366 de 367 exactas. Queda Coloso elemental del agua + del bosque: su resultado (Coloso Génesis
+  de la tierra y Dios elemental del alma) es el que la regla da si uno de los dos fuera Dios elemental en vez de Coloso elemental (p. ej. Dios elemental del
+  agua + Coloso elemental del bosque); puede ser un error de carga, preguntar al dueño.
+  Límites todavía flojos: el corte de 2090 (sirve cualquiera entre 2080 y 2120) y el de 7000 (entre 6100 y 7600). Sigue Draggy + Mecha celestial (suma 2100):
+  dice de qué lado del corte cae. Scripts nuevos: lote.py (reconoce cartas) y bordes.js (límites flojos), en el scratchpad.
