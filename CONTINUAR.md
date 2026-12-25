@@ -444,3 +444,7 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   el 2026-12-25 (main 3db5b18). El dueño confirmó que lo ve en Admin.
 - 2026-12-25: GitHub Pages deja que el navegador guarde cada archivo 10 minutos. Con datos.js viejo y app.js nuevo la página quedaba en
   "Cargando…". Arreglado y publicado (main bcac07e): pages.yml pone ?v=<commit> en los enlaces y las llamadas nuevas toleran que falte la función.
+- 2026-12-25: captura del dueño, Jinete de dragón III + T-Rex. Fallaba el filtro de tipo de ataque: las dos son cuerpo a cuerpo y las
+  cuatro de 4★ que salen son a distancia. Regla nueva: si ninguna 4★ de la franja es del tipo de las mezcladas, salen todas las de 4★
+  igual (7 de 7 mezclas; las raras de 5★ sí siguen el tipo). Los % ya daban exactos. Caballero T-Rex es de 5★ (se ve en la captura).
+  Ahora 87,7 % y 202 exactas de 352. Mezcla en supabase/capturas-2026-12-25.sql (falta que el dueño lo pegue).
