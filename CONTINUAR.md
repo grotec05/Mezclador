@@ -469,4 +469,4 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   las 7 principales ya conocidas dan igual (diferencia máxima 0,01). Corregido: 1) piso 0,58 de la suma desde 7000 (antes 0,55 hasta
   10000); 2) dragones adultos solo si se mezcla un Draggy o un dragón (un solo caso); 3) Vulcano es de 5★, no de 4★: era la única
   excepción a "con 5★ + 5★ no salen de 4★". Salen por primera vez Esfinge y Grifo de Horus, los dos de 4★. Hombre lobo albino es de 5★.
-  Ahora 89,2 % y 222 exactas de 354.
+  La tabla aprendida (bloques.py, rango) usa el mismo piso. Ahora 89,2 % y 223 exactas de 354.
