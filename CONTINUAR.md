@@ -494,3 +494,5 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   En la web quedan 37 mezclas viejas con alguna de las tres (el dueño pidió corregirlas: supabase/estrellas-2026-12-25.sql, 36 calculadas
   más Mago + Mago de la captura; tiene que dar 1, que es Soldado + Soldado, a probar de nuevo; reemplaza a capturas-2026-12-25b.sql; pegado y revisado en la web). El predictor las marca como "captura vieja" y no
   cuentan en la medida (datos.json: cambio, viejas): 333 exactas de 354. SQL: supabase/capturas-2026-12-25b.sql (tiene que dar 23).
+- 2026-12-25: primera prueba de la regla única: Jinete de dragón II + Neptuno, predicción fijada antes, exacta (Bárbaro 50, Campeón espartano 50, sin
+  Gólem ni Yeti invocados, como manda la población). Las capturas nuevas se juntan en supabase/capturas-2026-12-25c.sql (sin pegar).
