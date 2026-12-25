@@ -590,3 +590,8 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   agua + Coloso elemental del bosque); puede ser un error de carga, preguntar al dueño.
   Límites todavía flojos: el corte de 2090 (sirve cualquiera entre 2080 y 2120) y el de 7000 (entre 6100 y 7600). Sigue Draggy + Mecha celestial (suma 2100):
   dice de qué lado del corte cae. Scripts nuevos: lote.py (reconoce cartas) y bordes.js (límites flojos), en el scratchpad.
+- 2026-12-25: el dueño mandó la captura de la mezcla que faltaba explicar (de una versión vieja del juego, "tomalo con pinzas"): era Coloso elemental del
+  bosque + **Dios** elemental del agua = Coloso Génesis de la tierra y Dios elemental del alma, 50 y 50. Es justo lo que da la regla, así que en la web estaba
+  mal el nombre. capturas-2026-12-25f.sql la carga bien y borra la equivocada (Coloso del agua + Coloso del bosque): tiene que dar 3; quedan 369 mezclas.
+  **Predictor: 367 de 367 exactas** (sin contar Soldado celestial ×2 y Espadachín real ×2, que son viejas). La regla se ajustó con estas mismas mezclas:
+  la prueba de verdad son las que vengan. Sigue pendiente Draggy + Mecha celestial.
