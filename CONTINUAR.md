@@ -627,3 +627,5 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   Falta Espadachín real + Guerrero atlante: entran Valkyr y Mago (2★) y solo la Valkyr es del tipo; no se sabe si sale el Mago ni cómo se reparten. Lo resuelve Draggy + Espadachín real
   (suma 1063), predicción fija, 16 tropas: Soldado celestial 59,26, Caballero real 35,74, Mago y Valkyr 1,56, Vikingo y Jinete de camello 0,25, Elfo real 0,23, Avatar de Anubis 0,22,
   Espadachín de Hermes 0,17, Caballero maestro de élite 0,13, Mini Anubis, Príncipe Arturo, Rey Arthur y Trol amable 0,11, Draggy punk oscuro y Draggy relámpago 0,09. Medida: 364 de 364.
+- 2026-12-25 (pedido del dueño): el predictor, en "Buscar una tropa", tiene la opción "Mayor porcentaje primero" (junta probadas y predicciones); por defecto sigue "Probadas primero".
+  Las mezclas viejas (datos.json: viejas) ya no figuran ahí como probadas. En la web todas las listas con % ya salen de mayor a menor (369 de 369 revisadas).
