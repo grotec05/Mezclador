@@ -514,3 +514,5 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
 - 2026-12-25: **por el momento el juego no deja combinar ninguna tropa de 1★ con otra de 1★** (dicho por el dueño). Reemplaza lo anotado arriba por
   pareja (Espadachín real + Caballero poderoso, Caballero real + Espadachín poderoso): el predictor lo avisa y no las recomienda (pred.js: bloqueada).
 - 2026-12-25: Mago blanco + Gólem de piedra: exacta (Mago negro 50, Mago rojo 50). Tanda nueva en supabase/capturas-2026-12-25d.sql (sin pegar).
+- 2026-12-25: Supremo celestial + Jinete de dragón III: exacta, 34 de 34 y % a 0,02 como máximo. Confirma tres Draggies que no tenían datos: épico Enel,
+  genio de fuego azul y genio rojo. Está en capturas-2026-12-25d.sql (2 mezclas, sin pegar).
