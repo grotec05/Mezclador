@@ -437,3 +437,6 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   Ballestero élfico se queda: se mezcla y sale. Además, 25 mezclas viejas de la base (18/12) dicen "Escorpión" (asedio, 112)
   y es el Escorpión (mitológico) (1980): entra en la franja en las 25. Corregido solo en el predictor; la base sigue igual.
   Con todo: 87,4 % y 200 exactas de 351 (antes 86,2 % y 191), medido sobre las mismas mezclas.
+- 2026-12-25: supabase/escorpion-2026-12-25.sql corrige en la base las 25 mezclas con el Escorpión equivocado y suma Momia +
+  Esqueleto y Momia + Caballero de la alianza (lo único que faltaba de capturas-2026-12-21c.sql, que ya no hace falta pegar).
+  Probado en un Postgres local con los datos de la web. Falta que el dueño lo pegue.
