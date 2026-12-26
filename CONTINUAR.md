@@ -825,3 +825,12 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
 - 2026-12-26: el menú de tipos del juego (captura del dueño): Dragons, Special units, Ranged y Melee (además de All types). Con "Special units" elegido se ve el Coloso elemental del fuego (32.900). Nuestra regla usa hoy un tipo propio 'D'
   para Draggies, dragones y jinetes, y los tipos de Social Empires para el resto. **Próximo pedido:** la lista de "Choose the first troop" filtrada por Dragons, por Special units y por Ranged (lo que no esté en ninguna es Melee).
   Lo que interesa: si los jinetes de dragón (al rojo vivo, extremos, nebulosa) están en Dragons o en otro, y el tipo de los Colosos y Dioses.
+- 2026-12-26: listas por tipo del dueño (45 tropas). Melee 6, Ranged 10, Special units 11, Dragons 20 cartas-unidades: coincide entera con nuestros tipos y los jinetes de dragón SON Dragons. Special units junta Colosos y Dioses. El tipo no
+  explica lo de más de 100.000. Tropas nuevas del dueño: Bárbaro 2.713, Dios elemental del agua 40.180, Jinete extremo de fuego 81.120 y Jinete de Dragón Bahamut faraón 20.100.
+  En el repositorio de Social Empires, config/patch/unit_patch.json trae los dragones grandes: todos los dragones ocupan 5 y los jinetes 6, así que la población tampoco explica (los 3/6/7 de FIJO.o son un parche). Los poderes de la web para los
+  dragones salvajes, láser, San Jorge, demonio y ancestral chamán salen de ahí y NUNCA se vieron en una carta; Forja ya cambió en este juego (186.480 contra 166.320). Con esos poderes libres (alta/modelo2.py del scratchpad) una sola idea explica
+  las 8 capturas, la lista y lo que no deja: techo = lo menor entre k·S (0,62-0,656 hasta 217.000; 0,647-0,654 más arriba) y 1,163-1,18 × la mayor; piso 0,575-0,587·S y más arriba 0,525-0,545·S. Pide salvajes entre 125.300 y
+  134.700 y demonio y chamán entre 156.600 y 159.000. Son pocas capturas para tantos números libres: NO está probado y no se tocó pred.js.
+  **Próxima, fija:** Dragón genio de fuego azul + Jinete de dragón extremo de fuego (S 197.040): con la idea nueva NO DEJA (queda solo el del trueno, en las 24 versiones que cierran); con pred.js de hoy da trueno, salvaje y abrasador, 33,33.
+  Nombres que faltan (232.470, 211.500 y 198.360): eligiéndolas como primera tropa, el título de la pantalla siguiente dice "Compatible with <nombre>".
+  Fotos: se sumó Jinete de Dragón Bahamut faraón; son 16 y fotos-2026-12-26.sql tiene que dar 16 y 3.
