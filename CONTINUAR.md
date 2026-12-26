@@ -810,3 +810,7 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   Medida: 386 de 387 (la única es la del extremo verde), nueve listas iguales. **Próxima, fija:** Dragón ancestral + Jinete de dragón extremo del bosque = Dragón San Jorge, demonio y ancestral chamán, 33,33. Después: Jinete épico
   nebulosa + Jinete épico al rojo vivo = sin ningún dragón salvaje (épico láser, épico shogun oscuro y, si su población lo permite, ancestral y de Pascua, 25 cada una): prueba la población.
   Fotos: se sumó Jinete de dragón extremo de fuego; son 15 y fotos-2026-12-26.sql tiene que dar 15 y 3.
+- 2026-12-26: Dragón ancestral + Jinete de dragón extremo del bosque = Dragón demonio, ancestral chamán y San Jorge, 33,33 cada una: exacta, predicha antes. Es el mismo resultado que tenía cargado el extremo verde, así que esa era la del
+  bosque. Preparado supabase/correccion-2026-12-26.sql (saca la del verde; tiene que dar 1), aparte, para que el dueño lo pegue si está de acuerdo; hasta entonces queda como la única sin coincidir (387 de 388). capturas-2026-12-25j.sql
+  ahora tiene que dar 16. **Próxima, fija:** Jinete de dragón épico nebulosa + Jinete de dragón épico al rojo vivo (S 245.919) = Dragón épico láser, épico shogun oscuro, ancestral y de Pascua, 25 cada una, y NINGÚN dragón salvaje
+  (de diamantes, espacial ni engendro). Si salen los salvajes, la población deducida está mal.
