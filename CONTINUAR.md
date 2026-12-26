@@ -855,3 +855,7 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   Probado y descartado: que cada tropa grande tenga un poder "real" distinto; con al rojo vivo + extremo del bosque (no deja) no cierra. Copia anterior: pred.antes37.js.
   **Próxima, fija:** Jinete de dragón Bahamut celeste + Jinete de dragón extremo de fuego (S 132.960) = Dragón épico dorado, negro y eléctrico, 33,33 cada una (techo 89.748). Con 0,65 (86.424) saldrían solo dorado y negro, 50. Ninguna se vio salir.
   capturas-2026-12-25j.sql ahora tiene que dar 21.
+- 2026-12-26: Jinete de dragón Bahamut celeste + Jinete de dragón extremo de fuego (S 132.960) = épico eléctrico, negro y dorado, 33,33 cada una: EXACTO, con la predicción escrita antes. Confirma el 0,675 entre 100.000 y 180.000.
+  393 de 394 (386 sin mirarse a sí mismas); nueve listas y la de al rojo vivo bien.
+  **Próxima, fija:** Dragón ancestral rúnico + Jinete de dragón épico nebulosa (S 293.735) = Dragón épico demonio negro y Dragón forja, 50 cada una (techo 187.714, por el límite de 1,18; Forja 186.480 entra raspando). Si el techo es apenas más bajo, no deja.
+  Es la suma más alta probada y Forja no se vio salir. capturas-2026-12-25j.sql ahora tiene que dar 22.
