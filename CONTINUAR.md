@@ -845,3 +845,7 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   Sigue puesto a mano el lugar que ocupan (o) de los salvajes y de los jinetes extremos y al rojo vivo: sin eso, extremo de fuego + al rojo vivo sumaría el Dragón salvaje. Copia anterior: pred.antes36.js.
   **Próxima, fija:** Jinete de dragón épico nebulosa + Jinete de dragón extremo de fuego (S 215.775) = Dragón épico láser y Dragón salvaje de diamantes, 50 cada una (techo 140.254). Con el techo de antes (0,64·S = 138.096) quedaba solo el láser: no dejaría.
   capturas-2026-12-25j.sql ahora tiene que dar 19.
+- 2026-12-26: Jinete de dragón épico nebulosa + Jinete de dragón extremo de fuego (S 215.775) = salvaje de diamantes y épico láser, 50 cada una: EXACTO, con la predicción escrita antes. Confirma el 0,65·S (con 0,64 no dejaba).
+  Medida: 391 de 392 (384 sin mirarse a sí mismas); nueve listas y lista de al rojo vivo bien. Sin coincidir, solo la del extremo verde.
+  **Próxima, fija:** Jinete de dragón extremo del bosque + Jinete de dragón extremo de fuego (S 172.200) = Dragón épico shogun y Dragón épico taiji, 50 cada una (100.737 a 104.742). Prueba el otro límite, 1,15 × la más fuerte si es jinete: si manda
+  solo el 0,65·S (111.930) salen además Dragón épico Enel (106.920) y Dragón genio rojo (109.880), 25 cada una. Ninguna de esas cuatro se vio salir todavía. capturas-2026-12-25j.sql ahora tiene que dar 20.
