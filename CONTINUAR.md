@@ -218,6 +218,8 @@ Pendiente menor anotado en la revisión final: un dato inválido rechaza el arch
 ## Sección Predictor (2026-12-26, en vivo)
 - Pedido del dueño: solo para quien entra con Discord, y que no aparezca para los demás. Pantalla: `web/prediccion.js`.
 - Las reglas y los datos no están en la web ni acá: los entrega la función `predictor()` de la base (tabla `predictor_privado`), que exige Discord, y corren en un worker. El dueño lo probó con su cuenta y funciona.
+- Tres modos: mezclar dos tropas, buscar una tropa y usar una tropa (`#/predictor/usar/<id>`, todas sus combinaciones). El dueño avisó el 2026-12-26 que pegó la segunda versión del archivo privado (desde acá no se puede ver cuál está puesta).
+- Si la publicación falla con "Fetching artifact metadata failed", es GitHub: volver a lanzarla.
 - Si se corrigen: el zip explica cómo hacer el archivo nuevo para que el dueño lo pegue. La web no se toca.
 
 ## Seguridad (2026-12-26, en vivo)
