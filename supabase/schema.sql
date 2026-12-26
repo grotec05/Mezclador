@@ -103,10 +103,18 @@ create or replace function public.estoy_bloqueado() returns boolean
 
 -- ¿Entró con Discord? Una cuenta hecha con correo no alcanza: se pueden hacer muchas, y así se esquivaría un bloqueo.
 -- app_metadata lo escribe solo Supabase; user_metadata lo puede cambiar cada uno, por eso no se mira.
+-- 'custom:discord' es el ingreso que no pide el correo; 'discord', el de antes.
 create or replace function public._con_discord() returns boolean
   language sql stable set search_path = ''
-  as $$ select auth.uid() is not null and coalesce((auth.jwt() -> 'app_metadata' -> 'providers') ? 'discord', false) $$;
+  as $$ select auth.uid() is not null and coalesce((auth.jwt() -> 'app_metadata' -> 'providers') ?| array['discord', 'custom:discord'], false) $$;
 revoke all on function public._con_discord() from public, anon, authenticated;
+
+-- El ingreso sin correo no trae full_name: trae el nombre visible (nickname) y el usuario (preferred_username).
+create or replace function public._mi_nombre() returns text
+  language sql stable set search_path = ''
+  as $$ select coalesce(nullif(m ->> 'full_name', ''), nullif(m ->> 'name', ''), nullif(m ->> 'nickname', ''), nullif(m ->> 'preferred_username', ''))
+        from (select auth.jwt() -> 'user_metadata' as m) x $$;
+revoke all on function public._mi_nombre() from public, anon, authenticated;
 
 -- Resultados sin repetir (gana el último de cada tropa), redondeados a 2 decimales, ordenados por % desc.
 -- Un resultado puede traer "o": la otra tropa que podría ser (cuando dos tropas tienen la misma carta).
@@ -267,7 +275,7 @@ begin
   end if;
 
   insert into public.aportes(autor, autor_nombre, estado)
-    values (v_yo, left(auth.jwt() -> 'user_metadata' ->> 'full_name', 80), case when v_admin then 'publicado' else 'pendiente' end)
+    values (v_yo, left(public._mi_nombre(), 80), case when v_admin then 'publicado' else 'pendiente' end)
     returning id into v_aporte;
 
   if v_admin then

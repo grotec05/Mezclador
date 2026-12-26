@@ -37,17 +37,19 @@
     });
   }
 
+  // El ingreso sin correo trae el nombre visible en nickname y el usuario en preferred_username.
+  const nombreDe = (m) => m.full_name || m.name || m.nickname || m.preferred_username || 'Sin nombre';
   async function sesion() {
     if (!sb) return null;
     const { data } = await sb.auth.getSession();
     const u = data.session?.user;
-    return u ? { uid: u.id, nombre: u.user_metadata?.full_name || u.user_metadata?.name || 'Sin nombre' } : null;
+    return u ? { uid: u.id, nombre: nombreDe(u.user_metadata || {}) } : null;
   }
 
   async function entrar() {
     if (!sb) throw new Error('La web todavía no está conectada a la base de datos.');
     sessionStorage.setItem('mezclador.volver', location.hash);
-    const { error } = await sb.auth.signInWithOAuth({ provider: 'discord', options: { redirectTo: location.origin + location.pathname } });
+    const { error } = await sb.auth.signInWithOAuth({ provider: 'custom:discord', options: { redirectTo: location.origin + location.pathname } });
     if (error) falla(error);
   }
 
