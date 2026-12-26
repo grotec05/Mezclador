@@ -839,3 +839,9 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   51.840 y las de menos poder no hay ninguna posible). Medida: 388 de 390 (381 sin mirarse a sí mismas); sin coincidir, la del extremo verde (corrección preparada) y nebulosa + al rojo vivo (falta San Jorge).
   Lo que sigue sin explicarse es por qué los salvajes no salen con dos jinetes flojos (extremo de fuego + al rojo vivo; al rojo vivo + extremo del bosque no se puede), que en pred.js está puesto a mano como población.
   **Próxima, fija:** Jinete de dragón épico nebulosa + Jinete de dragón extremo del bosque (S 225.735) = Dragón épico láser, salvaje de diamantes y salvaje espacial, 33,33 cada una. capturas-2026-12-25j.sql ahora tiene que dar 18.
+- 2026-12-26: Jinete de dragón épico nebulosa + Jinete de dragón extremo del bosque (S 225.735) = salvaje engendro, salvaje espacial, salvaje de diamantes y épico láser, 25 cada una. La predicción eran 3 de esas 4: FALLÓ (faltaba el engendro 145.080; el techo
+  de 0,8 × mayor + 0,4 × menor daba 144.156). Techo nuevo desde 100.000, en pred.js: lo menor entre 0,65·S y 1,18 × la más fuerte (1,15 si la más fuerte es un jinete). El 0,65 sale de varias capturas; el 1,18 y el 1,15 salen de
+  una y dos capturas y son ajustados DESPUÉS de verlas. Ahora 390 de 391 (383 sin mirarse a sí mismas), lista de al rojo vivo 35/35 y las nueve listas bien; solo queda sin coincidir la del extremo verde (corrección preparada).
+  Sigue puesto a mano el lugar que ocupan (o) de los salvajes y de los jinetes extremos y al rojo vivo: sin eso, extremo de fuego + al rojo vivo sumaría el Dragón salvaje. Copia anterior: pred.antes36.js.
+  **Próxima, fija:** Jinete de dragón épico nebulosa + Jinete de dragón extremo de fuego (S 215.775) = Dragón épico láser y Dragón salvaje de diamantes, 50 cada una (techo 140.254). Con el techo de antes (0,64·S = 138.096) quedaba solo el láser: no dejaría.
+  capturas-2026-12-25j.sql ahora tiene que dar 19.
