@@ -868,3 +868,6 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   (queda debajo del piso, 0,525·S = 167.034).
 - 2026-12-26: el dueño dijo "Publicar mejoras": las 16 fotos en color y los tres poderes ya están en main (57790b6) y servidas por la web, comprobado archivo por archivo. Falta que pegue supabase/fotos-2026-12-26.sql (tiene que dar 16 y 3),
   capturas-2026-12-25j.sql (22) y, si está de acuerdo, correccion-2026-12-26.sql (1).
+- 2026-12-26: el dueño pegó los tres archivos, comprobado en la base: 398 mezclas (las 22 iguales al archivo, borrada Dragón ancestral + Jinete de dragón extremo verde, nada más cambió) y las 16 fotos con los tres poderes. Predictor rehecho con esos
+  datos, misma regla: 393 de 393 (386 sin mirarse a sí mismas); nueve listas y la de al rojo vivo bien. Ojo: la lista del Dragón ancestral rúnico sigue fallando en 4 y no entra en esa cuenta. La próxima tanda va en capturas-2026-12-26a.sql.
+  Pendiente: posibles resultados de Dragón ancestral rúnico + Dragón ancestral rúnico (y con los dos jinetes de la lista).
