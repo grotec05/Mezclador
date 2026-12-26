@@ -899,3 +899,6 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
 - 2026-12-26: Jinete de Dragón angelical + Dragón tormentoso (S 19.221) = Dragón Bahamut rojo, Dragón Bahamut verde y Dragón Vulcano, 33,33 cada una: exacta, predicha antes. 395 de 395. capturas-2026-12-26a.sql ahora tiene que dar 2, SIN PEGAR.
   El angelical + Dragón Bahamut dorado repetido dio igual que lo cargado.
 - 2026-12-26: Jinete de Dragón angelical + Cazadragones (S 17.766) = Dragón Bahamut verde y Dragón Vulcano, 50 cada una: exacta, predicha antes. 396 de 396. capturas-2026-12-26a.sql ahora tiene que dar 3, SIN PEGAR.
+- 2026-12-26: Jinete de Dragón angelical + Gladiador sacerdote (S 17.766; el dueño escribió "gladiador monje", y es la única tropa de la web que da esa lista) = Guerrero león espadachín, T-Rex metálico y Gólem Vulcano 17,91, Gladiador en cuadriga 17,62,
+  Dragón Bahamut verde y Dragón Vulcano 14,33: las seis tropas, predichas antes; los % con 0,24 de diferencia como mucho. 397 de 397. Gladiador en cuadriga pesa 0,984 y no 1 (igual en las 3 mezclas donde sale): corregido en pred.js,
+  todavía NO subido al artefacto del predictor. capturas-2026-12-26a.sql ahora tiene que dar 4, SIN PEGAR.
