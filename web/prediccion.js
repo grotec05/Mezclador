@@ -7,7 +7,6 @@ const M = window.MEZCLADOR, W = window.W, esc = M.esc;
 const vista = document.getElementById('vista'), $ = (id) => document.getElementById(id);
 const num = (x) => Math.round(x).toLocaleString('es-AR');
 const par = (a, b) => [a, b].sort().join('+');
-const FALLA = 'Dragón ancestral rúnico'; // le faltan resultados: hay dragones fuertes que no están en la wiki
 const estrellas = (t) => (P.tropas[t].e ? `<span aria-label="${P.tropas[t].e} estrellas">${'★'.repeat(P.tropas[t].e)}</span> · ` : '');
 
 let base = null, obrero = null, P = null, ids = {}; // ids: nombre → id de la wiki. Alguna tropa que puede salir todavía no tiene ficha.
@@ -82,14 +81,15 @@ async function verMezcla(a, b) {
   const r = await pedir({ a, b });
   if (r.bloqueada) return '<div class="sum"><h2>No se puede mezclar</h2><p>Por ahora el juego no deja combinar dos tropas de 1★.</p></div>';
   const k = par(a, b), real = P.conocidas[k], notas = [];
-  if (a === FALLA || b === FALLA) notas.push(`Con ${FALLA} el predictor todavía falla: faltan tropas muy fuertes en la wiki.`);
+  if (r.nota) notas.push(r.nota); // aviso propio de esa mezcla, lo pone la base
   else if (r.suma >= 180000) notas.push('Con tropas tan fuertes hay pocas mezclas probadas: puede fallar.');
   for (const t of new Set(r.debilitadas)) notas.push(`Vale para ${t} de ${num(P.tropas[t].p)} de poder, no para el debilitado de 2.500.`);
   const dados = real && new Set(real.map((x) => x[0]));
   let h = `<div class="par">${[a, b].map((t) => `<a class="card" href="${ficha(t)}">${pic(t)}<span>${esc(t)}</span></a>`).join('<div class="mas" aria-hidden="true">+</div>')}</div>`;
   if (r.res.length) {
-    h += `<div class="sum"><h2>Pueden salir ${r.res.length} tropas</h2><p>Con entre ${num(r.desde)} y ${num(r.hasta)} de poder.</p></div>`;
-  } else h += `<div class="sum"><h2>Seguramente el juego no te deje mezclarlas</h2><p>${MOTIVO[r.motivo] || MOTIVO.nadie}</p></div>`;
+    h += `<div class="sum"><h2>${r.res.length === 1 ? 'Se conoce una de las tropas que pueden salir' : `Pueden salir ${r.res.length} tropas`}</h2><p>Con entre ${num(r.desde)} y ${num(r.hasta)} de poder.</p></div>`;
+  } else if (r.motivo === 'falta') h += '<div class="sum"><h2>Todavía no se sabe qué sale</h2></div>';
+  else h += `<div class="sum"><h2>Seguramente el juego no te deje mezclarlas</h2><p>${MOTIVO[r.motivo] || MOTIVO.nadie}</p></div>`;
   h += notas.map((n) => `<p class="nota">${esc(n)}</p>`).join('');
   if (real) {
     const vieja = P.viejas.includes(k), pred = new Set(r.res.map((x) => x.t));
