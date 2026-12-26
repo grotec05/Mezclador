@@ -2,7 +2,7 @@
 -- Lo que sube una persona común y la revisión del admin están en admin.sql.
 create or replace function pg_temp.como(uid text, nombre text) returns void language sql as $$
   select set_config('request.jwt.claims',
-    json_build_object('sub', uid, 'role', 'authenticated', 'user_metadata', json_build_object('full_name', nombre))::text, false)
+    json_build_object('sub', uid, 'role', 'authenticated', 'app_metadata', json_build_object('providers', json_build_array('discord')), 'user_metadata', json_build_object('full_name', nombre))::text, false)
 $$;
 create or replace function pg_temp.falla(sql text, esperado text) returns void language plpgsql as $$
 begin

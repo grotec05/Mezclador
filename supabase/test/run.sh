@@ -8,7 +8,7 @@ export PGOPTIONS="--client-min-messages=warning"
 DB=mezclador_test
 run() { psql -q -X -v ON_ERROR_STOP=1 -d "$DB" -f "$1" >/dev/null; }
 # Cada prueba empieza con una base recién cargada.
-for f in test/[!s]*.sql; do
+for f in test/[!s]*.sql test/seguridad.sql; do
   psql -q -d postgres -c "drop database if exists $DB" -c "create database $DB" >/dev/null
   run test/stubs.sql
   run schema.sql

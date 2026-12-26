@@ -101,6 +101,13 @@ create or replace function public.estoy_bloqueado() returns boolean
   language sql stable security definer set search_path = ''
   as $$ select exists (select 1 from public.bloqueados where uid = auth.uid()) $$;
 
+-- ¿Entró con Discord? Una cuenta hecha con correo no alcanza: se pueden hacer muchas, y así se esquivaría un bloqueo.
+-- app_metadata lo escribe solo Supabase; user_metadata lo puede cambiar cada uno, por eso no se mira.
+create or replace function public._con_discord() returns boolean
+  language sql stable set search_path = ''
+  as $$ select auth.uid() is not null and coalesce((auth.jwt() -> 'app_metadata' -> 'providers') ? 'discord', false) $$;
+revoke all on function public._con_discord() from public, anon, authenticated;
+
 -- Resultados sin repetir (gana el último de cada tropa), redondeados a 2 decimales, ordenados por % desc.
 -- Un resultado puede traer "o": la otra tropa que podría ser (cuando dos tropas tienen la misma carta).
 create or replace function public._canon(res jsonb) returns jsonb
@@ -245,11 +252,13 @@ declare
   v_aporte bigint;
   v_resumen jsonb;
 begin
-  if v_yo is null then raise exception 'Tienes que entrar con Discord para aportar.'; end if;
+  if v_yo is null or not public._con_discord() then raise exception 'Tienes que entrar con Discord para aportar.'; end if;
   if exists (select 1 from public.bloqueados where uid = v_yo) then raise exception 'Tu cuenta está bloqueada.'; end if;
   if jsonb_typeof(datos -> 'tropas') is distinct from 'array' or jsonb_typeof(datos -> 'mezclas') is distinct from 'array' then
     raise exception 'El aporte no tiene el formato esperado.';
   end if;
+  -- El catálogo entero ocupa unos 200 KB: 2 MB sobra, y nadie puede llenar la base con textos enormes.
+  if octet_length(datos::text) > 2 * 1024 * 1024 then raise exception 'El aporte es demasiado grande.'; end if;
   if jsonb_array_length(datos -> 'tropas') > 1000 then raise exception 'Demasiadas tropas en un aporte (máximo 1000).'; end if;
   if jsonb_array_length(datos -> 'mezclas') > 2000 then raise exception 'Demasiadas mezclas en un aporte (máximo 2000).'; end if;
   v_admin := public.es_admin();
@@ -522,9 +531,8 @@ revoke all on public.predictor_privado from anon, authenticated;
 create or replace function public.predictor() returns jsonb
   language plpgsql stable security definer set search_path = ''
   as $$ begin
-  if auth.uid() is null or not coalesce((auth.jwt() -> 'app_metadata' -> 'providers') ? 'discord', false) then
-    raise exception 'Entra con Discord para usar el predictor.';
-  end if;
+  if not public._con_discord() then raise exception 'Entra con Discord para usar el predictor.'; end if;
+  if public.estoy_bloqueado() then raise exception 'Tu cuenta está bloqueada.'; end if;
   return (select jsonb_build_object('reglas', reglas, 'datos', datos) from public.predictor_privado);
 end $$;
 revoke all on function public.predictor() from public, anon;
