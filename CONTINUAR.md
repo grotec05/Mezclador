@@ -859,3 +859,10 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   393 de 394 (386 sin mirarse a sí mismas); nueve listas y la de al rojo vivo bien.
   **Próxima, fija:** Dragón ancestral rúnico + Jinete de dragón épico nebulosa (S 293.735) = Dragón épico demonio negro y Dragón forja, 50 cada una (techo 187.714, por el límite de 1,18; Forja 186.480 entra raspando). Si el techo es apenas más bajo, no deja.
   Es la suma más alta probada y Forja no se vio salir. capturas-2026-12-25j.sql ahora tiene que dar 22.
+- 2026-12-26: "Compatible with Rune Ancient Dragon" (Dragón ancestral rúnico, 159.080) = solo 3: Jinete de dragón épico demonio negro (172.680), Jinete de dragón ancestral rúnico (169.080) y otro Dragón ancestral rúnico. pred.js FALLÓ en 4: decía que
+  sí con Jinete de dragón épico nebulosa (no deja) y que no con esas tres. No deja tampoco con ancestral, genio, al rojo vivo, forja ni las tres sin nombre. En la base, por encima de 172.680 solo hay forja (186.480), Jinete de dragón forja y
+  Bahamut supremo, y hacen falta dos resultados: tienen que existir dragones fuertes que no están en la web (Social Empires tiene unos 25 de 166.320 para arriba, y acá los poderes cambiaron: Forja 186.480 = 222 × 8.400 y allá 198 × 8.400).
+  Con forja como única conocida: techo de nebulosa + rúnico < 186.480 (0,6349·S) y rúnico + ancestral también puede tener una sola. No se tocó pred.js: primero hay que ver qué sale.
+  Las tres sin nombre, por el dibujo (sin confirmar): la de hojas parece Ent Ancient Dragon Rider, la negra y amarilla algún Ancient Dragon Rider de lava (Hellborn o Core) y la roja con cuernos, ninguna idea firme.
+  **Próximo pedido:** posibles resultados de Dragón ancestral rúnico con cada una de las tres. **Fijo antes:** en rúnico + rúnico sale Dragón forja y al menos un dragón que no está en la web, todas de 5★ y con el mismo %; nunca Dragón épico demonio negro
+  (queda debajo del piso, 0,525·S = 167.034).
