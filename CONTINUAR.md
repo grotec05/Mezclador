@@ -1,3 +1,13 @@
+# CÓMO RETOMAR (escrito el 2026-12-26; lo de más abajo es historial y puede estar superado)
+
+- **Este repositorio es público.** El dueño pidió que la regla del predictor no esté acá: no escribir en estas notas, en los mensajes de los commits ni en los SQL cómo se calcula qué sale, ni sus medidas ni sus pruebas. Todo eso va en `NOTAS-PREDICTOR.md`, dentro del zip privado.
+- **Herramientas y notas del predictor:** el dueño tiene `mezclador-herramientas.zip`. Pedirle que lo adjunte, descomprimir y seguir su LEEME.md (`restaurar.sh` deja todo listo y comprueba).
+- **Rama de trabajo:** claude/capturas-2026-12-21c (notas y SQL de mezclas). La web es main.
+- **Base:** 408 mezclas y 561 tropas. No hay nada sin pegar. La próxima tanda va en supabase/capturas-2026-12-26c.sql.
+- **Publicar en la web (main):** preguntarle siempre antes al dueño.
+
+---
+
 # Mezclador de tropas — cómo seguir en esta PC
 
 **Para vos (el dueño del proyecto):**
@@ -90,8 +100,7 @@ Plan: `docs/plans/2026-12-18-web-wiki.md`. Hechas las partes 1 a 7:
 Publicada el 2026-12-19 en https://grotec05.github.io/Mezclador/ (ojo: M mayúscula). Supabase: proyecto `tqagckikyepnnasiwagu`, Discord activado. Repositorio público; Pages con GitHub Actions; se publica solo al cambiar `web/` en `main`.
 Terminado el 2026-12-19: el dueño entra con Discord y es admin (tabla `public.admins`); exe nuevo con "Bajar de la web" entregado
 (armado en Linux, sin ícono; no se probó en Windows desde la nube).
-Pendientes menores anotados en la revisión final: sin tope de resultados totales por aporte; sin cuota de imágenes por usuario (1 GB gratis);
-un dato inválido rechaza el archivo entero.
+Pendiente menor anotado en la revisión final: un dato inválido rechaza el archivo entero.
 
 ## Si alguna vez hay que volver a capturar en el juego (ver PROGRESO.md)
 - Nunca tocar MEZCLAR (gasta tropas) ni el botón de gemas que está al lado.
@@ -203,244 +212,15 @@ un dato inválido rechaza el archivo entero.
   Esbirro infernal 300, Arañita espinosa 315, Espíritu ent 400 (usan el dibujo de su versión grande).
 - Nombres distintos: Trol rehabilitado = Trol pequeño; Dragón escarcha y fuego de 2 cabezas = Dragón escarcha y fuego;
   el Escorpión de 1980 = Escorpión (mitológico).
-- Si el poder no coincide, gana la enciclopedia: Sanador vudú (Excel 90, enc. 150), Drácula (432/640), Trol de guerra (520/640);
+- Si el poder no coincide, gana la enciclopedia: Sanador vudú (Excel 90, enc. 150), Drácula (432/640); el dueño confirmó 150 y 640 el 2026-12-25. El Trol de guerra (520/640) es de 520: lo dijo el dueño y así lo usa el mezclador;
   Esqueleto y Jinete de rinoceronte están dos veces en el Excel con dos poderes.
 
-## Regla del mezclador (deducida, 2026-12-21)
-Con 5 capturas del dueño (Balrog / Kong nevado / Mago potenciador de ataque + Draggy épico del trueno / Draggy Bahamut
-supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezclas de la web:
-- Estrellas: en cada mezcla todos los resultados tienen las mismas estrellas (164 de 164 mezclas con estrellas conocidas).
-  Las 5 tropas mezcladas tienen 5 estrellas y los 47 resultados también. Hades, Esfinge, Vulcano, Titán Pyros y Paladín
-  plateado (4 estrellas, dato del dueño) tienen el poder justo pero no salen.
-- Poder: el resultado tiene como máximo ~0,775 × (suma del poder de las dos) y como mínimo lo mayor entre la tropa más
-  fuerte de las dos y ~0,58 × suma. Las dos tropas mezcladas no salen.
-- Los % van por escalones (Dragón tormentoso y furioso suelen estar arriba); falta saber qué los decide.
-- Falta: qué estrellas salen si se mezclan tropas de distintas estrellas. En las mezclas viejas la franja de poder encaja
-  en ~la mitad (pueden tener errores o faltar las estrellas para filtrar).
-- Las pastillas naranjas de % (p. ej. 8,82 %) no se leen todavía en Pegar captura.
-- Estrellas dichas por el dueño (2026-12-21): Balrog, Kong nevado, Mago potenciador de ataque, Draggy épico del trueno y
-  Draggy Bahamut supremo = 5; Hades, Esfinge, Vulcano, Titán Pyros y Paladín plateado = 4. Pedido del dueño: si una
-  imagen del juego muestra otras estrellas para alguna de estas, corregir el dato y avisarle (la imagen manda).
-- Primera predicción (2026-12-21): Jinete de dragón I (2100) + Draggy Bahamut negro (1783), suma 3883
-  (`.capturas/prediccion-1.json`; captura `.capturas/resultados/jinete-de-dragon-i+draggy-bahamut-negro.webp`).
-  Salieron 14, todas de 5 estrellas, 5 × 8,2 % (Jinete de dragón III, Bárbaro, Campeón espartano, Jinete de dragón II,
-  Parca) y 9 × 6,56 % (Draggies). Acertadas 11 de 14. Fallos: el mínimo de 0,58 × suma está mal (salieron 3 Draggies de
-  2210 = 0,569); el mínimo que se cumple es "más fuerte que la tropa más fuerte" (2100 no sale), salvo Cría de la reina
-  bestia en Balrog + Draggy épico del trueno. No salieron Gólem invocado, Yeti invocado, Esbirro del dios del mal oscuro
-  ni Víbora gigante (5 estrellas, en la franja): falta saber por qué. Escalones de %: suelen ir de a × 1,25.
-- Segunda predicción: Parca (2275) + Draggy Bahamut negro (1783), suma 4058 (`.capturas/prediccion-2.json`).
-  Salieron 9, las 9 predichas: Jinete de dragón II y III, Campeón espartano, Bárbaro (12,5 % cada una) y 5 Draggies
-  (10 % cada uno); proporción 1,25 como se predijo. Todo lo que se predijo que no salía no salió (Draggy sacromuerte de
-  2275, igual a Parca: confirma "estrictamente más fuerte"). Falló Yeti negro (3125 = 0,770 × suma, 5 estrellas): no
-  salió, aunque en otra mezcla salió una de 0,7725 × suma; se suma a las que faltan explicar (invocados, Víbora gigante…).
-- Tercera predicción: Jinete de dragón II (2470) + Alto elfo (825), suma 3295 (`.capturas/prediccion-3.json`). Se
-  predijo lo mismo que la mezcla vieja Alto elfo + Necroguerrero alado (suma 3300): Campeón espartano, Gólem invocado,
-  Yeti invocado y Draggy galaxia. Salieron solo Campeón espartano 55,56 % y Draggy galaxia 44,44 % (proporción 1,25 otra
-  vez, Draggy abajo). Los invocados no salieron. Cuarta predicción (`prediccion-4.json`): repetir hoy Necroguerrero
-  alado + Alto elfo para ver si las mezclas viejas de la web están desactualizadas.
-- Cuarta predicción falló: Necroguerrero alado (4★, 2475) + Alto elfo (5★, 825) hoy da igual que el dato viejo
-  (Campeón espartano, Gólem invocado, Yeti invocado 26,32 %; Draggy galaxia 21,05 %). El dueño dice que es por las
-  estrellas: con un 4★ en la mezcla entran 5★ que con dos 5★ no salen (invocados, Víbora gigante, Esbirro del dios del
-  mal oscuro, Yeti negro; todas 5★ en sus imágenes). Sin cerrar: según datos viejos, con Necroguerrero alado y
-  compañeras de 1250 o más (Neptuno, Thor, Aquiles) salen solo 4★, y con compañeras de 1120 o menos salen 5★.
-- Quinta predicción acertada: Thor (5★, 1500) + Necroguerrero alado (4★, 2475) da igual que el dato viejo:
-  Minotauro 27,41, Cerbero 24,59, Ballestero élfico 22,93, Supremo celestial 22,07 (4★, pastilla verde) y 7 de 5★ a
-  0,43 % con pastilla roja (Jinete de dragón III, Bárbaro, Víbora gigante, Esbirro del dios del mal oscuro, Campeón
-  espartano, Gólem invocado, Yeti invocado). Los Draggies de 5★ en la franja no aparecen como raros. Las pastillas
-  rojas tampoco se leen todavía en Pegar captura.
-- Sexta predicción: Parca (5★, 2275) + Guerrero infernal (4★, 1140), suma 3415 (`prediccion-6.json`). Se predijo 5★
-  (una sola 4★ posible en la franja, Minotauro): bien. Pero salieron solo Campeón espartano y Jinete de dragón II,
-  50 % cada una (sin escalones); ni invocados ni Draggies. Parece haber "familias" de 5★ que se prenden o apagan según
-  el par (héroes: Campeón, Jinetes de dragón, Bárbaro, Parca; Draggies; invocados; Víbora gigante y Esbirro del dios del
-  mal oscuro). Falta descubrir qué las decide.
-- Séptima: Parca + Tigre élfico (4★, 980), suma 3255 → Jinete de dragón II 55,56 % y Draggy galaxia 44,44 %
-  (Campeón espartano quedó afuera por arriba, como se predijo). Octava, prueba doble: Jinete de dragón I + Tigre élfico
-  y + Espadachín de Hermes dieron lo mismo: Parca 20 % y 5 Draggies 16 % (sacromuerte de 2 cabezas, dinastía
-  eléctrico, escarcha y fuego, solar, Draggy dinastía 2145 → 5★). La idea "los elfos traen Draggies" queda descartada.
-  Sin explicar: Draggy galaxia (2520) sale con Parca + Tigre élfico pero no con Parca + Guerrero infernal (franja más
-  ancha). Ninguna franja de poder única lo explica: puede que el mezclador use otro valor que no es el poder.
-  Todas estas mezclas ya están en vivo (`supabase/capturas-2026-12-21.sql` y `capturas-2026-12-21b.sql`, pegados por el dueño; 300 mezclas).
-- Barrido con Parca (5★, 2275): + Tigre élfico (980) → Jinete de dragón II, Draggy galaxia; + Espadachín guardián
-  (4★, 1120) y + Guerrero infernal (4★, 1140) → Campeón espartano, Jinete de dragón II 50/50; + Momia (4★, 1250) y +
-  Thor (5★, 1500) → Bárbaro, Campeón espartano, Jinete de dragón II 33,33 cada una (sin Draggies aunque Thor es 5★).
-  + Espadachín de Hermes (938): el juego no deja elegirlo (no hay resultados posibles). Raro: con Tigre élfico (980,
-  suma 3255) sale Draggy galaxia (2520 = 0,774 × suma), pero con Hermes (suma 3213) ni Jinete de dragón II (2470 =
-  0,769 × suma) entra. El tope de arriba no es una fracción fija de la suma; puede depender de algo más.
-  Idea que encaja con todo lo visto: salen las tropas de la "familia" de las mezcladas (héroes con Parca / Jinete de
-  dragón; Draggies si una es Draggy) dentro de la franja; si de esa familia entra una sola, se suman otras (Draggies,
-  invocados…).
-- Pista: en la configuración de Social Empires los Draggies tienen `potion` 2 y Campeón espartano / Jinetes de dragón
-  `potion` 4; los invocados `potion` 1 y raza 'a'. Sin comprobar si tiene que ver.
-- Mezclas con estrellas distintas: en las mezclas viejas no se ve una regla clara (hasta dos de 4 estrellas dan 5).
-- Ataque × vida ÷ 10 = poder (comprobado con la configuración de Social Empires, github.com/AcidCaos/socialemperors).
-- Pruebas 9 a 18 (2026-12-21, `supabase/capturas-2026-12-21c.sql`, 10 mezclas, sin pegar todavía): ver la nota de abajo.
-- Estrellas: el dueño completó `estrellas-tropas.xlsx` (fuera de git; 220 tropas con estrellas, todas las que aparecen en
-  mezclas salvo Espadachín de élite). Hay 1★ y 2★ (Espadachín real, Caballero real, Arquero poderoso, Esqueleto…).
-- Regla de estrellas probada contra 246 mezclas sin dos 5★: las principales son de 4★ si en la franja de poder
-  (más que la más fuerte, hasta 0,775 × suma) entran 2 o más tropas de 4★ que salen en alguna mezcla; si entra 1 o
-  ninguna, son de 5★. Dos 5★ dan siempre 5★ (35 de 35). Acierta 226 de 246. Fallan: 17 mezclas de poco poder (con
-  Arquero infernal o Guerrero atlante), donde los resultados llegan a 0,8-0,88 × suma (el tope no es fijo a poco poder),
-  y 3 con suma 3660-3720 (Ent + Thor, Aquiles + Ent, Jinete de dragón II + Momia) que dan 5★ aunque entran Minotauro
-  y Cerbero; con Necroguerrero alado (2475) + Guerrero infernal o Neptuno sí dan 4★.
-- Pruebas 19 a 21: Espadachín de Hermes + Guerrero infernal (2078) da exactamente lo mismo que Tigre élfico +
-  Espadachín guardián (2100), con los mismos %; Mago rojo + Guerrero infernal (2078) suma Medusa, Mascota del gladiador
-  sacerdote y la "familia de magos". Hermes + Momia (2188) no trae Gladiador espadachín, Orco triturador ni Mago solar,
-  que salen solo si una de las mezcladas es Mago, Mago rojo o Alto elfo (15 de 15 y 0 de 31). El salto de techo
-  0,90 / 0,775 entre suma 2080 y 2100 queda en duda: puede ser parte de esas familias. Cada tropa tiene un peso fijo
-  (sus % mantienen la proporción entre mezclas).
-- Pruebas 22 a 24: Jinete de dragón II + Espadachín guardián = Bárbaro y Campeón espartano 50/50, sin Víbora gigante
-  (los "extras" de cada par no siguen un patrón visible). Tigre élfico + Espadachín de Hermes = exacta: lo mismo que
-  Tigre élfico + Mago rojo sin la familia de magos; los % se predicen con los pesos de otra mezcla con error < 0,01.
-  Alto elfo + Espadachín de Hermes (1763) = 18 principales de 4★ y 10 raras de 5★ (Mago rojo + Alto elfo, dos 5★,
-  da solo 4 magos de 5★): las estrellas de las mezcladas sí importan (dos 5★ = 5★). Aquiles 1550 = 0,879 × suma:
-  confirma el techo ~0,90 a poco poder.
-- Ent + Caballero elfo imperial (6840) = Zombi aterrador y Topo monstruo 50/50 (5★); Necroguerrero alado + Caballero
-  elfo imperial (7155) = Sacerdote elfo 53,68 y T-Rex 43,32 (4★), raras 1: T-Rex de fuego, Zombi aterrador, Topo
-  monstruo. Cumplen franja (techo 0,77) y regla de estrellas. Ent + Espadachín guardián y Necro + Ent salieron
-  idénticas a la web. La pantalla del mezclador muestra una silueta de una tropa posible (Parca; un bulto; un
-  dinosaurio; ninguna con Necro + Ent) y dice "Puede salir 1 de N tropas". Según el dueño, la silueta no agrega nada: es la misma info de Probabilidades. Descartada.
-- Poder alto: Ballestero élfico + Supremo celestial ya estaba en la web y salió idéntica (7 principales acertadas).
-  Heraldo de Horus + Aplastador demoníaco (6840, misma suma que Ent + Caballero elfo imperial) = Caballero elfo imperial
-  34,86, Orco lancero 33,51, T-Rex 28,63 (4★); raras 1: Zombi aterrador, Topo monstruo, Araña tigre. Ningún Draggy
-  ni Necro aunque entran en la franja: con poder alto la lista es corta y repite las mismas tropas.
-- Caballero elfo imperial + Draggy genio de fuego azul (8840) =
-  Sacerdote elfo 17,43, Elfo imperial con hacha 17,02, Cíclope 16,36, Jinete de jabalí con hacha 15,7, Orco sacerdote
-  15,6, Gladiador sacerdote 14,88 (4★); raras 0,5: Mago límite, Jinete turco, Kong nevado, Cría de la reina bestia,
-  Balrog, Zombi aterrador. Sin T-Rex (0,56 × suma) ni Topo: el piso acá es más alto (entre 0,56 y 0,59). Ningún
-  Draggy de 5040 ni Necropaladín: en poder alto los Draggies no salen como resultado.
-- Dato del dueño: MEZCLAR gasta solo 1 de las 2 tropas y no cobra cristales; los cristales (3 o 5 según la mezcla)
-  son opcionales para no perder ninguna. La tropa que se pierde es al azar.
-- Idea del dueño, "dos familias": los Draggies y el resto, y solo importa el poder. Probado con 303 mezclas:
-  - La familia Draggy incluye 6 tropas más: Esbirro del pantano, Esbirro de Vulcano y los Esbirros elementales del
-    bosque, del alma, del agua y de la luz (se portan como Draggies en el 100 % de los casos).
-  - La familia Draggy es un bloque de todo o nada: en 278 de 279 mezclas salen todos los del rango de poder o ninguno.
-    Si una de las mezcladas es de la familia, salen siempre (23 de 24). Si no, a veces sí y a veces no (78 sí, 177 no),
-    y depende de las tropas mezcladas (Thor los trae 16 de 25 veces, Neptuno 1 de 21). Ese interruptor no está resuelto.
-  - El resto, solo con poder: 68 % de acierto, 56 de 303 mezclas perfectas (69 % y 78 con la regla de estrellas).
-    El resto no es una sola familia.
-  Scripts: dos_familias.py y bloques.py en el scratchpad (se pierden al cerrar la sesión).
-- Interruptor de la familia Draggy (279 mezclas con Draggies en el rango):
-  1. Si una de las mezcladas es de la familia Draggy, salen siempre (44 de 44).
-  2. Si no, salen cuando de las demás tropas de 5★ que salen hay 0 o 1 (216 de 235): los Draggies rellenan
-     cuando faltan 5★. Ejemplo: Jinete de dragón II + Hermes (solo Campeón de 5★) trae Draggies; Jinete II + Tigre
-     élfico (Campeón + 2 invocados) no.
-  En total 260 de 279 (93 %). Falla sobre todo en sumas de 2375 a 2690 con Jinete de elefante o Aquiles (2 de 5★ y
-  salen igual) y con Necroguerrero alado + Alto elfo o Mago rojo. La regla 2 necesita saber qué 5★ salen de las otras
-  familias, así que todavía no predice sola.
-- Idea del dueño "la familia es 5★": no; las 5★ salen partidas en 237 de 301 mezclas. Pero apareció algo mejor:
-  los GRUPOS DEL JUEGO (campo grupo, el de la enciclopedia: Héroes III, Magos II, Bestias originales, Jinetes…) salen
-  en bloque. Contando grupo + estrellas, en el 98 % de los casos salen todas sus tropas del rango o ninguna
-  (546 todas, 302 ninguna, 20 algunas). La familia Draggy es justamente un grupo del juego original.
-  Próximo paso: averiguar qué decide qué grupos se prenden (¿una tabla grupo + grupo → grupos?).
-- Qué prende cada grupo (2452 casos grupo-mezcla, con regla de estrellas y sin los del borde del rango):
-  - Solo el grupo (cada grupo sí o no fijo): acierta 76 % en casos nuevos.
-  - Tabla "tropa mezclada (o su grupo) → grupos que trae", aprendida de otras mezclas: 85 %. Par de grupos: 87 %.
-  - No importa la posición por poder dentro del rango, ni hay un número fijo de grupos prendidos.
-  - Cercanía en la enciclopedia: tendencia débil (80 % prendido si están cerca, ~55 % lejos).
-  Conclusión provisoria: el juego tendría una tabla a mano por grupos (no tropa por tropa), más el relleno de Draggies.
-- Idea del dueño: usar los grupos del juego original (campo groups de la config de 2012: tipo de ataque melee/ranged,
-  tamaño small/medium/big, velocidad slow/normal/fast, y especiales draggy/dragon/god). Cruzamos tropas por poder
-  (ataque × vida / 10) y palabras del nombre: 323 de 561 cruzadas (146 de las 196 que salen; las nuevas no están).
-  - Si una tropa del rango es del mismo grupo original que una mezclada, sale el 96 % de las veces.
-  - Mejor regla simple: sale si coincide en TIPO (cuerpo a cuerpo / a distancia) con alguna mezclada: 85,4 %
-    (si coincide sale 88 %, si no 18 %). Tamaño y velocidad no suman.
-  - Modelo completo (poder + estrellas + tipo + relleno de Draggies): 84 % de acierto contra 58 % de solo poder;
-    73 de 171 mezclas perfectas. Error principal: tropas cuerpo a cuerpo que coinciden y no salen (149).
-  Scripts en el scratchpad: se_map.py (cruce) y se_test.py (pruebas).
-- Afinando la regla del tipo (1699 casos tropa-mezcla, sin Draggies):
-  - Solo tipo: 86,3 %. Separar por tipo, sumar tamaño o velocidad, otros campos del juego original (raza, alcance,
-    vuela, etc.), corrección por grupo de la enciclopedia o "escalones" (grupo exacto y después tipo): no mejoran.
-  - Lo que sí mejora: aprender de otras mezclas, para cada tropa resultado, cómo se porta según coincida en tipo y en
-    grupo exacto con las mezcladas: 90,6 % en mezclas que no se usaron para aprender.
-  - Ejemplos: Jinete de elefante y Thor tienen el mismo poder (1500), pero solo el Jinete (mismo grupo exacto,
-    melee medium normal) trae al Elefante negro. Escorpión (mitológico) casi nunca sale (1 de 27). Los invocados
-    salen sobre todo con el Necroguerrero alado.
-- Predictor de prueba (2026-12-23): archivo predictor.html (local, fuera de git; no publicado). Lógica: rango de poder,
-  regla de estrellas, tipo de ataque + grupo exacto del juego original con ajuste aprendido por tropa, relleno de
-  Draggies, pesos por tropa para los %. Tipos deducidos de los datos para las tropas que no están en el juego original
-  (Mago rojo a distancia; Hermes, Bárbaro, Caballero infernal y grifo, cuerpo a cuerpo…). Contra las 299 mezclas
-  conocidas (que usó para aprender): 153 perfectas, 87 % de las tropas, error de % de 0,01 en las perfectas.
-  Fuentes en el scratchpad: pred/ (datos.py, pred.js, armar.py, probar.js, diag.js).
-- Primera prueba del predictor con una mezcla nueva: Caballero elfo imperial + Orco lancero (9240). Real: 7 principales
-  de 4★ (Sacerdote elfo 15,02, Elfo imperial con hacha 14,67, Cíclope 14,1, Jinete de jabalí con hacha 13,52, Orco con
-  doble hacha 13,44, Orco sacerdote 13,44, Gladiador sacerdote 12,82) y 5 raras de 0,6. Predicción: acertó 10 de 12;
-  le faltó Cíclope (lo descartó) y Orco con doble hacha (6900, nunca visto, de Orcos oscuros III: ¿lo trae el Orco
-  lancero?); agregó Zombi aterrador que no salió. Piso con poder alto: Zombi 5250 = 0,568 × suma afuera, Sacerdote elfo
-  0,591 adentro (con poco poder era 0,537-0,557).
-- 2026-12-23, mezclas de poder alto cargadas por el dueño desde la web (aportes 24-34). Encontrado:
-  Jinetes de dragón (con dragón) nunca salen como resultado (hasta 7 en el rango, ninguno salió); si en el rango solo
-  hay jinetes, salen las siguientes de arriba (Draggy dinastía eléctrico + Jinete de dragón solar = Colosos a 1,09 × suma);
-  el techo baja a 0,61-0,72 × suma; escalón × 1,25 entre dioses y dragones; el juego deja mezclar 2210 con 27720.
-  Dos cartas mal leídas (aportes 28 y 29) corregidas en este SQL. Rara, a confirmar: Draggy ancestral + Dragón extremo
-  del bosque dio dragones épicos a 1,4-1,47 × suma, saltando 15 dragones del medio.
-  Calculadora "Soul Mixer - God Slayers" (archivo del dueño): rango mayor+1 a suma × 0,835/0,76/0,69/0,625, familias por
-  categoría (humanos, bestias, colosos, dragones, draggies, jinetes); contra 297 mezclas: 5 perfectas (nuestra: 152),
-  44 % de acierto (nuestra: 86 %); llama imposibles a 20 mezclas reales.
-- El dueño pidió quitar las 7 mezclas de poder alto que subió juntas (2026-12-23, 21:19-21:34): el SQL ya no las carga
-  y las borra. Lo deducido arriba con ellas (techo 0,61-0,72, jinetes que no salen, salto a las de arriba) queda en duda
-  hasta tener capturas confirmadas.
-- 2026-12-23 ~21:51-22:03, el dueño subió 17 mezclas nuevas (aportes 38-56), sumas de 4190 a 263264. Todas cumplen
-  "más fuerte que la mayor". Los Jinetes de dragón y Jinetes de Bahamut nunca salen como resultado, ni en medio del rango.
-  Con poder alto pesa el tipo (categorías de la calculadora God Slayers): dragón + dragón da solo dragones; coloso + coloso
-  da solo colosos y dioses; mixtas dan los dos tipos con escalón × 1,25 entre tipos. Draggy + Draggy (extremo del bosque
-  + épico del trueno) dio solo bestias, pero el dueño pidió sacar esa mezcla: no tomarla en cuenta. El rango con poder alto es una franja
-  angosta que depende del par: Coloso del bosque + bosque/fuego da dioses elementales (0,60 × suma) y bosque + agua da
-  Coloso Génesis de la tierra y Dios elemental del alma (0,70-0,73). Coloso del bosque + Dragón Bahamut celeste repite el
-  resultado de la mezcla quitada con "Jinete de dragón Bahamut celeste": esa tenía mal leída la tropa mezclada.
-  Siguen en la base 2 de las 7 quitadas (Coloso del bosque / Dios elemental del agua + Jinete de dragón Bahamut celeste).
-- Predictor actualizado (2026-12-23): usa todas las mezclas de la base más el SQL pendiente (334). Con suma de 10.000 o
-  más usa otra regla: franja 0,58-0,67 × suma, nunca jinetes, solo del mismo tipo si las dos mezcladas son del mismo tipo
-  (categorías de la calculadora God Slayers; jinete = dragón), y si la franja está vacía, las primeras de más arriba.
-  Probado sin ver cada mezcla (21 de poder alto): regla vieja 34 % de tropas y 2 exactas; nueva 40,6 % y 5 exactas.
-  Con poder alto sigue flojo: la franja cambia según el par (Coloso del bosque + agua vs + bosque).
-- 2026-12-24 (02:55-03:01), 8 mezclas nuevas del dueño, sumas 8750-20275. El predictor, sin haberlas visto, acertó 27 %.
-  Aprendido: Draggy + Dragón da solo dragones (el Draggy cuenta como dragón); Draggy + Draggy da bestias y humanos de
-  4★ (Balrog, Kong nevado, Mago límite...), ningún Draggy, igual que la mezcla que el dueño había sacado; con tipos
-  mezclados los dragones van un escalón abajo (× 0,8: 12,82/10,26, 20,9/16,72, 10,66/8,53, 4/3,2). El techo baja con el
-  poder: 0,775 hasta 15.000, 0,72 hasta 30.000, 0,67 más arriba (parecido a la calculadora God Slayers). Predictor
-  cambiado a eso (piso 0,58): mezclas de 10.000 o más pasan de 35 % y 5 exactas a 48 % y 10 exactas (27 mezclas).
-  Lo más flojo: sumas de 10.000 a 15.000 (38 %).
-- 2026-12-25: primera predicción exacta de una mezcla nunca vista. Para sacar Espadachín elfo imperial el predictor
-  propuso Momia (o Neptuno) + una tropa muy floja; Momia + Esqueleto dio Caballero infernal 53, Espadachín elfo imperial
-  44, Paladín alado y Willy Wallace 1,5: igual a la predicción, % incluidos (el dueño confirmó que fue con Esqueleto).
-  Momia + Caballero de la alianza dio exactamente lo mismo (2.ª predicción exacta).
-- 2026-12-25: dos reglas nuevas, vistas en todas las mezclas:
-  1) Con 5★ + 5★ no salen tropas de 4★ (42 de 43 mezclas). Solo en ese caso: con una de 1★ a 3★ sí salen (30 de 35).
-  2) Draggy + otra tropa (no Draggy): los resultados son del mismo tipo de ataque que la otra (cuerpo a cuerpo o a distancia), más dragones
-     y Draggies. Se cumple en todas las mezclas de más de 3.800 de suma (más abajo, la mayoría).
-  Predictor con las dos: acierto 80,9 % → 86,2 % y 174 → 191 mezclas exactas de 351 (medido sobre las mismas mezclas).
-  Además: pestaña "Buscar una tropa" en el predictor (mezclas probadas y predichas para sacar una tropa, con tropas excluibles).
-- 2026-12-25: revisado todo lo del juego original (repo AcidCaos/socialemperors, game_config 20120826). No hay lógica del
-  mezclador: soulmixer_temp.json solo define el edificio (id 1529). Campos de tropa probados contra 3074 casos
-  (tropa en el rango de una mezcla, sale o no): tipo de ataque explica 87 %. Raza (casi todas 'h'), vuela, tamaño,
-  velocidad, alcance, potion (1-5), subcat, costo, vida, ataque, defensa: no suman como regla. Población igual a una
-  de las mezcladas sube de 78 % a 97 % la chance cuando el tipo coincide, y la sección del cuartel (store_groups) de 80 a 92 %,
-  pero como regla fija empeoran (70 % y 85 %). Pesos: dragones/Draggies ~0,92; potion 1 ~1,13; nada fuerte.
-  Probado después: población y cuartel no cambian ninguna decisión (con tipo igual siempre sale más del 50 %) y no explican
-  los %: cuando las tropas son las correctas, el peso fijo de cada tropa ya da el % exacto (real/predicho = 1,000 en todos
-  los grupos). No se agregan al predictor.
-- 2026-12-25: Soul Mixer en el juego original (repo AcidCaos/socialemperors). El programa del juego
-  (assets/flash/SocialEmpires1.2.5sec.swf) tiene la ventana del Soul Mixer: "Choose 2 units to take their souls from to
-  combine them and try getting a more powerful one", temporizador con acelerar, "power ups" pagos (como el cash para
-  subir la probabilidad), START MIXING / GET UNIT.
-  CORRECCIÓN: la regla NO estaba en el servidor. Descompilado (JPEXS armado con permiso del dueño), popups.PopupSoulMixer
-  elige la tropa en el propio juego: cada tropa tiene un número de orden para mezclar (breeding_order);
-  valor = redondeo para arriba de 0,3 × la más débil + 0,7 × la más fuerte (mínimo 10) + azar de 0 a 11; si da más de 400,
-  azar entre 400 y el máximo. Sale la primera tropa con orden >= valor, sin contar las dos mezcladas. No mira tipo,
-  tamaño, velocidad, estrellas ni familia. Pagar saca la tropa actual y sube en la lista (order_increment).
-  Los valores de breeding_order no están en ningún archivo conservado (los game_config son de 2012).
-  Probado en Empires Reborn: franja con pesos distintos para la fuerte y la débil, en vez de la suma, buscada en media
-  base y medida en la otra media: peor en los 6 rangos de poder. Los mejores pesos dan casi iguales, o sea la suma.
-  Empires Reborn usa otra regla. No se cambió el predictor.
-- 2026-12-25: armas de asedio afuera del predictor (13: los tres grupos "Armas de asedio" y la Catapulta élfica imperial).
-  El dueño confirmó que no se pueden mezclar; tampoco salieron nunca (Torre móvil: 0 de 86 veces en la franja). El
-  Ballestero élfico se queda: se mezcla y sale. Además, 25 mezclas viejas de la base (18/12) dicen "Escorpión" (asedio, 112)
-  y es el Escorpión (mitológico) (1980): entra en la franja en las 25. Corregido solo en el predictor; la base sigue igual.
-  Con todo: 87,4 % y 200 exactas de 351 (antes 86,2 % y 191), medido sobre las mismas mezclas.
-- 2026-12-25: supabase/escorpion-2026-12-25.sql corrige en la base las 25 mezclas con el Escorpión equivocado y suma Momia +
-  Esqueleto y Momia + Caballero de la alianza (lo único que faltaba de capturas-2026-12-21c.sql, que ya no hace falta pegar).
-  Probado en un Postgres local. El dueño lo pegó y se revisó en la web: 351 mezclas, 0 con el equivocado. No queda SQL pendiente.
-- 2026-12-25: contador de visitas, solo para el admin (docs/2026-12-25-contador-visitas-design.md). SQL pegado y web publicada
-  el 2026-12-25 (main 3db5b18). Falta que el dueño confirme que ve los números en Admin.
-- 2026-12-25: GitHub Pages deja que el navegador guarde cada archivo 10 minutos. Con datos.js viejo y app.js nuevo la página quedaba en
-  "Cargando…". Arreglo en la rama (falta publicarlo): pages.yml pone ?v=<commit> en los enlaces y las llamadas nuevas toleran que falte la función.
+## Sección Predictor (2026-12-26, en vivo)
+- Pedido del dueño: solo para quien entra con Discord, y que no aparezca para los demás. Pantalla: `web/prediccion.js`.
+- Las reglas y los datos no están en la web ni acá: los entrega la función `predictor()` de la base (tabla `predictor_privado`), que exige Discord, y corren en un worker. El dueño lo probó con su cuenta y funciona.
+- Si se corrigen: el zip explica cómo hacer el archivo nuevo para que el dueño lo pegue. La web no se toca.
+
+## Seguridad (2026-12-26, en vivo)
+- El dueño pegó `supabase/seguridad-2026-12-26.sql` (comprobado): aportar y subir imágenes exigen Discord; tope de 100 imágenes por persona cada 24 horas (el admin no tiene) y de 2 MB por aporte; los bloqueados no usan el predictor.
+- En Supabase, Email está apagado y los usuarios nuevos permitidos. No apagar "Allow new users to sign up": deja afuera a la gente nueva de Discord.
+- En las pruebas SQL, una sesión tiene que llevar `app_metadata.providers = ["discord"]`.
