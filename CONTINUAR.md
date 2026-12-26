@@ -907,4 +907,4 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   (con 0,775 el techo da 13.385: entra el orco y queda afuera Demonio malvado, 13.500); puesto en 17.500. Con eso, exacta con sus %. 398 de 398, las nueve listas y la de al rojo vivo bien. pred.js corregido, falta subirlo al artefacto del predictor.
   capturas-2026-12-26a.sql ahora tiene que dar 5; enlace pasado al dueño, SIN PEGAR.
 - 2026-12-26: el dueño pegó capturas-2026-12-26a.sql, comprobado en la base: 403 mezclas y 561 tropas, las 5 iguales al archivo y nada más cambió. Se sube al artefacto del predictor pred.js (corte en 17.500 y peso de la cuadriga) y datos.json.
-  La próxima tanda va en capturas-2026-12-26b.sql. Pendiente: Dragón ancestral rúnico + Dragón ancestral rúnico. Ojo: el zip del dueño es anterior a esto; sin rehacerlo hay que aplicar a mano esos dos cambios y bajar la base.
+  La próxima tanda va en capturas-2026-12-26b.sql. Pendiente: Dragón ancestral rúnico + Dragón ancestral rúnico. Zip de herramientas rehecho con todo esto y probado en una carpeta vacía (398 de 398); se le pasó al dueño.
