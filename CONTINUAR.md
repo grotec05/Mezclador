@@ -896,3 +896,5 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   Pendiente: posibles resultados de Dragón ancestral rúnico + Dragón ancestral rúnico (y con los dos jinetes de la lista).
 - 2026-12-26: Jinete de Dragón angelical + Jinete de Dragón Bahamut faraón (S 31.566) = Dragón dinastía y Dragón dinastía eléctrico, 50 cada una: exacta, predicha antes. El dueño escribió primero "dragon bahamut faraon" y confirmó que era el jinete.
   394 de 394. Está en capturas-2026-12-26a.sql (tiene que dar 1), SIN PEGAR: el dueño va a mandar más capturas del angelical. Predichas para él: tormentoso, Cazadragones, Gladiador sacerdote, Jinete de jabalí con hacha.
+- 2026-12-26: Jinete de Dragón angelical + Dragón tormentoso (S 19.221) = Dragón Bahamut rojo, Dragón Bahamut verde y Dragón Vulcano, 33,33 cada una: exacta, predicha antes. 395 de 395. capturas-2026-12-26a.sql ahora tiene que dar 2, SIN PEGAR.
+  El angelical + Dragón Bahamut dorado repetido dio igual que lo cargado.
