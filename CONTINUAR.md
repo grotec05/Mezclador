@@ -3,7 +3,7 @@
 - **Herramientas:** no están en este repositorio porque es público y el predictor es privado. El dueño tiene `mezclador-herramientas.zip`: pedirle que lo adjunte, descomprimir y seguir su LEEME.md (`restaurar.sh` deja todo listo y comprueba).
   Sin el zip: `pred.js` y `datos.json` se pueden bajar del artefacto del predictor (a2210951-106a-4ebe-8b4d-dbaa89be1214) y los scripts hay que rehacerlos.
 - **Rama de trabajo:** claude/capturas-2026-12-21c (notas y SQL). La web es main (57790b6). claude/fotos-color ya está entera en main.
-- **Base:** 398 mezclas y 561 tropas. No hay nada sin pegar ni sin publicar. La próxima tanda va en supabase/capturas-2026-12-26a.sql.
+- **Base:** 398 mezclas y 561 tropas. Hay una tanda abierta sin pegar: supabase/capturas-2026-12-26a.sql (ver el final).
 - **Regla (pred.js):** a + b, S = suma de poderes exactos (ataque × vida ÷ 10).
   1. Salen tropas más fuertes que las dos, entre el piso (0,5525·S; 0,585 desde 7.000; 0,525 desde 217.000) y el techo (0,90·S hasta 2.090; 0,775 hasta 16.500; 0,725 hasta 30.000; 0,675 hasta 180.000; desde ahí, PROVISORIO, 0,65·S sin
      pasar de 1,18 × la más fuerte, o 1,15 si la más fuerte es jinete de dragón). El techo no se estira.
@@ -894,3 +894,5 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
 - 2026-12-26: el dueño pegó los tres archivos, comprobado en la base: 398 mezclas (las 22 iguales al archivo, borrada Dragón ancestral + Jinete de dragón extremo verde, nada más cambió) y las 16 fotos con los tres poderes. Predictor rehecho con esos
   datos, misma regla: 393 de 393 (386 sin mirarse a sí mismas); nueve listas y la de al rojo vivo bien. Ojo: la lista del Dragón ancestral rúnico sigue fallando en 4 y no entra en esa cuenta. La próxima tanda va en capturas-2026-12-26a.sql.
   Pendiente: posibles resultados de Dragón ancestral rúnico + Dragón ancestral rúnico (y con los dos jinetes de la lista).
+- 2026-12-26: Jinete de Dragón angelical + Jinete de Dragón Bahamut faraón (S 31.566) = Dragón dinastía y Dragón dinastía eléctrico, 50 cada una: exacta, predicha antes. El dueño escribió primero "dragon bahamut faraon" y confirmó que era el jinete.
+  394 de 394. Está en capturas-2026-12-26a.sql (tiene que dar 1), SIN PEGAR: el dueño va a mandar más capturas del angelical. Predichas para él: tormentoso, Cazadragones, Gladiador sacerdote, Jinete de jabalí con hacha.
