@@ -395,10 +395,20 @@ async function main() {
   ok(true, 'explica cuando la tropa no está en el predictor');
   await captura(p, 'predictor-buscar');
   await p.close();
+  p = await abrir('#/predictor/usar', { prueba: [falso, { sesion: true }] });
+  await p.fill('#usarT', 'espadachin'); await p.click('#fUsar button[type=submit]');
+  await p.waitForSelector('.resultados li');
+  ok((await p.$$('.resultados li')).length === 2 && (await p.textContent('.resultados')).includes('Probada en el juego'), 'Usar una tropa muestra todas sus combinaciones');
+  await p.check('#soloProbadas');
+  ok((await p.$$('.resultados li')).length === 1, 'y se pueden dejar solo las probadas');
+  await captura(p, 'predictor-usar');
+  await p.click('.resultados a'); await p.waitForSelector('#fPredecir'); await p.goBack(); await p.waitForSelector('.resultados li');
+  ok(await p.inputValue('#usarT') === 'Espadachín', 'al volver sigue la misma tropa');
+  await p.close();
   p = await abrir('#/predictor', { prueba: [falso, { sesion: true, sinPredictor: true }] });
   ok(await p.isVisible('text=El predictor no está disponible por ahora.'), 'si la base no lo entrega, lo dice');
   await p.close();
-  for (const h of ['#/predictor', '#/predictor/buscar']) { p = await abrir(h, { ancho: 375, prueba: [falso, { sesion: true }] }); ok(await sinScrollLateral(p), h + ' entra en el celular'); await p.close(); }
+  for (const h of ['#/predictor', '#/predictor/buscar', '#/predictor/usar/r1aaaaaaaaaa']) { p = await abrir(h, { ancho: 375, prueba: [falso, { sesion: true }] }); ok(await sinScrollLateral(p), h + ' entra en el celular'); await p.close(); }
 
   ok(errores.length === 0, 'sin errores en la consola' + (errores.length ? ': ' + errores.slice(0, 3).join(' | ') : ''));
   await browser.close();

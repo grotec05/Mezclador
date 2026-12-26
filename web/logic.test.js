@@ -155,6 +155,8 @@ test('ruta entiende el predictor', () => {
   assert.deepEqual(W.ruta('#/predictor'), { pag: 'predictor' });
   assert.deepEqual(W.ruta('#/predictor/buscar'), { pag: 'predictor', buscar: true });
   assert.deepEqual(W.ruta('#/predictor/r1+r2'), { pag: 'predictor', a: 'r1', b: 'r2' });
+  assert.deepEqual(W.ruta('#/predictor/usar'), { pag: 'predictor', usar: true });
+  assert.deepEqual(W.ruta('#/predictor/usar/r1'), { pag: 'predictor', usar: true, id: 'r1' });
   assert.deepEqual(W.ruta('#/predictor/r1'), { pag: 'inicio' });
 });
 

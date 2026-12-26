@@ -12,11 +12,19 @@ const estrellas = (t) => (P.tropas[t].e ? `<span aria-label="${P.tropas[t].e} es
 let base = null, obrero = null, P = null, ids = {}; // ids: nombre → id de la wiki. Alguna tropa que puede salir todavía no tiene ficha.
 const ATIENDE = `
 let P;
+// Todas las parejas de una tropa: lo que salió de verdad si está probada, y si no, la predicción.
+const combinar = (a, con) => con.flatMap((b) => {
+  if (PRED.bloqueada(P, a, b)) return [];
+  const k = [a, b].sort().join('+'), real = (P.viejas || []).includes(k) ? null : P.conocidas[k];
+  if (real) return [{ b, probada: true, res: real }];
+  const r = PRED.predecir(P, a, b);
+  return r.res.length || r.motivo === 'falta' ? [{ b, probada: false, res: r.res.map((x) => [x.t, x.p]) }] : [];
+});
 onmessage = (e) => {
   const m = e.data;
   if (m.datos) { P = m.datos; return; }
   try {
-    const ok = m.objetivo ? PRED.buscarTropa(P, m.objetivo, { excluir: m.excluir })
+    const ok = m.usar ? combinar(m.usar, m.con) : m.objetivo ? PRED.buscarTropa(P, m.objetivo, { excluir: m.excluir })
       : PRED.bloqueada(P, m.a, m.b) ? { bloqueada: true }
       : { ...PRED.predecir(P, m.a, m.b), debilitadas: [m.a, m.b].filter((t) => PRED.DEBILITADAS.has(t)) };
     postMessage({ n: m.n, ok });
@@ -141,18 +149,71 @@ async function buscar(t) {
   } catch (e) { if (este === pedido && $('fBuscar')) $('salida').innerHTML = `<p class="vacio">${esc(e.message)}</p>`; }
 }
 
+// ───── Usar una tropa ─────
+let combos = null, ordenUso = 'probadas';
+const mayor = (x) => Math.max(0, ...x.res.map((r) => P.tropas[r[0]]?.p || 0));
+function pintarCombos() {
+  const { t, r } = combos, q = W.norm($('filtroUso').value), solo = $('soloProbadas').checked;
+  const l = r.filter((x) => (!solo || x.probada) && (!q || W.norm(x.b).includes(q) || x.res.some((y) => W.norm(y[0]).includes(q))))
+    .sort((x, y) => (ordenUso === 'probadas' && y.probada - x.probada) || mayor(y) - mayor(x) || x.b.localeCompare(y.b, 'es'));
+  const nada = r.length ? 'Ninguna combinación coincide con lo que marcaste.' : 'Según el predictor, el juego no deja mezclar esta tropa con ninguna otra.';
+  $('salida').innerHTML = `<div class="sum"><h2>${l.length ? `${num(l.length)} ${l.length === 1 ? 'combinación' : 'combinaciones'} con ${esc(t)}` : `Sin combinaciones con ${esc(t)}`}</h2>
+      <p>${l.length ? 'Toca una para ver todo lo que puede salir. Las que no están probadas son predicciones.' : nada}</p></div>
+    ${l.length ? `<div class="orden" role="group" aria-label="Ordenar combinaciones">${[['probadas', 'Probadas primero'], ['poder', 'Más poder primero']].map(([k, n]) =>
+      `<button type="button" data-orden-uso="${k}" aria-pressed="${k === ordenUso}">${n}</button>`).join('')}</div>` : ''}
+    <ul class="lista resultados">${l.slice(0, ver).map((x) => {
+      const salen = x.res.slice().sort((y, z) => z[1] - y[1]).map((y) => y[0]);
+      return `<li><a href="#/predictor/${[ids[t], ids[x.b]].sort().map(encodeURIComponent).join('+')}">${pic(t)}${pic(x.b)}
+        <span class="n">+ ${esc(x.b)}<small class="o">${x.probada ? 'Probada en el juego' : 'Predicción'} · ${salen.length ? `${esc(salen.slice(0, 3).join(', '))}${salen.length > 3 ? ` y ${salen.length - 3} más` : ''}` : 'todavía no se sabe qué sale'}</small></span>
+        <b class="pct">${x.res.length ? `${x.res.length} ${x.res.length === 1 ? 'tropa' : 'tropas'}` : '?'}</b></a></li>`;
+    }).join('')}</ul>
+    ${l.length > ver ? `<div class="fila centro"><button type="button" id="masCombos">Ver más (faltan ${num(l.length - ver)})</button></div>` : ''}`;
+}
+async function usar(r) {
+  const t = r.id && M.datos.tropas[r.id] ? M.nombre(r.id) : '';
+  combos = null; ver = PASO;
+  vista.innerHTML = cabeza('usar') + `
+    <form class="caja separa" id="fUsar">
+      <label for="usarT">Tropa que quieres usar</label><input type="text" id="usarT" list="nombres" autocomplete="off" placeholder="Escribe un nombre" value="${esc(t)}">
+      <div class="fila"><button class="main" type="submit">Ver combinaciones</button></div>
+      <label class="separa" for="filtroUso">Filtrar por la otra tropa o por lo que sale (opcional)</label><input type="text" id="filtroUso" autocomplete="off" placeholder="Escribe un nombre">
+      <label class="tilde"><input type="checkbox" id="soloProbadas"> Solo mezclas ya probadas en el juego</label>
+      ${lista()}
+    </form><div id="salida"></div>`;
+  const repintar = () => { if (combos) { ver = PASO; pintarCombos(); } };
+  $('filtroUso').addEventListener('input', repintar);
+  $('soloProbadas').addEventListener('change', repintar);
+  $('fUsar').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const n = W.norm($('usarT').value), id = Object.keys(M.datos.tropas).find((x) => W.norm(M.nombre(x)) === n);
+    if (!id) return M.say('Elige una tropa de la lista.', true);
+    location.hash = '#/predictor/usar/' + encodeURIComponent(id);
+  });
+  if (!t) return;
+  if (!ids[t]) {
+    $('salida').innerHTML = `<div class="sum"><h2>${esc(t)}</h2><p>El predictor no la incluye: no se conoce ninguna mezcla que la dé ni que la use.</p></div>`;
+    return;
+  }
+  const r2 = await pedir({ usar: t, con: Object.keys(ids) });
+  if (!$('fUsar') || $('usarT').value !== t) return; // ya se fue a otra página
+  combos = { t, r: r2 };
+  pintarCombos();
+}
+
 const lista = () => `<datalist id="nombres">${nombres().map((t) => `<option value="${esc(t)}">`).join('')}</datalist>`;
 const cabeza = (modo) => `<h2>Predictor</h2>
   <p class="sub">Calcula qué puede salir de una mezcla aunque nadie la haya probado. No es un dato oficial del juego y puede equivocarse.</p>
   <div class="orden" role="group" aria-label="Qué quieres hacer">
     <button type="button" data-ir="#/predictor" aria-pressed="${modo === 'mezclar'}">Mezclar dos tropas</button>
-    <button type="button" data-ir="#/predictor/buscar" aria-pressed="${modo === 'buscar'}">Buscar una tropa</button></div>`;
+    <button type="button" data-ir="#/predictor/buscar" aria-pressed="${modo === 'buscar'}">Buscar una tropa</button>
+    <button type="button" data-ir="#/predictor/usar" aria-pressed="${modo === 'usar'}">Usar una tropa</button></div>`;
 
 async function predictor(r) {
   // Sin sesión la sección no existe: se va al inicio, sin pedir nada a la base.
   if (!M.yo) { cerrar(); location.replace('#/'); return window.MEZCLADOR_PAGINAS.inicio(); }
   document.title = 'Predictor — Mezclador de tropas';
   await preparar();
+  if (r.usar) return usar(r);
   if (r.buscar) {
     hallado = null; fuera = [];
     vista.innerHTML = cabeza('buscar') + `
@@ -205,6 +266,8 @@ vista.addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b) return;
   if (b.dataset.ir) location.hash = b.dataset.ir;
+  if (b.dataset.ordenUso) { ordenUso = b.dataset.ordenUso; ver = PASO; pintarCombos(); }
+  if (b.id === 'masCombos') { ver += PASO; pintarCombos(); }
   if (!$('fBuscar')) return;
   if (b.dataset.quitar) { fuera.splice(+b.dataset.quitar, 1); pintarFuera(); if (hallado) buscar(hallado.t); }
   if (b.dataset.orden) { orden = b.dataset.orden; ver = PASO; pintarBusqueda(); }

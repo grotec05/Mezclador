@@ -19,6 +19,7 @@
     if (pag === 'predictor') {
       if (partes.length === 1) return { pag };
       if (partes.length === 2 && arg === 'buscar') return { pag, buscar: true };
+      if (arg === 'usar' && partes.length <= 3) return { pag, usar: true, ...(partes[2] && { id: partes[2] }) };
       const [a, b] = (arg || '').split('+');
       if (partes.length === 2 && a && b) return { pag, a, b };
     }
