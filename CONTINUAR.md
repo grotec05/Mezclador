@@ -918,3 +918,6 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   (pred.js ya la daba, no se había escrito antes en el chat). 403 de 403. capturas-2026-12-26b.sql ahora tiene que dar 5, SIN PEGAR.
 - 2026-12-26: el dueño pegó capturas-2026-12-26b.sql, comprobado en la base: 408 mezclas y 561 tropas, las 5 iguales al archivo y nada más cambió. Predictor (artefacto) actualizado con las 5: 403 de 403, nueve listas bien. La próxima tanda va en capturas-2026-12-26c.sql.
   El zip que tiene el dueño es de cuando había 403 mezclas en la base (398 de 398): falta rehacerlo al cerrar la sesión. pred.js es el mismo.
+- 2026-12-26: el dueño pidió el predictor como sección de la web, SOLO para quien entra con Discord y sin que aparezca para los demás. Dijo "Publicar mejoras": está en main (f62cbc0). Pantalla en web/prediccion.js; reglas y datos NO van a la web ni al repositorio:
+  los entrega la función predictor() de la base (tabla predictor_privado, exige Discord en app_metadata porque la base también acepta cuentas con correo) y corren en un worker. FALTA que el dueño pegue predictor-privado.sql (tiene que dar 548); hasta entonces dice "no está disponible por ahora".
+  Si se corrige la regla: rehacer ese archivo privado y que lo vuelva a pegar; la web no se toca.
