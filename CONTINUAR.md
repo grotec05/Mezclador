@@ -866,3 +866,5 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   Las tres sin nombre, por el dibujo (sin confirmar): la de hojas parece Ent Ancient Dragon Rider, la negra y amarilla algún Ancient Dragon Rider de lava (Hellborn o Core) y la roja con cuernos, ninguna idea firme.
   **Próximo pedido:** posibles resultados de Dragón ancestral rúnico con cada una de las tres. **Fijo antes:** en rúnico + rúnico sale Dragón forja y al menos un dragón que no está en la web, todas de 5★ y con el mismo %; nunca Dragón épico demonio negro
   (queda debajo del piso, 0,525·S = 167.034).
+- 2026-12-26: el dueño dijo "Publicar mejoras": las 16 fotos en color y los tres poderes ya están en main (57790b6) y servidas por la web, comprobado archivo por archivo. Falta que pegue supabase/fotos-2026-12-26.sql (tiene que dar 16 y 3),
+  capturas-2026-12-25j.sql (22) y, si está de acuerdo, correccion-2026-12-26.sql (1).
