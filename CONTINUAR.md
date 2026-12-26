@@ -834,3 +834,8 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   **Próxima, fija:** Dragón genio de fuego azul + Jinete de dragón extremo de fuego (S 197.040): con la idea nueva NO DEJA (queda solo el del trueno, en las 24 versiones que cierran); con pred.js de hoy da trueno, salvaje y abrasador, 33,33.
   Nombres que faltan (232.470, 211.500 y 198.360): eligiéndolas como primera tropa, el título de la pantalla siguiente dice "Compatible with <nombre>".
   Fotos: se sumó Jinete de Dragón Bahamut faraón; son 16 y fotos-2026-12-26.sql tiene que dar 16 y 3.
+- 2026-12-26: Dragón genio de fuego azul + Jinete de dragón extremo de fuego (S 197.040) = salvaje abrasador, salvaje y épico del trueno, 33,33: EXACTO lo que daba pred.js sin tocar. La idea nueva (modelo2: "no deja", con los poderes de los
+  salvajes cambiados) queda REFUTADA; los poderes de la web para los salvajes sirven. El dueño agrega que el Jinete extremo de fuego (81.120) es "el mas bajo que deja" con el genio: la regla dice lo mismo (con Jinete Bahamut celeste
+  51.840 y las de menos poder no hay ninguna posible). Medida: 388 de 390 (381 sin mirarse a sí mismas); sin coincidir, la del extremo verde (corrección preparada) y nebulosa + al rojo vivo (falta San Jorge).
+  Lo que sigue sin explicarse es por qué los salvajes no salen con dos jinetes flojos (extremo de fuego + al rojo vivo; al rojo vivo + extremo del bosque no se puede), que en pred.js está puesto a mano como población.
+  **Próxima, fija:** Jinete de dragón épico nebulosa + Jinete de dragón extremo del bosque (S 225.735) = Dragón épico láser, salvaje de diamantes y salvaje espacial, 33,33 cada una. capturas-2026-12-25j.sql ahora tiene que dar 18.
