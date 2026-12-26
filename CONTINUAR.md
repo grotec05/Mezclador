@@ -849,3 +849,9 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   Medida: 391 de 392 (384 sin mirarse a sí mismas); nueve listas y lista de al rojo vivo bien. Sin coincidir, solo la del extremo verde.
   **Próxima, fija:** Jinete de dragón extremo del bosque + Jinete de dragón extremo de fuego (S 172.200) = Dragón épico shogun y Dragón épico taiji, 50 cada una (100.737 a 104.742). Prueba el otro límite, 1,15 × la más fuerte si es jinete: si manda
   solo el 0,65·S (111.930) salen además Dragón épico Enel (106.920) y Dragón genio rojo (109.880), 25 cada una. Ninguna de esas cuatro se vio salir todavía. capturas-2026-12-25j.sql ahora tiene que dar 20.
+- 2026-12-26: Jinete de dragón extremo del bosque + Jinete de dragón extremo de fuego (S 172.200) = genio de fuego azul, épico nebulosa, genio rojo, Enel, taiji y shogun, 16,67 cada una. La predicción eran 2 (shogun y taiji): FALLÓ, y tampoco era lo
+  otro que se había escrito (4 con el 0,65 solo). El techo quedó entre 0,6732 y 0,6910 de la suma: el mismo 0,675 que ya regía de 30.000 a 100.000. En pred.js el 0,675 llega ahora hasta 180.000 (el cambio está entre 172.200 y 192.384); desde ahí
+  siguen el 0,65·S y los límites 1,18 y 1,15 (que solo se usan de 227.184 para arriba). El piso de 0,585 se confirma: no salió épico calavera (98.280). 392 de 393 (385 sin mirarse a sí mismas), nueve listas y la de al rojo vivo bien.
+  Probado y descartado: que cada tropa grande tenga un poder "real" distinto; con al rojo vivo + extremo del bosque (no deja) no cierra. Copia anterior: pred.antes37.js.
+  **Próxima, fija:** Jinete de dragón Bahamut celeste + Jinete de dragón extremo de fuego (S 132.960) = Dragón épico dorado, negro y eléctrico, 33,33 cada una (techo 89.748). Con 0,65 (86.424) saldrían solo dorado y negro, 50. Ninguna se vio salir.
+  capturas-2026-12-25j.sql ahora tiene que dar 21.
