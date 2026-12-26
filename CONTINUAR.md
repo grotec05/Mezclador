@@ -5,7 +5,7 @@
 - **Rama de trabajo:** claude/capturas-2026-12-21c (notas y SQL). La web es main (57790b6). claude/fotos-color ya está entera en main.
 - **Base:** 398 mezclas y 561 tropas. Hay una tanda abierta sin pegar: supabase/capturas-2026-12-26a.sql (ver el final).
 - **Regla (pred.js):** a + b, S = suma de poderes exactos (ataque × vida ÷ 10).
-  1. Salen tropas más fuertes que las dos, entre el piso (0,5525·S; 0,585 desde 7.000; 0,525 desde 217.000) y el techo (0,90·S hasta 2.090; 0,775 hasta 16.500; 0,725 hasta 30.000; 0,675 hasta 180.000; desde ahí, PROVISORIO, 0,65·S sin
+  1. Salen tropas más fuertes que las dos, entre el piso (0,5525·S; 0,585 desde 7.000; 0,525 desde 217.000) y el techo (0,90·S hasta 2.090; 0,775 hasta 17.500; 0,725 hasta 30.000; 0,675 hasta 180.000; desde ahí, PROVISORIO, 0,65·S sin
      pasar de 1,18 × la más fuerte, o 1,15 si la más fuerte es jinete de dragón). El techo no se estira.
   2. La que sale no ocupa más población que las dos juntas. En dragones salvajes, jinetes extremos y al rojo vivo ese dato está puesto a mano (parche).
   3. Por nivel de estrellas (4★ 97 %, 5★ 3 %): las del mismo tipo de ataque; si hay una o ninguna, todas las del nivel. Draggies, dragones y jinetes de dragón son un tipo. Los jinetes de dragón no salen nunca. Un nivel con una sola no sale.
@@ -902,3 +902,7 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
 - 2026-12-26: Jinete de Dragón angelical + Gladiador sacerdote (S 17.766; el dueño escribió "gladiador monje", y es la única tropa de la web que da esa lista) = Guerrero león espadachín, T-Rex metálico y Gólem Vulcano 17,91, Gladiador en cuadriga 17,62,
   Dragón Bahamut verde y Dragón Vulcano 14,33: las seis tropas, predichas antes; los % con 0,24 de diferencia como mucho. 397 de 397. Gladiador en cuadriga pesa 0,984 y no 1 (igual en las 3 mezclas donde sale): corregido en pred.js,
   todavía NO subido al artefacto del predictor. capturas-2026-12-26a.sql ahora tiene que dar 4, SIN PEGAR.
+- 2026-12-26: Jinete de Dragón angelical + Jinete de jabalí con hacha (S 17.271) = Orco de 2 cabezas, Guerrero león espadachín, T-Rex metálico y Gólem Vulcano 15,19, Gladiador en cuadriga 14,95, Dragón Bahamut verde y Dragón Vulcano 12,15.
+  La predicción FALLÓ: decía 5 y faltaron Orco de 2 cabezas (12.980) y Dragón Bahamut verde (12.760). Causa: el corte entre los techos 0,775 y 0,725 estaba puesto a ojo en 16.500, sin capturas cerca. Ahora se sabe que está entre 17.271 y 17.766
+  (con 0,775 el techo da 13.385: entra el orco y queda afuera Demonio malvado, 13.500); puesto en 17.500. Con eso, exacta con sus %. 398 de 398, las nueve listas y la de al rojo vivo bien. pred.js corregido, falta subirlo al artefacto del predictor.
+  capturas-2026-12-26a.sql ahora tiene que dar 5; enlace pasado al dueño, SIN PEGAR.
