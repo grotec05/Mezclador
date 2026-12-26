@@ -506,3 +506,26 @@ revoke all on function public._hoy() from public, anon, authenticated;
 revoke all on function public.registrar_visita(uuid), public.admin_visitas() from public, anon;
 grant execute on function public.registrar_visita(uuid) to anon, authenticated;
 grant execute on function public.admin_visitas() to authenticated;
+
+-- ───────────── Predictor ─────────────
+-- Las reglas y los datos del predictor no están en la web ni en el repositorio: se cargan con un archivo aparte, que tiene el dueño.
+-- La base los entrega solo a quien entró con Discord. Una cuenta hecha con correo no alcanza.
+create table if not exists public.predictor_privado (
+  uno boolean primary key default true check (uno),
+  reglas text not null,
+  datos jsonb not null,
+  cambiado timestamptz not null default now()
+);
+alter table public.predictor_privado enable row level security;
+revoke all on public.predictor_privado from anon, authenticated;
+
+create or replace function public.predictor() returns jsonb
+  language plpgsql stable security definer set search_path = ''
+  as $$ begin
+  if auth.uid() is null or not coalesce((auth.jwt() -> 'app_metadata' -> 'providers') ? 'discord', false) then
+    raise exception 'Entra con Discord para usar el predictor.';
+  end if;
+  return (select jsonb_build_object('reglas', reglas, 'datos', datos) from public.predictor_privado);
+end $$;
+revoke all on function public.predictor() from public, anon;
+grant execute on function public.predictor() to authenticated;

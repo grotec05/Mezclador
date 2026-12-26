@@ -151,6 +151,13 @@ test('fmtPoder', () => {
   assert.equal(W.fmtPoder(undefined), '');
 });
 
+test('ruta entiende el predictor', () => {
+  assert.deepEqual(W.ruta('#/predictor'), { pag: 'predictor' });
+  assert.deepEqual(W.ruta('#/predictor/buscar'), { pag: 'predictor', buscar: true });
+  assert.deepEqual(W.ruta('#/predictor/r1+r2'), { pag: 'predictor', a: 'r1', b: 'r2' });
+  assert.deepEqual(W.ruta('#/predictor/r1'), { pag: 'inicio' });
+});
+
 test('ruta entiende la página de unidades', () => {
   assert.deepEqual(W.ruta('#/unidades'), { pag: 'unidades' });
 });

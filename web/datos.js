@@ -106,6 +106,7 @@
     aprobar: (id) => rpc('aprobar', { p_id: id }),
     rechazar: (id) => rpc('rechazar', { p_id: id }),
     visitas: () => rpc('admin_visitas'),
+    predictor: () => rpc('predictor'), // la base lo da solo a quien entró con Discord
     aportes: () => rpc('admin_aportes', { limite: 100 }),
     deshacer: (id) => rpc('deshacer_aporte', { p_id: id }),
     bloquear: (uid, si) => rpc('bloquear', { p_uid: uid, si }),

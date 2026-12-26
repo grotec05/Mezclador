@@ -41,6 +41,16 @@ function falso(o) {
     contarVisita: () => { llamadas.push(['contarVisita']); return o.sinContador ? Promise.reject(new Error('sin contador')) : Promise.resolve(); },
     visitas: async () => { if (o.sinContador) throw new Error('sin contador'); return { hoy: 14, semana: 63, mes: 180, total: 1412,
       dias: [[14, 31], [22, 40], [9, 12], [0, 0], [11, 15], [8, 9], [12, 20]].map(([personas, entradas], i) => ({ dia: `2026-12-${25 - i}`, personas, entradas })) }; },
+    // Reglas de juguete: las de verdad no están en el repositorio, las entrega la base.
+    predictor: async () => {
+      llamadas.push(['predictor']);
+      if (o.sinPredictor) throw new Error('sin predictor');
+      const T = { p: 100, e: 5, r: 1 };
+      return { datos: { tropas: { 'Espadachín': T, Lancero: T }, viejas: [], cambio: [] },
+        reglas: `self.PRED = { DEBILITADAS: new Set(), bloqueada: () => false,
+          predecir: () => ({ suma: 200, desde: 100, hasta: 150, motivo: null, res: [{ t: 'Espadachín', p: 60, casos: 3, conf: 0.9 }, { t: 'Lancero', p: 40, casos: 1, conf: 0.5 }] }),
+          buscarTropa: (D, t, op) => [{ a: 'Espadachín', b: 'Lancero', p: 40, n: 2, probada: true }, { a: 'Lancero', b: 'Lancero', p: 30, n: 2, probada: false }].filter((x) => !op.excluir.includes(x.a)) };` };
+    },
     entrar: () => anota('entrar'), salir: () => anota('salir'),
     aportar: async (aporte, imagenes) => {
       llamadas.push(['aportar', aporte, imagenes]);
@@ -352,6 +362,36 @@ async function main() {
   p = await abrir('#/admin', { prueba: [falso, { sesion: true, admin: false }] });
   ok(!(await p.isVisible('#visitas')), 'quien no es admin no ve las visitas');
   await p.close();
+
+  console.log('Predictor');
+  p = await abrir('#/predictor', { prueba: [falso, { sesion: false }] });
+  ok(!(await p.isVisible('#navPredictor')) && !(await p.$('#predA')) && await p.isVisible('#fElegir'), 'sin entrar con Discord no aparece, y su dirección lleva al inicio');
+  ok(!(await p.evaluate(() => window.__llamadas.some((l) => l[0] === 'predictor'))), 'y no se piden las reglas');
+  await p.goto(base + '#/mezcla/r1aaaaaaaaaa+r1aaaaaaaaaa'); await p.waitForSelector('text=Todavía nadie cargó esta mezcla');
+  ok(!(await p.isVisible('text=Ver qué predice')), 'tampoco se ofrece en una mezcla sin cargar');
+  await p.close();
+  p = await abrir('#/predictor', { prueba: [falso, { sesion: true }] });
+  ok(await p.isVisible('#navPredictor'), 'con sesión aparece en el menú');
+  await p.fill('#predA', 'espadachin'); await p.fill('#predB', 'Lancero'); await p.click('#fPredecir button[type=submit]');
+  await p.waitForSelector('#salida .grid .card');
+  ok((await p.textContent('#salida .grid')).includes('Lancero') && await p.isVisible('.nota.probada'), 'predice y avisa que la mezcla está probada');
+  await captura(p, 'predictor');
+  await p.click('[data-ir="#/predictor/buscar"]'); await p.waitForSelector('#fBuscar');
+  await p.fill('#objetivo', 'Lancero'); await p.click('#fBuscar button[type=submit]');
+  await p.waitForSelector('.resultados li');
+  ok((await p.$$('.resultados li')).length === 2, 'busca qué mezclar para sacar una tropa');
+  await p.check('#soloProbadas');
+  ok((await p.$$('.resultados li')).length === 1, 'puede mostrar solo las probadas');
+  await p.uncheck('#soloProbadas');
+  await p.fill('#noUsar', 'Espadachín'); await p.click('#agregarFuera');
+  await p.waitForFunction(() => document.querySelectorAll('.resultados li').length === 1);
+  ok(true, 'no usa las tropas excluidas');
+  await captura(p, 'predictor-buscar');
+  await p.close();
+  p = await abrir('#/predictor', { prueba: [falso, { sesion: true, sinPredictor: true }] });
+  ok(await p.isVisible('text=El predictor no está disponible por ahora.'), 'si la base no lo entrega, lo dice');
+  await p.close();
+  for (const h of ['#/predictor', '#/predictor/buscar']) { p = await abrir(h, { ancho: 375, prueba: [falso, { sesion: true }] }); ok(await sinScrollLateral(p), h + ' entra en el celular'); await p.close(); }
 
   ok(errores.length === 0, 'sin errores en la consola' + (errores.length ? ': ' + errores.slice(0, 3).join(' | ') : ''));
   await browser.close();

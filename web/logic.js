@@ -16,6 +16,12 @@
       const [a, b] = (arg || '').split('+');
       if (a && b) return { pag, a, b };
     }
+    if (pag === 'predictor') {
+      if (partes.length === 1) return { pag };
+      if (partes.length === 2 && arg === 'buscar') return { pag, buscar: true };
+      const [a, b] = (arg || '').split('+');
+      if (partes.length === 2 && a && b) return { pag, a, b };
+    }
     if ((pag === 'subir' || pag === 'admin' || pag === 'unidades') && partes.length === 1) return { pag };
     return { pag: 'inicio' };
   };

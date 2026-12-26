@@ -128,3 +128,15 @@ label.enlace{display:inline;margin:0;color:var(--cyan);text-decoration:underline
 .cifras dt{color:var(--dim);font-size:14px}
 .cifras dd{margin:0;color:var(--gold);font-weight:800;font-size:28px;font-variant-numeric:tabular-nums}
 #visitas table{margin-top:12px}
+/* Predictor */
+.separa{margin-top:16px}
+.nota{margin:0 auto 14px;padding:10px 14px;border-radius:10px;background:var(--panel);border:1px solid var(--gold);max-width:720px;text-align:center}
+.nota.probada{border-color:var(--cyan)}
+.card .etq{justify-self:center;font-size:12px}
+.etq.seguro{color:var(--cyan)}
+.card .etq:not(.seguro){color:var(--dim)}
+.card .etq.dudoso{color:var(--warn)}
+.con-boton{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.tilde{display:flex;gap:10px;align-items:center;min-height:44px;margin:8px 0 0;cursor:pointer}
+.tilde input{width:22px;height:22px;accent-color:var(--gold);flex:none}
+.resultados{margin-top:16px}
