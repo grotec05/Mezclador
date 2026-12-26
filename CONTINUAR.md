@@ -3,7 +3,7 @@
 - **Herramientas:** no están en este repositorio porque es público y el predictor es privado. El dueño tiene `mezclador-herramientas.zip`: pedirle que lo adjunte, descomprimir y seguir su LEEME.md (`restaurar.sh` deja todo listo y comprueba).
   Sin el zip: `pred.js` y `datos.json` se pueden bajar del artefacto del predictor (a2210951-106a-4ebe-8b4d-dbaa89be1214) y los scripts hay que rehacerlos.
 - **Rama de trabajo:** claude/capturas-2026-12-21c (notas y SQL). La web es main (57790b6). claude/fotos-color ya está entera en main.
-- **Base:** 398 mezclas y 561 tropas. Hay una tanda abierta sin pegar: supabase/capturas-2026-12-26a.sql (ver el final).
+- **Base:** 403 mezclas y 561 tropas. No hay nada sin pegar. La próxima tanda va en supabase/capturas-2026-12-26b.sql.
 - **Regla (pred.js):** a + b, S = suma de poderes exactos (ataque × vida ÷ 10).
   1. Salen tropas más fuertes que las dos, entre el piso (0,5525·S; 0,585 desde 7.000; 0,525 desde 217.000) y el techo (0,90·S hasta 2.090; 0,775 hasta 17.500; 0,725 hasta 30.000; 0,675 hasta 180.000; desde ahí, PROVISORIO, 0,65·S sin
      pasar de 1,18 × la más fuerte, o 1,15 si la más fuerte es jinete de dragón). El techo no se estira.
@@ -11,7 +11,7 @@
   3. Por nivel de estrellas (4★ 97 %, 5★ 3 %): las del mismo tipo de ataque; si hay una o ninguna, todas las del nivel. Draggies, dragones y jinetes de dragón son un tipo. Los jinetes de dragón no salen nunca. Un nivel con una sola no sale.
   4. 5★ + 5★ no da 4★. Con una de 1★ salen casi siempre las de 1★. Si puede salir una sola tropa o ninguna, el juego no deja mezclar.
   5. Porcentajes: 5★ pesan 1, Draggies y dragones 0,8, Dragón furioso, tormentoso y Saiyan 3 puntos fijos más; cada 4★ tiene su peso.
-- **Medida:** 393 de 393 (386 sin mirarse a sí mismas). Quedan afuera 7 mezclas viejas, de antes de que el juego cambiara estrellas; hay 2 que el predictor conoce y la web no.
+- **Medida:** 398 de 398. Quedan afuera 7 mezclas viejas, de antes de que el juego cambiara estrellas; hay 2 que el predictor conoce y la web no.
 - **Donde falla:** Dragón ancestral rúnico. El juego deja solo con Jinete de dragón épico demonio negro, Jinete de dragón ancestral rúnico y otro igual; pred.js dice lo contrario en los cuatro casos (también dice que sí con Jinete de dragón épico
   nebulosa). Faltan en la web dragones de más de 172.680 de poder.
 - **Lo próximo:** posibles resultados de Dragón ancestral rúnico + Dragón ancestral rúnico. Fijo antes: sale Dragón forja y al menos un dragón que no está en la web, todas con el mismo %. Después, el mismo dragón con los otros dos jinetes.
@@ -906,3 +906,5 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   La predicción FALLÓ: decía 5 y faltaron Orco de 2 cabezas (12.980) y Dragón Bahamut verde (12.760). Causa: el corte entre los techos 0,775 y 0,725 estaba puesto a ojo en 16.500, sin capturas cerca. Ahora se sabe que está entre 17.271 y 17.766
   (con 0,775 el techo da 13.385: entra el orco y queda afuera Demonio malvado, 13.500); puesto en 17.500. Con eso, exacta con sus %. 398 de 398, las nueve listas y la de al rojo vivo bien. pred.js corregido, falta subirlo al artefacto del predictor.
   capturas-2026-12-26a.sql ahora tiene que dar 5; enlace pasado al dueño, SIN PEGAR.
+- 2026-12-26: el dueño pegó capturas-2026-12-26a.sql, comprobado en la base: 403 mezclas y 561 tropas, las 5 iguales al archivo y nada más cambió. Se sube al artefacto del predictor pred.js (corte en 17.500 y peso de la cuadriga) y datos.json.
+  La próxima tanda va en capturas-2026-12-26b.sql. Pendiente: Dragón ancestral rúnico + Dragón ancestral rúnico. Ojo: el zip del dueño es anterior a esto; sin rehacerlo hay que aplicar a mano esos dos cambios y bajar la base.
