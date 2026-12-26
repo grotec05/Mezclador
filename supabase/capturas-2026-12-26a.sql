@@ -7,10 +7,10 @@ begin
     select uid, 'Capturas del dueño', 'publicado' from public.admins order by uid limit 1
     returning id into v;
   if v is null then raise exception 'No hay admin.'; end if;
-  r := public._aplicar(v, '{"tropas": [], "mezclas": [{"a": "Jinete de Dragón angelical", "b": "Jinete de Dragón Bahamut faraón", "res": [{"t": "Dragón dinastía", "p": 50}, {"t": "Dragón dinastía eléctrico", "p": 50}]}, {"a": "Jinete de Dragón angelical", "b": "Dragón tormentoso", "res": [{"t": "Dragón Bahamut rojo", "p": 33.33}, {"t": "Dragón Bahamut verde", "p": 33.33}, {"t": "Dragón Vulcano", "p": 33.33}]}]}'::jsonb);
+  r := public._aplicar(v, '{"tropas": [], "mezclas": [{"a": "Jinete de Dragón angelical", "b": "Jinete de Dragón Bahamut faraón", "res": [{"t": "Dragón dinastía", "p": 50}, {"t": "Dragón dinastía eléctrico", "p": 50}]}, {"a": "Jinete de Dragón angelical", "b": "Dragón tormentoso", "res": [{"t": "Dragón Bahamut rojo", "p": 33.33}, {"t": "Dragón Bahamut verde", "p": 33.33}, {"t": "Dragón Vulcano", "p": 33.33}]}, {"a": "Jinete de Dragón angelical", "b": "Cazadragones", "res": [{"t": "Dragón Bahamut verde", "p": 50}, {"t": "Dragón Vulcano", "p": 50}]}]}'::jsonb);
   update public.aportes set resumen = r where id = v;
 end $$;
 
--- Tiene que dar 2.
+-- Tiene que dar 3.
 select count(*) as mezclas_cargadas from public.mezclas z join public.tropas a on a.id = z.a join public.tropas b on b.id = z.b
-where (a.nombre in ('Jinete de Dragón angelical', 'Jinete de Dragón Bahamut faraón') and b.nombre in ('Jinete de Dragón angelical', 'Jinete de Dragón Bahamut faraón') and a.id <> b.id) or (a.nombre in ('Jinete de Dragón angelical', 'Dragón tormentoso') and b.nombre in ('Jinete de Dragón angelical', 'Dragón tormentoso') and a.id <> b.id);
+where (a.nombre in ('Jinete de Dragón angelical', 'Jinete de Dragón Bahamut faraón') and b.nombre in ('Jinete de Dragón angelical', 'Jinete de Dragón Bahamut faraón') and a.id <> b.id) or (a.nombre in ('Jinete de Dragón angelical', 'Dragón tormentoso') and b.nombre in ('Jinete de Dragón angelical', 'Dragón tormentoso') and a.id <> b.id) or (a.nombre in ('Jinete de Dragón angelical', 'Cazadragones') and b.nombre in ('Jinete de Dragón angelical', 'Cazadragones') and a.id <> b.id);

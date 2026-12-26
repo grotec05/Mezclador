@@ -898,3 +898,4 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   394 de 394. Está en capturas-2026-12-26a.sql (tiene que dar 1), SIN PEGAR: el dueño va a mandar más capturas del angelical. Predichas para él: tormentoso, Cazadragones, Gladiador sacerdote, Jinete de jabalí con hacha.
 - 2026-12-26: Jinete de Dragón angelical + Dragón tormentoso (S 19.221) = Dragón Bahamut rojo, Dragón Bahamut verde y Dragón Vulcano, 33,33 cada una: exacta, predicha antes. 395 de 395. capturas-2026-12-26a.sql ahora tiene que dar 2, SIN PEGAR.
   El angelical + Dragón Bahamut dorado repetido dio igual que lo cargado.
+- 2026-12-26: Jinete de Dragón angelical + Cazadragones (S 17.766) = Dragón Bahamut verde y Dragón Vulcano, 50 cada una: exacta, predicha antes. 396 de 396. capturas-2026-12-26a.sql ahora tiene que dar 3, SIN PEGAR.
