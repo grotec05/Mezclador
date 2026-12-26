@@ -814,3 +814,11 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   bosque. Preparado supabase/correccion-2026-12-26.sql (saca la del verde; tiene que dar 1), aparte, para que el dueño lo pegue si está de acuerdo; hasta entonces queda como la única sin coincidir (387 de 388). capturas-2026-12-25j.sql
   ahora tiene que dar 16. **Próxima, fija:** Jinete de dragón épico nebulosa + Jinete de dragón épico al rojo vivo (S 245.919) = Dragón épico láser, épico shogun oscuro, ancestral y de Pascua, 25 cada una, y NINGÚN dragón salvaje
   (de diamantes, espacial ni engendro). Si salen los salvajes, la población deducida está mal.
+- 2026-12-26: Jinete de dragón épico nebulosa + Jinete de dragón épico al rojo vivo (S 245.919): 8 a 12,5 %, las mismas que nebulosa + genio de fuego azul: San Jorge, de Pascua, ancestral, épico shogun oscuro, salvaje engendro, espacial,
+  de diamantes y épico láser. Predichas 4 de 8 (las otras cuatro no se dijeron); la población deducida de los jinetes queda REFUTADA como regla general: salen dragones salvajes con dos jinetes. Se le sacó la población al Jinete nebulosa y a
+  láser, shogun oscuro, diamantes, espacial y engendro. Quedan los 3 de al rojo vivo, extremo de fuego y extremo del bosque, 6 del genio, épico nebulosa y trueno y 7 de salvaje, abrasador, choque y roca SOLO como parche para que cierren
+  extremo de fuego + al rojo vivo y al rojo vivo + extremo del bosque: no tomarlos como dato.
+  Estado: por debajo de 100.000, 381 de 381; por encima, 6 de 8 (la del extremo verde, que parece mal anotada, y esta, a la que le falta San Jorge 153.600 porque el techo provisorio da 152.230).
+  Lo que hay que explicar (techo/S posible): bosque + genio 0,6363-0,6522; bosque + ancestral 0,6398-0,6544; al rojo vivo + nebulosa 0,6246-0,6324; genio + nebulosa 0,6130-0,6207; genio + al rojo vivo 0,5942-0,6088; al rojo vivo +
+  ancestral ≥ 0,6179; extremo de fuego + al rojo vivo 0,6186-0,6348; y al rojo vivo + extremo del bosque no se puede. Ningún techo que use solo la suma, ni mayor y menor con pesos fijos, explica todas: falta un dato de las tropas (¿el tipo?).
+  **Próximo pedido:** el menú "All types" / "Todos los tipos" de la pantalla de elegir tropa, abierto, para ver qué tipos usa el juego; después, filtrar por tipo para saber el de cada dragón. capturas-2026-12-25j.sql ahora tiene que dar 17.
