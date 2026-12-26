@@ -796,3 +796,8 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   agrega el salvaje (122.120); pide techo < 0,6348·S y la de hoy pide ≥ 0,6363·S: por tan poco, puede ser que el poder del Jinete extremo de fuego (81.120, nunca visto en una carta) sea algo menor. También puede ser que el del trueno tenga
   menos poder que 119.000 y el piso no haya cambiado. **Próxima, fija:** Jinete de dragón épico al rojo vivo + Jinete de dragón extremo del bosque (S 202.344) = épico del trueno, salvaje, salvaje abrasador y salvaje de choque, 25 % cada
   una. Si aparecen épico nebulosa (112.880) y genio de fuego azul (115.920), el piso no es 0,585·S. capturas-2026-12-25j.sql ahora tiene que dar 15.
+- 2026-12-26: Jinete de dragón épico al rojo vivo + Jinete de dragón extremo del bosque: el dueño dice "no deja". Predicción fallada (la regla daba 4). No se puede arreglar solo con poder: Dragón genio de fuego azul + el mismo Jinete
+  extremo del bosque, casi con la misma suma (207.000 y 202.344), da 4. Dos ideas: (A) ahora no se pueden mezclar dos jinetes de dragón (el 2026-12-23 y 24 se podía: extremo de fuego + al rojo vivo, y toro furioso + Bahamut rojo);
+  (B) con un jinete como la más fuerte el techo es menor (extremo de fuego + al rojo vivo también pedía menos techo). No se tocó pred.js. **Próxima: pantalla "Compatibles con Jinete de dragón épico al rojo vivo"**. Fija, según la regla:
+  Dragón ancestral rúnico, ancestral, genio de fuego azul, Dios elemental del alma, Colosos del bosque, fuego, luz y agua, y los jinetes épico nebulosa y Bahamut celeste. Con A faltarían los dos jinetes; con B faltarían las más débiles
+  que él (Colosos, Dios elemental del alma y Bahamut celeste).
