@@ -386,6 +386,13 @@ async function main() {
   await p.fill('#noUsar', 'Espadachín'); await p.click('#agregarFuera');
   await p.waitForFunction(() => document.querySelectorAll('.resultados li').length === 1);
   ok(true, 'no usa las tropas excluidas');
+  await p.check('#soloProbadas');
+  ok((await p.textContent('#salida')).includes('ninguna está probada todavía'), 'si el filtro deja la lista vacía, explica por qué');
+  await p.uncheck('#soloProbadas');
+  await p.evaluate(() => { window.MEZCLADOR.datos.tropas.r3aaaaaaaaaa = { nombre: 'Cañón', img: '' }; });
+  await p.fill('#objetivo', 'Cañón'); await p.click('#fBuscar button[type=submit]');
+  await p.waitForSelector('text=El predictor no la incluye');
+  ok(true, 'explica cuando la tropa no está en el predictor');
   await captura(p, 'predictor-buscar');
   await p.close();
   p = await abrir('#/predictor', { prueba: [falso, { sesion: true, sinPredictor: true }] });

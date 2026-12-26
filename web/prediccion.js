@@ -105,12 +105,20 @@ async function verMezcla(a, b) {
 // ───── Buscar una tropa ─────
 const PASO = 20;
 let hallado = null, fuera = [], orden = 'probadas', ver = PASO;
+// Por qué la búsqueda quedó vacía. Las que nunca salieron en el juego el predictor no las da.
+function vacia(t, hay) {
+  if (hay) return 'Hay mezclas que el predictor cree que la dan, pero ninguna está probada todavía. Quita la marca "Solo mezclas ya probadas" para verlas.';
+  if (fuera.length) return 'Prueba sacando alguna de las tropas que marcaste para no usar.';
+  const id = M.datos.tropas && Object.keys(M.datos.tropas).find((x) => M.nombre(x) === t), l = Object.values(M.datos.mezclas);
+  if (l.some((m) => m.res.some((r) => r.t === id || r.o === id))) return 'Alguna vez salió, pero el juego cambió después de esa captura.';
+  return `No salió en ninguna de las ${num(l.length)} mezclas cargadas. Puede que no salga del Mezclador, o que falte probar la mezcla que la da.`;
+}
 function pintarBusqueda() {
   const { t, r } = hallado;
   const solo = $('soloProbadas').checked;
   const l = r.filter((x) => !solo || x.probada).sort((x, y) => (orden === 'probadas' && y.probada - x.probada) || y.p - x.p || y.probada - x.probada);
   $('salida').innerHTML = `<div class="sum"><h2>${l.length ? `${num(l.length)} ${l.length === 1 ? 'mezcla puede' : 'mezclas pueden'} dar ${esc(t)}` : `No encontré mezclas que den ${esc(t)}`}</h2>
-      ${l.length ? '<p>Las que no están probadas son predicciones: míralas en "Posibles resultados" del juego antes de mezclar.</p>' : ''}</div>
+      ${l.length ? '<p>Las que no están probadas son predicciones: míralas en "Posibles resultados" del juego antes de mezclar.</p>' : `<p>${vacia(t, r.length > 0)}</p>`}</div>
     ${l.length ? `<div class="orden" role="group" aria-label="Ordenar mezclas">${[['probadas', 'Probadas primero'], ['pct', 'Mayor % primero']].map(([k, n]) =>
       `<button type="button" data-orden="${k}" aria-pressed="${k === orden}">${n}</button>`).join('')}</div>` : ''}
     <ul class="lista resultados">${l.slice(0, ver).map((x) => `<li><a href="#/predictor/${encodeURIComponent(ids[x.a])}+${encodeURIComponent(ids[x.b])}">${pic(x.a)}${pic(x.b)}
@@ -160,6 +168,8 @@ async function predictor(r) {
     $('fBuscar').addEventListener('submit', (e) => {
       e.preventDefault();
       const t = cual($('objetivo').value);
+      const otra = !t && Object.values(M.datos.tropas).find((x) => W.norm(x.nombre) === W.norm($('objetivo').value));
+      if (otra) { pedido++; hallado = null; $('salida').innerHTML = `<div class="sum"><h2>${esc(otra.nombre)}</h2><p>El predictor no la incluye: no se conoce ninguna mezcla que la dé ni que la use.</p></div>`; return; }
       if (!t) return M.say('Elige una tropa de la lista.', true);
       buscar(t);
     });
