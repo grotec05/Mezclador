@@ -3,7 +3,7 @@
 - **Herramientas:** no están en este repositorio porque es público y el predictor es privado. El dueño tiene `mezclador-herramientas.zip`: pedirle que lo adjunte, descomprimir y seguir su LEEME.md (`restaurar.sh` deja todo listo y comprueba).
   Sin el zip: `pred.js` y `datos.json` se pueden bajar del artefacto del predictor (a2210951-106a-4ebe-8b4d-dbaa89be1214) y los scripts hay que rehacerlos.
 - **Rama de trabajo:** claude/capturas-2026-12-21c (notas y SQL). La web es main (57790b6). claude/fotos-color ya está entera en main.
-- **Base:** 403 mezclas y 561 tropas. No hay nada sin pegar. La próxima tanda va en supabase/capturas-2026-12-26b.sql.
+- **Base:** 403 mezclas y 561 tropas. Tanda abierta sin pegar: supabase/capturas-2026-12-26b.sql (ver el final).
 - **Regla (pred.js):** a + b, S = suma de poderes exactos (ataque × vida ÷ 10).
   1. Salen tropas más fuertes que las dos, entre el piso (0,5525·S; 0,585 desde 7.000; 0,525 desde 217.000) y el techo (0,90·S hasta 2.090; 0,775 hasta 17.500; 0,725 hasta 30.000; 0,675 hasta 180.000; desde ahí, PROVISORIO, 0,65·S sin
      pasar de 1,18 × la más fuerte, o 1,15 si la más fuerte es jinete de dragón). El techo no se estira.
@@ -908,3 +908,5 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   capturas-2026-12-26a.sql ahora tiene que dar 5; enlace pasado al dueño, SIN PEGAR.
 - 2026-12-26: el dueño pegó capturas-2026-12-26a.sql, comprobado en la base: 403 mezclas y 561 tropas, las 5 iguales al archivo y nada más cambió. Se sube al artefacto del predictor pred.js (corte en 17.500 y peso de la cuadriga) y datos.json.
   La próxima tanda va en capturas-2026-12-26b.sql. Pendiente: Dragón ancestral rúnico + Dragón ancestral rúnico. Zip de herramientas rehecho con todo esto y probado en una carpeta vacía (398 de 398); se le pasó al dueño.
+- 2026-12-26: Dragón ancestral + Dragón genio de fuego azul (S 267.920) = Dragón épico demonio negro, ancestral rúnico, demonio, ancestral chamán y San Jorge, 20 cada una: exacta (pred.js ya la daba antes de la captura). Nueva, en capturas-2026-12-26b.sql (tiene que dar 1), SIN PEGAR. 399 de 399.
+  Repetidas e iguales a lo cargado: al rojo vivo + ancestral, al rojo vivo + nebulosa. Una captura anotada "coloso de fuego + jinete Bahamut celeste" (épicos eléctrico, negro y dorado) no cerraba y el dueño pidió ignorarla.
