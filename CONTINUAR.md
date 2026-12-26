@@ -801,3 +801,12 @@ supremo; capturas en `.capturas/resultados/`, todavía no cargadas) y las mezcla
   (B) con un jinete como la más fuerte el techo es menor (extremo de fuego + al rojo vivo también pedía menos techo). No se tocó pred.js. **Próxima: pantalla "Compatibles con Jinete de dragón épico al rojo vivo"**. Fija, según la regla:
   Dragón ancestral rúnico, ancestral, genio de fuego azul, Dios elemental del alma, Colosos del bosque, fuego, luz y agua, y los jinetes épico nebulosa y Bahamut celeste. Con A faltarían los dos jinetes; con B faltarían las más débiles
   que él (Colosos, Dios elemental del alma y Bahamut celeste).
+- 2026-12-26: "Compatibles con Jinete de dragón épico al rojo vivo": 4 (Dragón ancestral 152.000, Jinete épico nebulosa 134.655, Dragón genio de fuego azul 115.920 y Jinete extremo de fuego 81.120, tropa nueva del dueño: ese poder estaba
+  bien). Quedan descartadas las ideas A y B. Lo que lo explica todo (31 de 31):
+  1) **El techo NO se estira.** Eso se había agregado solo por Dragón ancestral + Jinete de dragón extremo verde (S 218.240, cargada el 2026-12-23) y daba 7 de más en esta lista. Sacado de pred.js. Sospecha: en esa mezcla el jinete era el
+     extremo **del bosque** (también verde): con él la regla da justo lo que está cargado (Dragón San Jorge, demonio y ancestral chamán, 33,33). No se corrigió nada en la web: falta comprobarlo.
+  2) **Población** (deducida, en FIJO.o de reglas.js): jinetes de dragón épicos y extremos 3, dragones épicos y genio 6, dragones salvajes 7. Con dos jinetes (6) no entra ningún salvaje; con genio + jinete (9) sí. Por eso al rojo vivo +
+     extremo del bosque no se puede (queda solo el del trueno) y extremo de fuego + al rojo vivo no da el salvaje.
+  Medida: 386 de 387 (la única es la del extremo verde), nueve listas iguales. **Próxima, fija:** Dragón ancestral + Jinete de dragón extremo del bosque = Dragón San Jorge, demonio y ancestral chamán, 33,33. Después: Jinete épico
+  nebulosa + Jinete épico al rojo vivo = sin ningún dragón salvaje (épico láser, épico shogun oscuro y, si su población lo permite, ancestral y de Pascua, 25 cada una): prueba la población.
+  Fotos: se sumó Jinete de dragón extremo de fuego; son 15 y fotos-2026-12-26.sql tiene que dar 15 y 3.
