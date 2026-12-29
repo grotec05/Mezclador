@@ -1,0 +1,1 @@
+supabase.js: @supabase/supabase-js 2.120.1 (MIT), copia sin cambios de dist/umd/supabase.js.

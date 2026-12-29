@@ -1,0 +1,1 @@
+window.MEZCLADOR_CONFIG={url:"https://tqagckikyepnnasiwagu.supabase.co",anonKey:"sb_publishable_vEF9dAgxOKvJC8_buiCfdQ_ADHtM-uJ"};
