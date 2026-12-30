@@ -143,3 +143,4 @@ label.enlace{display:inline;margin:0;color:var(--cyan);text-decoration:underline
 .con-familia{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:12px;align-items:end}
 .familias{max-width:260px}
 @media(max-width:600px){.con-familia{grid-template-columns:minmax(0,1fr)}.familias{max-width:none}}
+.espera body{visibility:hidden}
