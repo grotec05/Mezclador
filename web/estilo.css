@@ -26,7 +26,7 @@ button:disabled{opacity:.5;cursor:default}
 button.main{background:var(--gold);color:#2a1206;border-color:var(--gold)}
 button.danger{background:transparent;color:var(--warn);border-color:var(--warn)}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
-input[type=search],input[type=text]{width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--deep)}
+input[type=search],input[type=text],select{width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--deep)}
 label{display:block;font-weight:700;margin:0 0 6px}
 .vacio{color:var(--dim);text-align:center;padding:24px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
@@ -138,3 +138,5 @@ label.enlace{display:inline;margin:0;color:var(--cyan);text-decoration:underline
 .tilde{display:flex;gap:10px;align-items:center;min-height:44px;margin:8px 0 0;cursor:pointer}
 .tilde input{width:22px;height:22px;accent-color:var(--gold);flex:none}
 .resultados{margin-top:16px}
+.filtros{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.filtros>div{display:grid;align-content:end}
