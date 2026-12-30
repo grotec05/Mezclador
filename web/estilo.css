@@ -140,3 +140,6 @@ label.enlace{display:inline;margin:0;color:var(--cyan);text-decoration:underline
 .resultados{margin-top:16px}
 .filtros{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 .filtros>div{display:grid;align-content:end}
+.con-familia{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:12px;align-items:end}
+.familias{max-width:260px}
+@media(max-width:600px){.con-familia{grid-template-columns:minmax(0,1fr)}.familias{max-width:none}}
