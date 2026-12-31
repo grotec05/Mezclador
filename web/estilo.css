@@ -151,3 +151,16 @@ label.enlace{display:inline;margin:0;color:var(--cyan);text-decoration:underline
 .voto button[aria-pressed="true"]{background:var(--gold);color:#2a1206;border-color:var(--gold)}
 #votadas summary{cursor:pointer;padding:10px 0}
 #votadas>.sub{margin-bottom:12px}
+.ruta{list-style:none;margin:16px auto 0;padding:0;max-width:560px;display:grid;gap:0}
+.ruta .parada{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--gold)}
+.ruta .pic{width:64px;font-size:24px}
+.ruta .parada a{font-weight:700;color:var(--ink);overflow-wrap:anywhere}
+.ruta .paso{display:grid;grid-template-columns:auto 40px minmax(0,1fr) auto;gap:10px;align-items:center;margin-left:42px;padding:10px 12px;border-left:3px solid var(--gold)}
+.ruta .paso .pic{width:40px;font-size:18px}
+.ruta .paso .flecha{color:var(--gold);font-weight:800}
+.quitar{font-size:14px}
+.lista.saltos>li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 12px;align-items:center;padding:8px 12px;border-radius:10px;background:var(--panel);border:1px solid var(--line)}
+.lista.saltos .fotos{display:flex;gap:6px}
+.lista.saltos .fila{grid-column:1/-1;margin:0}
+.lista.saltos .fila a,.lista.saltos .fila button{display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;border-radius:10px;border:1px solid var(--line);background:var(--deep);color:var(--gold);font-weight:700;text-decoration:none;text-align:left;overflow-wrap:anywhere}
+.lista.saltos .fila a:hover,.lista.saltos .fila button:hover{border-color:var(--gold)}
