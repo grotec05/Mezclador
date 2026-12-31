@@ -170,3 +170,5 @@ label.enlace{display:inline;margin:0;color:var(--cyan);text-decoration:underline
 .cuenta b{min-width:24px;text-align:center;font-variant-numeric:tabular-nums}
 .cuenta button{width:44px;padding:0;font-size:20px}
 button.carta{min-height:0;padding:8px;font-weight:400;align-content:start}
+.montar{margin-bottom:8px}
+.lista.montar>li{border-color:var(--gold)}
