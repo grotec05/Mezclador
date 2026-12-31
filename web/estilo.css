@@ -144,3 +144,10 @@ label.enlace{display:inline;margin:0;color:var(--cyan);text-decoration:underline
 .familias{max-width:260px}
 @media(max-width:600px){.con-familia{grid-template-columns:minmax(0,1fr)}.familias{max-width:none}}
 .espera body{visibility:hidden}
+.voto{max-width:720px;margin:0 auto 16px;text-align:center}
+.voto h3{margin:0}
+.voto .fila{justify-content:center}
+.voto button{min-height:44px}
+.voto button[aria-pressed="true"]{background:var(--gold);color:#2a1206;border-color:var(--gold)}
+#votadas summary{cursor:pointer;padding:10px 0}
+#votadas>.sub{margin-bottom:12px}
