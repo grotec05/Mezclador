@@ -164,3 +164,9 @@ label.enlace{display:inline;margin:0;color:var(--cyan);text-decoration:underline
 .lista.saltos .fila{grid-column:1/-1;margin:0}
 .lista.saltos .fila a,.lista.saltos .fila button{display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;border-radius:10px;border:1px solid var(--line);background:var(--deep);color:var(--gold);font-weight:700;text-decoration:none;text-align:left;overflow-wrap:anywhere}
 .lista.saltos .fila a:hover,.lista.saltos .fila button:hover{border-color:var(--gold)}
+.lista.tengo{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.lista.tengo li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 12px;border-radius:10px;background:var(--panel);border:1px solid var(--line)}
+.cuenta{display:flex;gap:8px;align-items:center}
+.cuenta b{min-width:24px;text-align:center;font-variant-numeric:tabular-nums}
+.cuenta button{width:44px;padding:0;font-size:20px}
+button.carta{min-height:0;padding:8px;font-weight:400;align-content:start}
