@@ -172,3 +172,13 @@ label.enlace{display:inline;margin:0;color:var(--cyan);text-decoration:underline
 button.carta{min-height:0;padding:8px;font-weight:400;align-content:start}
 .montar{margin-bottom:8px}
 .lista.montar>li{border-color:var(--gold)}
+.lista.rec li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 12px;border-radius:10px;background:var(--panel);border:1px solid var(--line)}
+.lista.rec .pic{width:64px}
+.lista.rec .n a{display:inline;padding:0;border:0;background:none;color:var(--ink);text-decoration:none}
+.lista.rec .n a:hover{text-decoration:underline}
+.lista.rec .nota-rec{margin:2px 0 0;font-weight:400;color:var(--dim);overflow-wrap:anywhere}
+.lista.rec .fila{grid-column:1/-1;margin:0}
+.rec-cab{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:28px 0 12px}
+.rec-cab h3{margin:0}
+.rec-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:10px;align-items:end;margin-top:10px}
+@media(max-width:640px){.rec-form{grid-template-columns:minmax(0,1fr)}}
