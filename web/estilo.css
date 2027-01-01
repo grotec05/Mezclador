@@ -185,3 +185,6 @@ button.carta{min-height:0;padding:8px;font-weight:400;align-content:start}
 .dudosa{max-width:720px;margin:24px auto 16px;padding:16px;border-radius:14px;background:var(--gold);color:#2a1206;text-align:center}
 .dudosa p{margin:8px 0 0;font-weight:600}
 .dudosa a{color:inherit}
+#aviso-juego:not([hidden]){display:flex;gap:10px;align-items:center;justify-content:center;padding-top:4px;padding-bottom:4px}
+#cerrar-aviso{flex:none;width:44px;padding:0;border:0;background:transparent;color:inherit;font-size:18px}
+#cerrar-aviso:focus-visible{outline-color:#2a1206}
