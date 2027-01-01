@@ -182,3 +182,6 @@ button.carta{min-height:0;padding:8px;font-weight:400;align-content:start}
 .rec-cab h3{margin:0}
 .rec-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:10px;align-items:end;margin-top:10px}
 @media(max-width:640px){.rec-form{grid-template-columns:minmax(0,1fr)}}
+.dudosa{max-width:720px;margin:24px auto 16px;padding:16px;border-radius:14px;background:var(--gold);color:#2a1206;text-align:center}
+.dudosa p{margin:8px 0 0;font-weight:600}
+.dudosa a{color:inherit}
